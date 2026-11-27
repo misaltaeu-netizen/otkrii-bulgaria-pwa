@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Map, List, User } from 'lucide-react';
+import { Map, List, User, Trophy } from 'lucide-react';
 
 const links = [
   { href: '/', label: 'Карта', icon: Map },
   { href: '/places', label: 'Места', icon: List },
+  { href: '/leaderboard', label: 'Класация', icon: Trophy },
   { href: '/profile', label: 'Профил', icon: User },
 ];
 

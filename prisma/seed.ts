@@ -9,6 +9,7 @@ const places = [
     lat: 42.1333,
     lng: 23.3403,
     imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800',
+    category: 'monastery',
   },
   {
     name: 'Александър Невски',
@@ -16,6 +17,7 @@ const places = [
     lat: 42.6956,
     lng: 23.3328,
     imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800',
+    category: 'church',
   },
   {
     name: 'Несебър',
@@ -23,6 +25,7 @@ const places = [
     lat: 42.6592,
     lng: 27.7361,
     imageUrl: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800',
+    category: 'city',
   },
   {
     name: 'Пловдивски стар град',
@@ -30,6 +33,7 @@ const places = [
     lat: 42.1478,
     lng: 24.7514,
     imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800',
+    category: 'city',
   },
   {
     name: 'Белоградчишки скали',
@@ -37,6 +41,7 @@ const places = [
     lat: 43.6275,
     lng: 22.6831,
     imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
+    category: 'nature',
   },
   {
     name: 'Варненски морски градини',
@@ -44,6 +49,7 @@ const places = [
     lat: 43.2141,
     lng: 27.9147,
     imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',
+    category: 'park',
   },
   {
     name: 'Паметник на Шипка',
@@ -51,6 +57,7 @@ const places = [
     lat: 42.7489,
     lng: 25.3211,
     imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800',
+    category: 'historical',
   },
   {
     name: 'Созопол',
@@ -58,6 +65,7 @@ const places = [
     lat: 42.4178,
     lng: 27.6950,
     imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800',
+    category: 'city',
   },
   {
     name: 'Седемте рилски езера',
@@ -65,6 +73,7 @@ const places = [
     lat: 42.2036,
     lng: 23.3189,
     imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
+    category: 'nature',
   },
   {
     name: 'Царевец',
@@ -72,6 +81,7 @@ const places = [
     lat: 43.0833,
     lng: 25.6528,
     imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800',
+    category: 'historical',
   },
   {
     name: 'Мадарски конник',
@@ -79,6 +89,7 @@ const places = [
     lat: 43.2778,
     lng: 27.1189,
     imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800',
+    category: 'historical',
   },
   {
     name: 'Боянска църква',
@@ -86,6 +97,7 @@ const places = [
     lat: 42.6444,
     lng: 23.2667,
     imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800',
+    category: 'church',
   },
   {
     name: 'Казанлъшка тракийска гробница',
@@ -93,6 +105,7 @@ const places = [
     lat: 42.6256,
     lng: 25.3997,
     imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800',
+    category: 'historical',
   },
   {
     name: 'Вишеград',
@@ -100,6 +113,7 @@ const places = [
     lat: 41.6333,
     lng: 25.3667,
     imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800',
+    category: 'historical',
   },
   {
     name: 'Дяволското гърло',
@@ -107,6 +121,7 @@ const places = [
     lat: 41.6167,
     lng: 24.3667,
     imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
+    category: 'nature',
   },
   {
     name: 'Перперикон',
@@ -114,6 +129,7 @@ const places = [
     lat: 41.7167,
     lng: 25.4667,
     imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800',
+    category: 'historical',
   },
   {
     name: 'Бачковски манастир',
@@ -121,6 +137,7 @@ const places = [
     lat: 41.9417,
     lng: 24.8500,
     imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800',
+    category: 'monastery',
   },
   {
     name: 'Свещари гробница',
@@ -128,6 +145,7 @@ const places = [
     lat: 43.7333,
     lng: 26.7667,
     imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800',
+    category: 'historical',
   },
   {
     name: 'Ивановски скални църкви',
@@ -135,6 +153,7 @@ const places = [
     lat: 43.7167,
     lng: 25.9667,
     imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800',
+    category: 'historical',
   },
   {
     name: 'Побитите камъни',
@@ -142,6 +161,7 @@ const places = [
     lat: 43.2167,
     lng: 27.7000,
     imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
+    category: 'nature',
   },
   {
     name: 'Резерват Сребърна',
@@ -149,6 +169,7 @@ const places = [
     lat: 44.1167,
     lng: 27.0667,
     imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',
+    category: 'nature',
   },
   {
     name: 'Национален парк Пирин',
@@ -156,6 +177,7 @@ const places = [
     lat: 41.7667,
     lng: 23.4000,
     imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800',
+    category: 'nature',
   },
   {
     name: 'Копривщица',
@@ -163,6 +185,7 @@ const places = [
     lat: 42.6333,
     lng: 24.3500,
     imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800',
+    category: 'city',
   },
   {
     name: 'Мелник',
@@ -170,6 +193,7 @@ const places = [
     lat: 41.5233,
     lng: 23.3917,
     imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800',
+    category: 'city',
   },
   {
     name: 'Банско',
@@ -177,6 +201,7 @@ const places = [
     lat: 41.8333,
     lng: 23.4833,
     imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800',
+    category: 'city',
   },
   {
     name: 'Велико Търново',
@@ -184,6 +209,7 @@ const places = [
     lat: 43.0812,
     lng: 25.6290,
     imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800',
+    category: 'city',
   },
   {
     name: 'София - НДК',
@@ -191,6 +217,7 @@ const places = [
     lat: 42.6858,
     lng: 23.3189,
     imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800',
+    category: 'city',
   },
   {
     name: 'Плиска',
@@ -198,6 +225,7 @@ const places = [
     lat: 43.3833,
     lng: 27.1333,
     imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800',
+    category: 'historical',
   },
   {
     name: 'Преслав',
@@ -205,6 +233,7 @@ const places = [
     lat: 43.1667,
     lng: 26.8167,
     imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800',
+    category: 'historical',
   },
   {
     name: 'Роженски манастир',
@@ -212,6 +241,7 @@ const places = [
     lat: 41.5333,
     lng: 24.9333,
     imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800',
+    category: 'monastery',
   },
   {
     name: 'Девин',
@@ -219,6 +249,7 @@ const places = [
     lat: 41.7431,
     lng: 24.4000,
     imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
+    category: 'nature',
   },
   {
     name: 'Смолян',
@@ -226,6 +257,7 @@ const places = [
     lat: 41.5775,
     lng: 24.7011,
     imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800',
+    category: 'city',
   },
   {
     name: 'Трявна',
@@ -233,6 +265,7 @@ const places = [
     lat: 42.8667,
     lng: 25.5000,
     imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800',
+    category: 'city',
   },
   {
     name: 'Етрополе',
@@ -240,6 +273,7 @@ const places = [
     lat: 42.8333,
     lng: 24.0000,
     imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800',
+    category: 'city',
   },
   {
     name: 'Карлово',
@@ -247,6 +281,7 @@ const places = [
     lat: 42.6333,
     lng: 24.8000,
     imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800',
+    category: 'historical',
   },
 ];
 

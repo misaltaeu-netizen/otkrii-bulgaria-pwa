@@ -8,16 +8,34 @@ type PlaceItem = {
   name: string;
   description: string;
   visited: boolean;
+  category: string;
+};
+
+const CATEGORY_LABELS: Record<string, string> = {
+  monastery: 'Манастир',
+  church: 'Църква',
+  city: 'Град',
+  nature: 'Природа',
+  historical: 'История',
+  park: 'Парк',
+  other: 'Друго',
 };
 
 export default function PlacesList({ places }: { places: PlaceItem[] }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'visited' | 'new'>('all');
+  const [category, setCategory] = useState<string>('all');
+
+  const categories = useMemo(() => {
+    const set = new Set(places.map((p) => p.category));
+    return Array.from(set).sort();
+  }, [places]);
 
   const filtered = useMemo(() => {
     let result = places;
     if (filter === 'visited') result = result.filter((p) => p.visited);
     if (filter === 'new') result = result.filter((p) => !p.visited);
+    if (category !== 'all') result = result.filter((p) => p.category === category);
     const q = query.trim().toLowerCase();
     if (q) {
       result = result.filter(
@@ -27,7 +45,7 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
       );
     }
     return result;
-  }, [places, query, filter]);
+  }, [places, query, filter, category]);
 
   return (
     <div>
@@ -38,18 +56,39 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
         onChange={(e) => setQuery(e.target.value)}
         className="w-full mb-3 px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
       />
-      <div className="flex gap-2 mb-4">
+      <div className="flex gap-2 mb-3 overflow-x-auto pb-1">
         {(['all', 'visited', 'new'] as const).map((f) => (
           <button
             key={f}
             onClick={() => setFilter(f)}
-            className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
               filter === f
                 ? 'bg-primary text-white'
                 : 'bg-gray-100 text-gray-700'
             }`}
           >
             {f === 'all' ? 'Всички' : f === 'visited' ? 'Посетени' : 'Нови'}
+          </button>
+        ))}
+      </div>
+      <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
+        <button
+          onClick={() => setCategory('all')}
+          className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
+            category === 'all' ? 'bg-primary text-white' : 'bg-gray-100 text-gray-700'
+          }`}
+        >
+          Всички категории
+        </button>
+        {categories.map((c) => (
+          <button
+            key={c}
+            onClick={() => setCategory(c)}
+            className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
+              category === c ? 'bg-primary text-white' : 'bg-gray-100 text-gray-700'
+            }`}
+          >
+            {CATEGORY_LABELS[c] || c}
           </button>
         ))}
       </div>
@@ -66,6 +105,7 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
               <div className="flex justify-between items-start gap-3">
                 <div className="flex-1 min-w-0">
                   <h2 className="font-semibold">{p.name}</h2>
+                  <p className="text-xs text-primary mt-0.5">{CATEGORY_LABELS[p.category] || p.category}</p>
                   <p className="text-sm text-gray-500 line-clamp-2 mt-1">{p.description}</p>
                 </div>
                 <span

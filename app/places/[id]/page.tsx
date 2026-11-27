@@ -52,7 +52,15 @@ export default async function PlaceDetailPage({
           />
         )}
       </div>
-      <h1 className="text-2xl font-bold mb-2">{place.name}</h1>
+      <h1 className="text-2xl font-bold mb-1">{place.name}</h1>
+      <p className="text-sm text-primary mb-3 font-medium">
+        {place.category === 'monastery' ? 'Манастир' :
+         place.category === 'church' ? 'Църква' :
+         place.category === 'city' ? 'Град' :
+         place.category === 'nature' ? 'Природа' :
+         place.category === 'historical' ? 'История' :
+         place.category === 'park' ? 'Парк' : place.category}
+      </p>
       <p className="text-gray-600 mb-4 leading-relaxed">{place.description}</p>
 
       <a

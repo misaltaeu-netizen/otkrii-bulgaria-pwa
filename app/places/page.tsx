@@ -21,6 +21,7 @@ export default async function PlacesPage() {
     name: p.name,
     description: p.description,
     visited: p.visits.length > 0,
+    category: p.category,
   }));
 
   return (
