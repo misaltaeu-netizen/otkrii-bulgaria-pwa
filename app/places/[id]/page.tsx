@@ -4,6 +4,8 @@ import { redirect, notFound } from 'next/navigation';
 import VisitButton from '@/components/VisitButton';
 import Image from 'next/image';
 
+export const dynamic = 'force-dynamic';
+
 export default async function PlaceDetailPage({
   params,
 }: {

@@ -5,6 +5,8 @@ import { redirect } from 'next/navigation';
 
 const BulgariaMap = dynamic(() => import('@/components/BulgariaMap'), { ssr: false });
 
+export const dynamic = 'force-dynamic';
+
 export default async function HomePage() {
   const user = await getSession();
   if (!user) redirect('/login');

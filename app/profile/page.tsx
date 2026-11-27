@@ -4,6 +4,8 @@ import { redirect } from 'next/navigation';
 import LogoutButton from '@/components/LogoutButton';
 import { BADGE_THRESHOLDS, getPoints, getNextBadge } from '@/lib/badges';
 
+export const dynamic = 'force-dynamic';
+
 export default async function ProfilePage() {
   const user = await getSession();
   if (!user) redirect('/login');
@@ -40,6 +42,9 @@ export default async function ProfilePage() {
             <p className="text-xs text-gray-500 mt-2">
               Още {nextBadge - visitedCount} места до следващата значка
             </p>
+          )}
+          {!nextBadge && visitedCount > 0 && (
+            <p className="text-xs text-green-600 mt-2 font-medium">Всички значки отключени! 🎉</p>
           )}
         </div>
         <p className="mt-4 text-lg font-semibold">Точки: {points}</p>

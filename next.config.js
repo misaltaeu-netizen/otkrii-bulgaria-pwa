@@ -2,8 +2,13 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['images.unsplash.com', 'upload.wikimedia.org'],
+    remotePatterns: [
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'upload.wikimedia.org' },
+    ],
   },
+  // Ensure Leaflet works well
+  transpilePackages: ['react-leaflet', 'leaflet'],
 };
 
 module.exports = nextConfig;
