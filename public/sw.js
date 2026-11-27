@@ -18,7 +18,9 @@ const urlsToCache = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(urlsToCache.map((url) => cache.add(url)))
+    )
   );
   self.skipWaiting();
 });
@@ -35,6 +37,42 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
+  const url = new URL(event.request.url);
+
+  // Never cache API calls
+  if (url.pathname.startsWith('/api/')) {
+    event.respondWith(
+      fetch(event.request).catch(
+        () => new Response(JSON.stringify({ error: 'Offline' }), {
+          status: 503,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      )
+    );
+    return;
+  }
+
+  // Network-first for navigations (fresh HTML when online)
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() =>
+          caches.match(event.request).then(
+            (cached) => cached || caches.match('/offline') || caches.match('/')
+          )
+        )
+    );
+    return;
+  }
+
+  // Cache-first for static assets
   event.respondWith(
     caches.match(event.request).then((response) => {
       return (
@@ -44,7 +82,7 @@ self.addEventListener('fetch', (event) => {
             if (
               fetchResponse &&
               fetchResponse.status === 200 &&
-              event.request.url.startsWith(self.location.origin)
+              url.origin === self.location.origin
             ) {
               const clone = fetchResponse.clone();
               caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
@@ -52,10 +90,7 @@ self.addEventListener('fetch', (event) => {
             return fetchResponse;
           })
           .catch(() => {
-            if (event.request.mode === 'navigate') {
-              return caches.match('/offline') || caches.match('/');
-            }
-            if (event.request.url.includes('/markers/')) {
+            if (url.pathname.includes('/markers/')) {
               return caches.match(event.request);
             }
             return new Response('Offline', { status: 503 });

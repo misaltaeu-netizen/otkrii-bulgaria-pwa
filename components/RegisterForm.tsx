@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 export default function RegisterForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -15,12 +15,12 @@ export default function RegisterForm() {
     e.preventDefault();
     setError('');
 
-    if (password !== confirmPassword) {
-      setError('Паролите не съвпадат');
-      return;
-    }
     if (password.length < 6) {
       setError('Паролата трябва да е поне 6 символа');
+      return;
+    }
+    if (password !== confirm) {
+      setError('Паролите не съвпадат');
       return;
     }
 
@@ -47,7 +47,9 @@ export default function RegisterForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {error && <p className="text-red-500 text-sm">{error}</p>}
+      {error && (
+        <p className="text-red-500 text-sm bg-red-50 rounded-lg px-3 py-2">{error}</p>
+      )}
       <div>
         <label className="block text-sm font-medium mb-1">Имейл</label>
         <input
@@ -55,8 +57,9 @@ export default function RegisterForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
+          autoComplete="email"
           className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
-          placeholder="Имейл"
+          placeholder="имейл@пример.bg"
         />
       </div>
       <div>
@@ -67,6 +70,7 @@ export default function RegisterForm() {
           onChange={(e) => setPassword(e.target.value)}
           required
           minLength={6}
+          autoComplete="new-password"
           className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
           placeholder="Парола"
         />
@@ -75,9 +79,11 @@ export default function RegisterForm() {
         <label className="block text-sm font-medium mb-1">Потвърди парола</label>
         <input
           type="password"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
+          value={confirm}
+          onChange={(e) => setConfirm(e.target.value)}
           required
+          minLength={6}
+          autoComplete="new-password"
           className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
           placeholder="Потвърди парола"
         />
