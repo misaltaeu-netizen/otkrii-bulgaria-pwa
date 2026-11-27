@@ -2,6 +2,8 @@
 
 PWA мобилно уеб приложение за откриване и отбелязване на известни места в България.
 
+**Статус: Готов за деплой на Vercel.**
+
 ## Технологии
 
 - Next.js 15 (App Router)
@@ -17,23 +19,19 @@ PWA мобилно уеб приложение за откриване и отб
    - `DATABASE_URL` — Neon Postgres connection string
    - `JWT_SECRET` — дълъг случаен низ
    - `NEXT_PUBLIC_APP_URL` — http://localhost:3000
-
 2. Инсталирай зависимости:
    ```bash
    npm install
    ```
-
-3. Генерирай Prisma клиента и пушни схемата:
+3. Генерирай Prisma client и push-ни схемата:
    ```bash
    npx prisma generate
    npx prisma db push
    ```
-
-4. Запълни началните места (35+ известни места):
+4. Seed-ни местата:
    ```bash
    npm run db:seed
    ```
-
 5. Стартирай:
    ```bash
    npm run dev
@@ -41,24 +39,24 @@ PWA мобилно уеб приложение за откриване и отб
 
 ## Деплой на Vercel
 
-1. Създай проект в Vercel и свържи с това repo.
+1. Създай проект в Vercel и свържи с това repo: https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa
 2. Добави Environment Variables:
    - `DATABASE_URL`
    - `JWT_SECRET`
-   - `NEXT_PUBLIC_APP_URL` (твоят Vercel URL)
+   - `NEXT_PUBLIC_APP_URL` (твоят Vercel URL, напр. `https://otkrii-bulgaria.vercel.app`)
 3. Build командата е настроена в `vercel.json` / `package.json` да изпълнява `prisma generate && next build`.
-4. След първи деплой изпълни seed (или ръчно през Neon console / prisma db seed).
+4. След първи деплой изпълни seed (или ръчно през Neon console / `prisma db seed`).
 
 ## Функции (пълнофункционални)
 
 - Регистрация / вход с имейл и парола (JWT в httpOnly cookie)
 - Middleware за защита на routes
 - Интерактивна карта с маркери (зелен = посетено, червен = още не) + popup към детайл
-- Списък с места с търсене и детайлна страница
-- Детайлна страница на място с изображение и бутон „Бях тук“ (+10 точки)
+- Списък с места с търсене, филтър (Всички / Посетени / Нови) и детайлна страница
+- Детайлна страница на място с изображение, обратно към списъка и бутон „Бях тук“ (+10 точки)
 - Профил с прогрес бар, точки и значки (1, 5, 10, 15, 20, 25, 30, 35 места)
 - Списък с последни посещения в профила
-- PWA: manifest, икони, service worker за offline-friendly
+- PWA: manifest, икони, service worker за offline-friendly, safe-area за iOS
 - Готов за деплой на Vercel (prisma generate в build)
 
 Нови места се добавят с ред в таблицата `places` или чрез seed (35+ места вече са в seed.ts).
@@ -73,3 +71,5 @@ PWA мобилно уеб приложение за откриване и отб
 - `middleware.ts` — auth redirects
 
 Проектът е готов за деплой на Vercel.
+
+Repo: https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa

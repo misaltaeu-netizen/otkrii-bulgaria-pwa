@@ -3,6 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { redirect, notFound } from 'next/navigation';
 import VisitButton from '@/components/VisitButton';
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,6 +31,14 @@ export default async function PlaceDetailPage({
 
   return (
     <main className="p-4 max-w-lg mx-auto">
+      <Link
+        href="/places"
+        className="inline-flex items-center gap-1 text-sm text-primary mb-4 active:opacity-70"
+      >
+        <ArrowLeft size={16} />
+        Назад към списъка
+      </Link>
+
       <div className="relative w-full h-56 rounded-2xl overflow-hidden mb-5 bg-gray-200 shadow-sm">
         {place.imageUrl && (
           <Image
@@ -43,6 +53,13 @@ export default async function PlaceDetailPage({
       </div>
       <h1 className="text-2xl font-bold mb-2">{place.name}</h1>
       <p className="text-gray-600 mb-6 leading-relaxed">{place.description}</p>
+
+      <div className="bg-green-50 border border-green-100 rounded-xl p-4 mb-4 text-sm">
+        <p className="font-medium text-green-800">
+          {visited ? '✓ Вече си посетил това място' : 'Отбележи посещението и вземи +10 точки'}
+        </p>
+      </div>
+
       <VisitButton placeId={place.id} alreadyVisited={visited} />
     </main>
   );
