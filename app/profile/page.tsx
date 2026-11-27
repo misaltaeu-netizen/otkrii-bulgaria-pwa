@@ -42,7 +42,7 @@ export default async function ProfilePage() {
           <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
             <div
               className="h-full bg-primary transition-all"
-              style={{ width: `${progress}%` }}
+              style={{ width: `{progress}%` }}
             />
           </div>
           {nextBadge && (
@@ -74,7 +74,7 @@ export default async function ProfilePage() {
                 {unlocked ? '🏆' : '🔒'} {threshold} места
               </div>
             );
-          })}
+          )}}
         </div>
         {visitedCount === 0 && (
           <p className="text-sm text-gray-500 mt-3">
@@ -90,7 +90,7 @@ export default async function ProfilePage() {
             {recentVisits.map((v) => (
               <li key={v.id}>
                 <Link
-                  href={`/places/${v.place.id}`}
+                  href={`/places/{v.place.id}`}
                   className="flex justify-between items-center py-2 px-1 rounded-lg hover:bg-gray-50 active:bg-gray-100"
                 >
                   <span className="font-medium text-sm truncate pr-2">{v.place.name}</span>
