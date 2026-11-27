@@ -23,10 +23,15 @@ export default async function HomePage() {
     visited: p.visits.length > 0,
   }));
 
+  const visitedCount = mapPlaces.filter((p) => p.visited).length;
+
   return (
     <main className="p-4 max-w-lg mx-auto">
-      <h1 className="text-2xl font-bold mb-4 text-center">Открий България</h1>
-      <p className="text-sm text-gray-600 mb-4 text-center">
+      <h1 className="text-2xl font-bold mb-1 text-center">Открий България</h1>
+      <p className="text-sm text-gray-500 mb-4 text-center">
+        Посетени: {visitedCount} / {places.length}
+      </p>
+      <p className="text-xs text-gray-400 mb-3 text-center">
         Зелен маркер = посетено · Червен = още не
       </p>
       <BulgariaMap places={mapPlaces} />

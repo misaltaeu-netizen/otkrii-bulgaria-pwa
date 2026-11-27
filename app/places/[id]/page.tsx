@@ -4,9 +4,15 @@ import { redirect, notFound } from 'next/navigation';
 import VisitButton from '@/components/VisitButton';
 import Image from 'next/image';
 
-export default async function PlaceDetailPage({ params }: { params: { id: string } }) {
+export default async function PlaceDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const user = await getSession();
   if (!user) redirect('/login');
+
+  const { id } = await params;
 
   const place = await prisma.place.findUnique({
     where: { id },
@@ -21,7 +27,7 @@ export default async function PlaceDetailPage({ params }: { params: { id: string
 
   return (
     <main className="p-4 max-w-lg mx-auto">
-      <div className="relative w-full h-48 rounded-xl overflow-hidden mb-4 bg-gray-200">
+      <div className="relative w-full h-56 rounded-2xl overflow-hidden mb-5 bg-gray-200 shadow-sm">
         {place.imageUrl && (
           <Image
             src={place.imageUrl}
@@ -29,11 +35,12 @@ export default async function PlaceDetailPage({ params }: { params: { id: string
             fill
             className="object-cover"
             unoptimized
+            priority
           />
         )}
       </div>
       <h1 className="text-2xl font-bold mb-2">{place.name}</h1>
-      <p className="text-gray-600 mb-6">{place.description}</p>
+      <p className="text-gray-600 mb-6 leading-relaxed">{place.description}</p>
       <VisitButton placeId={place.id} alreadyVisited={visited} />
     </main>
   );

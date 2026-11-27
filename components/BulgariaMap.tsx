@@ -41,24 +41,26 @@ type Place = {
 
 export default function BulgariaMap({ places }: { places: Place[] }) {
   return (
-    <MapContainer center={[42.7, 25.5]} zoom={7} className="rounded-xl overflow-hidden shadow">
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      {places.map((p) => (
-        <Marker key={p.id} position={[p.lat, p.lng]} icon={p.visited ? greenIcon : redIcon}>
-          <Popup>
-            <div className="text-center">
-              <strong>{p.name}</strong>
-              <br />
-              <Link href={`/places/${p.id}`} className="text-primary underline text-sm">
-                Виж детайли
-              </Link>
-            </div>
-          </Popup>
-        </Marker>
-      ))}
-    </MapContainer>
+    <div className="h-[60vh] w-full rounded-2xl overflow-hidden shadow-md">
+      <MapContainer center={[42.7, 25.5]} zoom={7} className="h-full w-full" scrollWheelZoom={false}>
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        {places.map((p) => (
+          <Marker key={p.id} position={[p.lat, p.lng]} icon={p.visited ? greenIcon : redIcon}>
+            <Popup>
+              <div className="text-center min-w-[120px]">
+                <strong className="text-sm">{p.name}</strong>
+                <br />
+                <Link href={`/places/${p.id}`} className="text-primary underline text-xs font-medium">
+                  Виж детайли →
+                </Link>
+              </div>
+            </Popup>
+          </Marker>
+        ))}
+      </MapContainer>
+    </div>
   );
 }
