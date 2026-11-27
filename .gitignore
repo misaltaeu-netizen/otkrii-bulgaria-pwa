@@ -1,6 +1,8 @@
-node_modules/
-.next/
+node_modules
+.next
 .env
 .env.local
-.DS_Store
+.vercel
 *.log
+.DS_Store
+prisma/migrations
