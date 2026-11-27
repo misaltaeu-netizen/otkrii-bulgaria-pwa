@@ -1,40 +1,40 @@
 # Открий България
 
-PWA мобилно уеб приложение за откриване и отбелязване на известни места в България.
+PWA за откриване на известни места в България. Регистрирай се, отбелязвай посещения на картата и в списъка, трупай точки и значки.
 
-**Статус: Готов за деплой на Vercel.**
+**Repo:** https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa
 
-Repo: https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa
+## Статус
 
-## Технологии
+✅ Готов за деплой на Vercel.  
+✅ Автентикация (JWT + httpOnly cookie)  
+✅ Интерактивна карта с Leaflet (зелен/червен/син маркери)  
+✅ Списък с търсене и филтри  
+✅ Детайлна страница + „Бях тук“ (+10 точки)  
+✅ Профил с прогрес, точки, значки и последни посещения  
+✅ Класация  
+✅ PWA (manifest, service worker v11, offline страница, икони, **install prompt**)  
+✅ Neon Postgres + Prisma (40+ места в seed)  
+✅ Sitemap и health check
 
-- Next.js 15 (App Router)
-- TypeScript
-- Tailwind CSS
-- Prisma + Neon Postgres
-- React Leaflet + OpenStreetMap
-- JWT сесии (httpOnly cookies)
+## Локално стартиране
 
-## Настройка локално
-
-1. Копирай `.env.example` в `.env.local` и попълни:
-   - `DATABASE_URL` — Neon Postgres connection string (**препоръчително pooled** за serverless)
+1. Клонирай:
+   ```bash
+   git clone https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa.git
+   cd otkrii-bulgaria-pwa
+   ```
+2. Копирай `.env.example` в `.env.local` и попълни:
+   - `DATABASE_URL` — Neon Postgres (**препоръчително pooled** connection string)
    - `JWT_SECRET` — дълъг случаен низ
-   - `NEXT_PUBLIC_APP_URL` — http://localhost:3000
-2. Инсталирай зависимости:
+   - `NEXT_PUBLIC_APP_URL` — `http://localhost:3000`
+3. Инсталирай и seed:
    ```bash
    npm install
-   ```
-3. Генерирай Prisma client и push-ни схемата:
-   ```bash
-   npx prisma generate
    npx prisma db push
-   ```
-4. Seed-ни местата:
-   ```bash
    npm run db:seed
    ```
-5. Стартирай:
+4. Стартирай:
    ```bash
    npm run dev
    ```
@@ -49,42 +49,18 @@ Repo: https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa
 3. Build командата е настроена в `vercel.json` / `package.json` да изпълнява `prisma generate && next build`.
 4. След първи деплой изпълни seed (или ръчно през Neon console / `prisma db seed`).
 
-## Функции (пълнофункционални)
+## Функции
 
-- Регистрация / вход с имейл и парола (JWT в httpOnly cookie)
+- Регистрация / вход с имейл и парола
 - Middleware за защита на routes (с публичен `/offline`)
-- Интерактивна карта с маркери (зелен = посетено, червен = още не) + popup към детайл
-- Бутон „Моето местоположение“ на картата (син маркер) с геолокация
-- Локални marker икони (работи по-добре offline / PWA)
-- Списък с места с търсене, филтър (Всички / Посетени / Нови + по категория) и детайлна страница
-- Детайлна страница на място с изображение, категория, линк към Google Maps, обратно към списъка и бутон „Бях тук“ (+10 точки)
-- Профил с прогрес бар, точки и значки (1, 5, 10, 15, 20, 25, 30, 35 места)
-- Списък с последни посещения в профила
-- Класация (leaderboard) с топ потребители по точки
-- PWA: manifest, икони, service worker (v11) за offline-friendly, safe-area за iOS, **install prompt**
-- Offline страница (`/offline`)
-- Sitemap (`/sitemap.xml`)
-- Готов за деплой на Vercel (prisma generate в build)
+- Интерактивна карта с маркери + „Моето местоположение“
+- Списък с търсене, филтри по категория и статус
+- Детайлна страница с изображение, Google Maps линк и бутон „Бях тук“
+- Профил с прогрес бар, точки, значки и последни посещения
+- Класация с маскирани имейли
+- PWA с install prompt, offline страница и service worker
+- Sitemap (`/sitemap.xml`) и health check (`/api/health`)
 
-Нови места се добавят с ред в таблицата `places` или чрез seed (40 места с категории вече са в seed.ts).
-
-## Структура
-
-- `app/` — страници и API routes
-- `components/` — UI компоненти
-- `lib/` — auth, prisma, badges, categories
-- `prisma/` — схема и seed
-- `public/` — PWA assets (manifest, icons, sw.js, markers/)
-- `middleware.ts` — auth redirects
-
-Проектът е готов за деплой на Vercel.
-
-## Последни подобрения
-
-- Install prompt за PWA (показва се автоматично когато е възможно)
-- Service Worker v11 с по-добра offline поддръжка
-- Sitemap и публичен `/offline`
-- Подобрен `.env.example` с Neon pooled tip
-- Middleware позволява `/offline` без логин
+Нови места се добавят чрез seed или директно в таблицата `places`.
 
 **Готов за деплой на Vercel.** Свържи repo-то, добави `DATABASE_URL`, `JWT_SECRET` и `NEXT_PUBLIC_APP_URL`, след което `prisma db push` + seed.
