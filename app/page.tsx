@@ -1,9 +1,7 @@
 import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import dynamic from 'next/dynamic';
 import { redirect } from 'next/navigation';
-
-const BulgariaMap = dynamic(() => import('@/components/BulgariaMap'), { ssr: false });
+import MapClient from '@/components/MapClient';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,7 +35,7 @@ export default async function HomePage() {
         Зелен маркер = посетено · Червен = още не
       </p>
       <div className="h-[70vh] w-full rounded-xl overflow-hidden shadow">
-        <BulgariaMap places={mapPlaces} />
+        <MapClient places={mapPlaces} />
       </div>
     </main>
   );
