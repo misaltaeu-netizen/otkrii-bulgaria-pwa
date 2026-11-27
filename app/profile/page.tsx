@@ -1,6 +1,7 @@
 import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import LogoutButton from '@/components/LogoutButton';
 import { BADGE_THRESHOLDS, getPoints, getNextBadge } from '@/lib/badges';
 
@@ -10,9 +11,15 @@ export default async function ProfilePage() {
   const user = await getSession();
   if (!user) redirect('/login');
 
-  const [totalPlaces, visitedCount] = await Promise.all([
+  const [totalPlaces, visitedCount, recentVisits] = await Promise.all([
     prisma.place.count(),
     prisma.visit.count({ where: { userId: user.id } }),
+    prisma.visit.findMany({
+      where: { userId: user.id },
+      include: { place: true },
+      orderBy: { visitedAt: 'desc' },
+      take: 8,
+    }),
   ]);
 
   const points = getPoints(visitedCount);
@@ -50,7 +57,7 @@ export default async function ProfilePage() {
         <p className="mt-4 text-lg font-semibold">Точки: {points}</p>
       </div>
 
-      <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-6">
+      <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-4">
         <h2 className="font-semibold mb-3">Значки</h2>
         <div className="flex flex-wrap gap-2">
           {BADGE_THRESHOLDS.map((threshold) => {
@@ -70,9 +77,35 @@ export default async function ProfilePage() {
           })}
         </div>
         {visitedCount === 0 && (
-          <p className="text-sm text-gray-500 mt-3">Посети поне едно място, за да отключиш първата значка!</p>
+          <p className="text-sm text-gray-500 mt-3">
+            Посети поне едно място, за да отключиш първата значка!
+          </p>
         )}
       </div>
+
+      {recentVisits.length > 0 && (
+        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-6">
+          <h2 className="font-semibold mb-3">Последни посещения</h2>
+          <ul className="space-y-2">
+            {recentVisits.map((v) => (
+              <li key={v.id}>
+                <Link
+                  href={`/places/${v.place.id}`}
+                  className="flex justify-between items-center py-2 px-1 rounded-lg hover:bg-gray-50 active:bg-gray-100"
+                >
+                  <span className="font-medium text-sm truncate pr-2">{v.place.name}</span>
+                  <span className="text-xs text-gray-400 whitespace-nowrap">
+                    {new Date(v.visitedAt).toLocaleDateString('bg-BG', {
+                      day: 'numeric',
+                      month: 'short',
+                    })}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <LogoutButton />
     </main>
