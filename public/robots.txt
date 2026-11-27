@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://otkrii-bulgaria.vercel.app/sitemap.xml

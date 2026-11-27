@@ -33,26 +33,26 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.match(event.request).then((response) => {
-      if (response) return response;
-
-      return fetch(event.request)
-        .then((fetchResponse) => {
-          if (
-            fetchResponse &&
-            fetchResponse.status === 200 &&
-            event.request.url.startsWith(self.location.origin)
-          ) {
-            const clone = fetchResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return fetchResponse;
-        })
-        .catch(() => {
-          if (event.request.mode === 'navigate') {
-            return caches.match('/offline') || caches.match('/');
-          }
-          return caches.match(event.request);
-        });
+      return (
+        response ||
+        fetch(event.request)
+          .then((fetchResponse) => {
+            if (
+              fetchResponse &&
+              fetchResponse.status === 200 &&
+              event.request.url.startsWith(self.location.origin)
+            ) {
+              const clone = fetchResponse.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+            }
+            return fetchResponse;
+          })
+          .catch(() => {
+            if (event.request.mode === 'navigate') {
+              return caches.match('/offline') || caches.match('/');
+            }
+          })
+      );
     })
   );
 });
