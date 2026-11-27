@@ -34,7 +34,9 @@ export default async function HomePage() {
       <p className="text-xs text-gray-400 mb-3 text-center">
         Зелен маркер = посетено · Червен = още не
       </p>
-      <BulgariaMap places={mapPlaces} />
+      <div className="h-[70vh] w-full rounded-xl overflow-hidden shadow">
+        <BulgariaMap places={mapPlaces} />
+      </div>
     </main>
   );
 }
