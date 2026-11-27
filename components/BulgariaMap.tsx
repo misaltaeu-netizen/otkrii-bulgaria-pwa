@@ -42,7 +42,15 @@ type Place = {
 export default function BulgariaMap({ places }: { places: Place[] }) {
   return (
     <div className="h-full w-full">
-      <MapContainer center={[42.7, 25.5]} zoom={7} className="h-full w-full" scrollWheelZoom={false}>
+      <MapContainer 
+        center={[42.7, 25.5]} 
+        zoom={7} 
+        className="h-full w-full" 
+        scrollWheelZoom={true}
+        touchZoom={true}
+        doubleClickZoom={true}
+        zoomControl={true}
+      >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

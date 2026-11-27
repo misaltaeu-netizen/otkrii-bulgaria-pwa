@@ -12,16 +12,22 @@ type PlaceItem = {
 
 export default function PlacesList({ places }: { places: PlaceItem[] }) {
   const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<'all' | 'visited' | 'new'>('all');
 
   const filtered = useMemo(() => {
+    let result = places;
+    if (filter === 'visited') result = result.filter((p) => p.visited);
+    if (filter === 'new') result = result.filter((p) => !p.visited);
     const q = query.trim().toLowerCase();
-    if (!q) return places;
-    return places.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q)
-    );
-  }, [places, query]);
+    if (q) {
+      result = result.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q)
+      );
+    }
+    return result;
+  }, [places, query, filter]);
 
   return (
     <div>
@@ -30,8 +36,23 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
         placeholder="Търси място..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="w-full mb-4 px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+        className="w-full mb-3 px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
       />
+      <div className="flex gap-2 mb-4">
+        {(['all', 'visited', 'new'] as const).map((f) => (
+          <button
+            key={f}
+            onClick={() => setFilter(f)}
+            className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+              filter === f
+                ? 'bg-primary text-white'
+                : 'bg-gray-100 text-gray-700'
+            }`}
+          >
+            {f === 'all' ? 'Всички' : f === 'visited' ? 'Посетени' : 'Нови'}
+          </button>
+        ))}
+      </div>
       <div className="space-y-3">
         {filtered.length === 0 ? (
           <p className="text-center text-gray-500 py-8">Няма намерени места</p>
