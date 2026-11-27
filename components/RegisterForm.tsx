@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 export default function RegisterForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -13,6 +14,16 @@ export default function RegisterForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
+
+    if (password !== confirmPassword) {
+      setError('Паролите не съвпадат');
+      return;
+    }
+    if (password.length < 6) {
+      setError('Паролата трябва да е поне 6 символа');
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await fetch('/api/auth/register', {
@@ -58,6 +69,17 @@ export default function RegisterForm() {
           minLength={6}
           className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
           placeholder="Парола"
+        />
+      </div>
+      <div>
+        <label className="block text-sm font-medium mb-1">Потвърди парола</label>
+        <input
+          type="password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          required
+          className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+          placeholder="Потвърди парола"
         />
       </div>
       <button

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v11';
+const CACHE_NAME = 'otkrii-bulgaria-v12';
 const urlsToCache = [
   '/',
   '/places',

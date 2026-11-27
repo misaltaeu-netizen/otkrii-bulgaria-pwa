@@ -13,7 +13,7 @@ PWA за откриване на известни места в България
 ✅ Детайлна страница + „Бях тук“ (+10 точки)  
 ✅ Профил с прогрес, точки, значки и последни посещения  
 ✅ Класация  
-✅ PWA (manifest, service worker v11, offline страница, икони, **install prompt**)  
+✅ PWA (manifest, service worker v12, offline страница, икони, **install prompt**)  
 ✅ Neon Postgres + Prisma (40+ места в seed)  
 ✅ Sitemap и health check
 
