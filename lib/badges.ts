@@ -1,4 +1,4 @@
-export const BADGE_THRESHOLDS = [1, 5, 10, 15, 20, 25, 30];
+export const BADGE_THRESHOLDS = [1, 5, 10, 15, 20, 25, 30, 35];
 
 export function getUnlockedBadges(visitedCount: number) {
   return BADGE_THRESHOLDS.filter((t) => visitedCount >= t);

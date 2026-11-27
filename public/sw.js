@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v3';
+const CACHE_NAME = 'otkrii-bulgaria-v4';
 const urlsToCache = ['/', '/places', '/profile', '/login', '/register', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
