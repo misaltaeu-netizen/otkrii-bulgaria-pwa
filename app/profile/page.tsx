@@ -60,6 +60,12 @@ export default async function ProfilePage() {
         <p className="mt-4 text-lg font-semibold">
           Точки: {points}
         </p>
+        <Link
+          href="/leaderboard"
+          className="mt-3 inline-flex text-sm text-primary font-medium"
+        >
+          Виж класацията →
+        </Link>
       </div>
 
       <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-4">
