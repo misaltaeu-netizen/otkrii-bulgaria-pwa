@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v9';
+const CACHE_NAME = 'otkrii-bulgaria-v10';
 const urlsToCache = [
   '/',
   '/places',
@@ -10,6 +10,10 @@ const urlsToCache = [
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
+  '/markers/marker-icon-2x-green.png',
+  '/markers/marker-icon-2x-red.png',
+  '/markers/marker-icon-2x-blue.png',
+  '/markers/marker-shadow.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -50,6 +54,10 @@ self.addEventListener('fetch', (event) => {
           .catch(() => {
             if (event.request.mode === 'navigate') {
               return caches.match('/offline') || caches.match('/');
+            }
+            // Return cached marker icons even if offline
+            if (event.request.url.includes('/markers/')) {
+              return caches.match(event.request);
             }
           })
       );

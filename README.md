@@ -16,7 +16,7 @@ PWA мобилно уеб приложение за откриване и отб
 ## Настройка локално
 
 1. Копирай `.env.example` в `.env.local` и попълни:
-   - `DATABASE_URL` — Neon Postgres connection string
+   - `DATABASE_URL` — Neon Postgres connection string (препоръчително pooled connection за serverless)
    - `JWT_SECRET` — дълъг случаен низ
    - `NEXT_PUBLIC_APP_URL` — http://localhost:3000
 2. Инсталирай зависимости:
@@ -41,7 +41,7 @@ PWA мобилно уеб приложение за откриване и отб
 
 1. Създай проект в Vercel и свържи с това repo: https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa
 2. Добави Environment Variables:
-   - `DATABASE_URL`
+   - `DATABASE_URL` (Neon pooled connection string за по-добра производителност)
    - `JWT_SECRET`
    - `NEXT_PUBLIC_APP_URL` (твоят Vercel URL, напр. `https://otkrii-bulgaria.vercel.app`)
 3. Build командата е настроена в `vercel.json` / `package.json` да изпълнява `prisma generate && next build`.
@@ -53,6 +53,7 @@ PWA мобилно уеб приложение за откриване и отб
 - Middleware за защита на routes
 - Интерактивна карта с маркери (зелен = посетено, червен = още не) + popup към детайл
 - Бутон „Моето местоположение“ на картата (син маркер) с геолокация
+- Локални marker икони (работи по-добре offline / PWA)
 - Списък с места с търсене, филтър (Всички / Посетени / Нови + по категория) и детайлна страница
 - Детайлна страница на място с изображение, категория, линк към Google Maps, обратно към списъка и бутон „Бях тук“ (+10 точки)
 - Профил с прогрес бар, точки и значки (1, 5, 10, 15, 20, 25, 30, 35 места)
@@ -70,7 +71,7 @@ PWA мобилно уеб приложение за откриване и отб
 - `components/` — UI компоненти
 - `lib/` — auth, prisma, badges, categories
 - `prisma/` — схема и seed
-- `public/` — PWA assets (manifest, icons, sw.js)
+- `public/` — PWA assets (manifest, icons, sw.js, markers/)
 - `middleware.ts` — auth redirects
 
 Проектът е готов за деплой на Vercel.
@@ -79,8 +80,10 @@ Repo: https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa
 
 ## Последни подобрения
 
+- Локални Leaflet marker икони в `/public/markers/` за по-надеждна работа в PWA/offline
+- Подобрен Service Worker (v10) с кеширане на маркерите
 - Споделен util за етикети на категории (`lib/categories.ts`)
-- Offline страница (`/offline`) + по-добър Service Worker (v9)
+- Offline страница (`/offline`) + по-добър Service Worker
 - `robots.txt`
 - Пълна функционалност: auth, карта, списък, детайл, профил, значки, класация, PWA
 
