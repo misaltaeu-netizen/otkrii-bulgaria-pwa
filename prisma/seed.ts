@@ -283,6 +283,46 @@ const places = [
     imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800',
     category: 'historical',
   },
+  {
+    name: 'Казанлък',
+    description: 'Град на розите, известен с Тракийската гробница и фестивала на розата.',
+    lat: 42.6167,
+    lng: 25.4,
+    imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
+    category: 'city',
+  },
+  {
+    name: 'Банско',
+    description: 'Популярен ски курорт в Пирин, известен с автентична архитектура и природа.',
+    lat: 41.8369,
+    lng: 23.4883,
+    imageUrl: 'https://images.unsplash.com/photo-1551632811-561732d1e306?w=800',
+    category: 'nature',
+  },
+  {
+    name: 'Рила',
+    description: 'Най-високата планина на Балканите с връх Мусала и множество езера.',
+    lat: 42.133,
+    lng: 23.583,
+    imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800',
+    category: 'nature',
+  },
+  {
+    name: 'Созопол',
+    description: 'Стар черноморски град с антична история, църкви и красиви плажове.',
+    lat: 42.4178,
+    lng: 27.6953,
+    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',
+    category: 'city',
+  },
+  {
+    name: 'Велико Търново',
+    description: 'Средновековна столица на България, с крепостта Царевец и възрожденски къщи.',
+    lat: 43.0812,
+    lng: 25.629,
+    imageUrl: 'https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=800',
+    category: 'historical',
+  },
 ];
 
 async function main() {
