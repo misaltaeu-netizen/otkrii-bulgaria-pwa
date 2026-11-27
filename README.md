@@ -55,19 +55,20 @@ PWA мобилно уеб приложение за откриване и отб
 - Бутон „Моето местоположение“ на картата (син маркер) с геолокация
 - Списък с места с търсене, филтър (Всички / Посетени / Нови + по категория) и детайлна страница
 - Детайлна страница на място с изображение, категория, линк към Google Maps, обратно към списъка и бутон „Бях тук“ (+10 точки)
-- Профил с прогрес бар, точки и значки (1, 5, 10, 15, 20, 25, 30, 40 места)
+- Профил с прогрес бар, точки и значки (1, 5, 10, 15, 20, 25, 30, 35 места)
 - Списък с последни посещения в профила
 - Класация (leaderboard) с топ потребители по точки
-- PWA: manifest, икони, service worker (v9) с offline страница, safe-area за iOS
+- PWA: manifest, икони, service worker за offline-friendly, safe-area за iOS
+- Offline страница (`/offline`)
 - Готов за деплой на Vercel (prisma generate в build)
 
-Нови места се добавят с ред в таблицата `places` или чрез seed (40+ места с категории вече са в seed.ts).
+Нови места се добавят с ред в таблицата `places` или чрез seed (35+ места с категории вече са в seed.ts).
 
 ## Структура
 
 - `app/` — страници и API routes
 - `components/` — UI компоненти
-- `lib/` — auth, prisma, badges
+- `lib/` — auth, prisma, badges, categories
 - `prisma/` — схема и seed
 - `public/` — PWA assets (manifest, icons, sw.js)
 - `middleware.ts` — auth redirects
@@ -76,13 +77,11 @@ PWA мобилно уеб приложение за откриване и отб
 
 Repo: https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa
 
-## След деплой на Vercel
+## Последни подобрения
 
-1. Увери се, че `DATABASE_URL` сочи към Neon и схемата е push-ната (можеш да изпълниш `npx prisma db push` локално с production URL или чрез Vercel CLI).
-2. За да seed-неш местата на production базата:
-   ```bash
-   DATABASE_URL="your-neon-url" npm run db:seed
-   ```
-3. Провери, че приложението работи: регистрация → карта → отбелязване на място → профил/класация.
+- Споделен util за етикети на категории (`lib/categories.ts`)
+- Offline страница (`/offline`) + по-добър Service Worker (v9)
+- `robots.txt`
+- Пълна функционалност: auth, карта, списък, детайл, профил, значки, класация, PWA
 
-Проектът е напълно готов за production деплой.
+**Готов за деплой на Vercel.** Свържи repo-то, добави `DATABASE_URL`, `JWT_SECRET` и `NEXT_PUBLIC_APP_URL`, след което `prisma db push` + seed.
