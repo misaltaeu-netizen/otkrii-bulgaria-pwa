@@ -32,7 +32,7 @@ export default async function HomePage() {
         Посетени: {visitedCount} / {places.length}
       </p>
       <p className="text-xs text-gray-400 mb-3 text-center">
-        Зелен маркер = посетено · Червен = още не
+        Зелен маркер = посетено · Червен = още не · Син = ти
       </p>
       <div className="h-[70vh] w-full rounded-xl overflow-hidden shadow">
         <MapClient places={mapPlaces} />

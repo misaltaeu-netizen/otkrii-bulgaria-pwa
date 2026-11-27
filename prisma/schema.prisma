@@ -32,6 +32,7 @@ model Place {
   lat         Float
   lng         Float
   imageUrl    String
+  category    String   @default("other")
   createdAt   DateTime @default(now())
   visits      Visit[]
 }

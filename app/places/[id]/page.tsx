@@ -4,7 +4,7 @@ import { redirect, notFound } from 'next/navigation';
 import VisitButton from '@/components/VisitButton';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, MapPin } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,6 +28,7 @@ export default async function PlaceDetailPage({
   if (!place) notFound();
 
   const visited = place.visits.length > 0;
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lng}`;
 
   return (
     <main className="p-4 max-w-lg mx-auto">
@@ -52,7 +53,17 @@ export default async function PlaceDetailPage({
         )}
       </div>
       <h1 className="text-2xl font-bold mb-2">{place.name}</h1>
-      <p className="text-gray-600 mb-6 leading-relaxed">{place.description}</p>
+      <p className="text-gray-600 mb-4 leading-relaxed">{place.description}</p>
+
+      <a
+        href={mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 text-sm text-primary mb-6 font-medium"
+      >
+        <MapPin size={16} />
+        Отвори в Google Maps
+      </a>
 
       <div className="bg-green-50 border border-green-100 rounded-xl p-4 mb-4 text-sm">
         <p className="font-medium text-green-800">
