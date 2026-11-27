@@ -5,6 +5,7 @@ import VisitButton from '@/components/VisitButton';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, MapPin } from 'lucide-react';
+import { getCategoryLabel } from '@/lib/categories';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,12 +55,7 @@ export default async function PlaceDetailPage({
       </div>
       <h1 className="text-2xl font-bold mb-1">{place.name}</h1>
       <p className="text-sm text-primary mb-3 font-medium">
-        {place.category === 'monastery' ? 'Манастир' :
-         place.category === 'church' ? 'Църква' :
-         place.category === 'city' ? 'Град' :
-         place.category === 'nature' ? 'Природа' :
-         place.category === 'historical' ? 'История' :
-         place.category === 'park' ? 'Парк' : place.category}
+        {getCategoryLabel(place.category)}
       </p>
       <p className="text-gray-600 mb-4 leading-relaxed">{place.description}</p>
 
@@ -75,7 +71,7 @@ export default async function PlaceDetailPage({
 
       <div className="bg-green-50 border border-green-100 rounded-xl p-4 mb-4 text-sm">
         <p className="font-medium text-green-800">
-          {visited ? '✓ Вече си посетил това място' : 'Отбележи посещението и вземи +10 точки'}
+          {visited ? '✓ Вече си посетил това место' : 'Отбележи посещението и вземи +10 точки'}
         </p>
       </div>
 
