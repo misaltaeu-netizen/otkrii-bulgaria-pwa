@@ -12,8 +12,9 @@ PWA за откриване на известни места в България
 ✅ Списъ с търсене и филтри  
 ✅ Детайлна страница + „Бях тук“ (+10 точки)  
 ✅ Профил с прогрес, точки, значки и последни посещения  
+✅ Споделяне на прогрес (Web Share / clipboard)
 ✅ Класация  
-✅ PWA (manifest, service worker v13, offline страница, икони, **install prompt**)  
+✅ PWA (manifest, service worker v14, offline страница, икони, **install prompt**)  
 ✅ Neon Postgres + Prisma (43 уникални места в seed)  
 ✅ Sitemap и health check
 
@@ -57,6 +58,7 @@ PWA за откриване на известни места в България
 - Списъ с търсене, филтри по категория и статус
 - Детайлна страница с изображение, Google Maps линк и бутон „Бях тук“
 - Профил с прогрес бар, точки, значки и последни посещения
+✅ Споделяне на прогрес (Web Share / clipboard)
 - Класация с маскирани имейли
 - PWA с install prompt, offline страница и service worker
 - Sitemap (`/sitemap.xml`) и health check (`/api/health`)
@@ -64,3 +66,7 @@ PWA за откриване на известни места в България
 Нови места се добавят чрез seed или директно в таблицата `places`.
 
 **Готов за деплой на Vercel.** Свържи repo-to, добави `DATABASE_URL`, `JWT_SECRET` и `NEXT_PUBLIC_APP_URL`, след което `prisma db push` + seed.
+
+## Последна актуализация
+
+Добавено споделяне на прогрес от профила. Service Worker v14. Проектът е напълно готов за деплой.

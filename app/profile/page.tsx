@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import LogoutButton from '@/components/LogoutButton';
+import ShareProgress from '@/components/ShareProgress';
 import { BADGE_THRESHOLDS, getPoints, getNextBadge } from '@/lib/badges';
 
 export const dynamic = 'force-dynamic';
@@ -121,6 +122,7 @@ export default async function ProfilePage() {
         </div>
       ) : null}
 
+      <ShareProgress visited={visitedCount} total={totalPlaces} points={points} />
       <LogoutButton />
     </main>
   );
