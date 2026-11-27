@@ -1,51 +1,75 @@
 import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { redirect } from 'next/navigation';
-import { getEarnedBadges, BADGES } from '@/lib/badges';
+import LogoutButton from '@/components/LogoutButton';
+import { BADGE_THRESHOLDS, getPoints, getNextBadge } from '@/lib/badges';
 
 export default async function ProfilePage() {
   const user = await getSession();
   if (!user) redirect('/login');
 
-  const visitCount = await prisma.visit.count({ where: { userId: user.id } });
-  const points = visitCount * 10;
-  const earned = getEarnedBadges(visitCount);
-  const nextBadge = BADGES.find((b) => b.requiredVisits > visitCount);
+  const [totalPlaces, visitedCount] = await Promise.all([
+    prisma.place.count(),
+    prisma.visit.count({ where: { userId: user.id } }),
+  ]);
+
+  const points = getPoints(visitedCount);
+  const progress = totalPlaces > 0 ? Math.round((visitedCount / totalPlaces) * 100) : 0;
+  const nextBadge = getNextBadge(visitedCount);
 
   return (
     <main className="p-4 max-w-lg mx-auto">
-      <h1 className="text-2xl font-bold mb-2">Профил</h1>
-      <p className="text-gray-500 mb-6">{user.email}</p>
+      <h1 className="text-2xl font-bold mb-6">Профил</h1>
 
-      <div className="bg-white rounded-xl p-5 shadow-sm mb-6">
-        <div className="text-3xl font-bold text-primary">{points}</div>
-        <div className="text-sm text-gray-500">точки</div>
-        <div className="mt-2 text-sm">Посетени места: {visitCount}</div>
-        {nextBadge && (
-          <div className="mt-3 text-sm text-gray-600">
-            Следваща значка: {nextBadge.name} ({nextBadge.requiredVisits - visitCount} места)
+      <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-4">
+        <p className="text-sm text-gray-500">{user.email}</p>
+        <div className="mt-4">
+          <div className="flex justify-between text-sm mb-1">
+            <span>Посетени места</span>
+            <span className="font-semibold">
+              {visitedCount} / {totalPlaces}
+            </span>
           </div>
+          <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-primary transition-all"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          {nextBadge && (
+            <p className="text-xs text-gray-500 mt-2">
+              Още {nextBadge - visitedCount} места до следващата значка
+            </p>
+          )}
+        </div>
+        <p className="mt-4 text-lg font-semibold">Точки: {points}</p>
+      </div>
+
+      <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-6">
+        <h2 className="font-semibold mb-3">Значки</h2>
+        <div className="flex flex-wrap gap-2">
+          {BADGE_THRESHOLDS.map((threshold) => {
+            const unlocked = visitedCount >= threshold;
+            return (
+              <div
+                key={threshold}
+                className={`px-3 py-1.5 rounded-full text-sm font-medium ${
+                  unlocked
+                    ? 'bg-amber-100 text-amber-800'
+                    : 'bg-gray-100 text-gray-400'
+                }`}
+              >
+                {unlocked ? '🏆' : '🔒'} {threshold} места
+              </div>
+            );
+          })}
+        </div>
+        {visitedCount === 0 && (
+          <p className="text-sm text-gray-500 mt-3">Посети поне едно място, за да отключиш първата значка!</p>
         )}
       </div>
 
-      <h2 className="font-semibold mb-3">Значки</h2>
-      <div className="grid grid-cols-2 gap-3">
-        {BADGES.map((badge) => {
-          const has = earned.some((e) => e.id === badge.id);
-          return (
-            <div
-              key={badge.id}
-              className={`p-3 rounded-xl border text-center ${
-                has ? 'bg-green-50 border-green-200' : 'bg-gray-50 border-gray-200 opacity-60'
-              }`}
-            >
-              <div className="text-2xl mb-1">{badge.icon}</div>
-              <div className="font-medium text-sm">{badge.name}</div>
-              <div className="text-xs text-gray-500">{badge.description}</div>
-            </div>
-          );
-        })}
-      </div>
+      <LogoutButton />
     </main>
   );
 }
