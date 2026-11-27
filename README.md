@@ -4,6 +4,8 @@ PWA мобилно уеб приложение за откриване и отб
 
 **Статус: Готов за деплой на Vercel.**
 
+Repo: https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa
+
 ## Технологии
 
 - Next.js 15 (App Router)
@@ -16,7 +18,7 @@ PWA мобилно уеб приложение за откриване и отб
 ## Настройка локално
 
 1. Копирай `.env.example` в `.env.local` и попълни:
-   - `DATABASE_URL` — Neon Postgres connection string (препоръчително pooled connection за serverless)
+   - `DATABASE_URL` — Neon Postgres connection string (**препоръчително pooled** за serverless)
    - `JWT_SECRET` — дълъг случаен низ
    - `NEXT_PUBLIC_APP_URL` — http://localhost:3000
 2. Инсталирай зависимости:
@@ -41,7 +43,7 @@ PWA мобилно уеб приложение за откриване и отб
 
 1. Създай проект в Vercel и свържи с това repo: https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa
 2. Добави Environment Variables:
-   - `DATABASE_URL` (Neon pooled connection string за по-добра производителност)
+   - `DATABASE_URL` (Neon **pooled** connection string)
    - `JWT_SECRET`
    - `NEXT_PUBLIC_APP_URL` (твоят Vercel URL, напр. `https://otkrii-bulgaria.vercel.app`)
 3. Build командата е настроена в `vercel.json` / `package.json` да изпълнява `prisma generate && next build`.
@@ -50,7 +52,7 @@ PWA мобилно уеб приложение за откриване и отб
 ## Функции (пълнофункционални)
 
 - Регистрация / вход с имейл и парола (JWT в httpOnly cookie)
-- Middleware за защита на routes
+- Middleware за защита на routes (с публичен `/offline`)
 - Интерактивна карта с маркери (зелен = посетено, червен = още не) + popup към детайл
 - Бутон „Моето местоположение“ на картата (син маркер) с геолокация
 - Локални marker икони (работи по-добре offline / PWA)
@@ -59,11 +61,12 @@ PWA мобилно уеб приложение за откриване и отб
 - Профил с прогрес бар, точки и значки (1, 5, 10, 15, 20, 25, 30, 35 места)
 - Списък с последни посещения в профила
 - Класация (leaderboard) с топ потребители по точки
-- PWA: manifest, икони, service worker за offline-friendly, safe-area за iOS
+- PWA: manifest, икони, service worker (v11) за offline-friendly, safe-area за iOS, **install prompt**
 - Offline страница (`/offline`)
+- Sitemap (`/sitemap.xml`)
 - Готов за деплой на Vercel (prisma generate в build)
 
-Нови места се добавят с ред в таблицата `places` или чрез seed (35+ места с категории вече са в seed.ts).
+Нови места се добавят с ред в таблицата `places` или чрез seed (40 места с категории вече са в seed.ts).
 
 ## Структура
 
@@ -76,15 +79,12 @@ PWA мобилно уеб приложение за откриване и отб
 
 Проектът е готов за деплой на Vercel.
 
-Repo: https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa
-
 ## Последни подобрения
 
-- Локални Leaflet marker икони в `/public/markers/` за по-надеждна работа в PWA/offline
-- Подобрен Service Worker (v10) с кеширане на маркерите
-- Споделен util за етикети на категории (`lib/categories.ts`)
-- Offline страница (`/offline`) + по-добър Service Worker
-- `robots.txt`
-- Пълна функционалност: auth, карта, списък, детайл, профил, значки, класация, PWA
+- Install prompt за PWA (показва се автоматично когато е възможно)
+- Service Worker v11 с по-добра offline поддръжка
+- Sitemap и публичен `/offline`
+- Подобрен `.env.example` с Neon pooled tip
+- Middleware позволява `/offline` без логин
 
 **Готов за деплой на Vercel.** Свържи repo-то, добави `DATABASE_URL`, `JWT_SECRET` и `NEXT_PUBLIC_APP_URL`, след което `prisma db push` + seed.

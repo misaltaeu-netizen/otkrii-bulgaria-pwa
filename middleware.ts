@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-const publicPaths = ['/login', '/register'];
+const publicPaths = ['/login', '/register', '/offline'];
 
 export function middleware(request: NextRequest) {
   const token = request.cookies.get('session')?.value;
@@ -20,7 +20,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  if (token && isPublic) {
+  if (token && isPublic && pathname !== '/offline') {
     return NextResponse.redirect(new URL('/', request.url));
   }
 
@@ -28,5 +28,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|icon-|manifest|sw\\.js).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|icon-|manifest|sw\\.js|robots\\.txt|sitemap\\.xml).*)'],
 };
