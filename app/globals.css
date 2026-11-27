@@ -12,7 +12,8 @@ body {
   background: var(--background);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
-  padding-bottom: env(safe-area-inset-bottom);
+  /* space for bottom nav + iOS home indicator */
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 .leaflet-container {
@@ -23,6 +24,12 @@ body {
 }
 
 /* Improve touch targets */
-button, a {
+button,
+a {
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Bottom nav safe area for notched phones / PWA standalone */
+.safe-area-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
