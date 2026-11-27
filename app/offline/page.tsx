@@ -1,12 +1,13 @@
 import Link from 'next/link';
+import { WifiOff } from 'lucide-react';
 
 export default function OfflinePage() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
-      <div className="text-5xl mb-4">📡</div>
+      <WifiOff size={64} className="text-gray-400 mb-4" />
       <h1 className="text-2xl font-bold mb-2">Няма връзка</h1>
       <p className="text-gray-600 mb-6 max-w-xs">
-        Изглежда си офлайн. Провери интернет връзката и опитай отново.
+        Изглежда си офлайн. Провери интернет връзката и опитай отново. Картата и списъкът работят и без мрежа, ако са били отворени преди.
       </p>
       <Link
         href="/"

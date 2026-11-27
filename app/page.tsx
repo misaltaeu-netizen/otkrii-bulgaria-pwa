@@ -2,6 +2,7 @@ import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { redirect } from 'next/navigation';
 import MapClient from '@/components/MapClient';
+import { getPoints, getNextBadge } from '@/lib/badges';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,13 +25,28 @@ export default async function HomePage() {
   }));
 
   const visitedCount = mapPlaces.filter((p) => p.visited).length;
+  const total = places.length;
+  const points = getPoints(visitedCount);
+  const nextBadge = getNextBadge(visitedCount);
+  const progress = total > 0 ? Math.round((visitedCount / total) * 100) : 0;
 
   return (
     <main className="p-4 max-w-lg mx-auto">
       <h1 className="text-2xl font-bold mb-1 text-center">Открий България</h1>
       <p className="text-sm text-gray-500 mb-1 text-center">
-        Посетени: {visitedCount} / {places.length}
+        Посетени: {visitedCount} / {total} · {points} точки
       </p>
+      {nextBadge && (
+        <p className="text-xs text-amber-600 mb-2 text-center">
+          Следваща значка: {nextBadge} места
+        </p>
+      )}
+      <div className="h-2 bg-gray-200 rounded-full mb-3 overflow-hidden">
+        <div
+          className="h-full bg-primary transition-all"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
       <p className="text-xs text-gray-400 mb-4 text-center">
         Зелен маркер = посетено · Червен = още не · Син = ти
       </p>
