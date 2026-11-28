@@ -3,8 +3,9 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import ServiceWorker from '@/components/ServiceWorker';
 import InstallPrompt from '@/components/InstallPrompt';
+import { getAppUrl } from '@/lib/app-url';
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://otkrii-bulgaria.vercel.app';
+const APP_URL = getAppUrl();
 
 export const metadata: Metadata = {
   title: {

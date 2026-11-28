@@ -1,7 +1,8 @@
 import { MetadataRoute } from 'next';
+import { getAppUrl } from '@/lib/app-url';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_APP_URL || 'https://otkrii-bulgaria.vercel.app';
+  const base = getAppUrl();
   return [
     { url: base, lastModified: new Date(), changeFrequency: 'daily', priority: 1 },
     { url: `${base}/places`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
