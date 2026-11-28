@@ -22,6 +22,7 @@ export default async function PlacesPage() {
     description: p.description,
     visited: p.visits.length > 0,
     category: p.category,
+    region: p.region,
     lat: p.lat,
     lng: p.lng,
   }));

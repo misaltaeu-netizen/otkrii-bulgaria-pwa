@@ -88,7 +88,7 @@ export default async function HomePage() {
           <div className="h-full flex items-center justify-center bg-gray-50 rounded-xl">
             <p className="text-gray-500 text-center px-4">
               Няма добавени места все още.<br />
-              След деплой извикай /api/seed или /api/seed-more за да заредиш местата.
+              След деплой извикай /api/setup и /api/seed с ?secret=SEED_SECRET, за да заредиш местата.
             </p>
           </div>
         ) : (

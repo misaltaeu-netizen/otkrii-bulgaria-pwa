@@ -30,9 +30,10 @@ export default async function PlaceDetailPage({
 
   const visited = place.visits.length > 0;
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
+  const attribution = [place.imageAuthor, place.imageLicense].filter(Boolean).join(', ');
 
   return (
-    <main className="p-4 max-w-lg mx-auto">
+    <main className="p-4 max-w-lg mx-auto pb-24">
       <Link
         href="/places"
         className="inline-flex items-center gap-1 text-sm text-primary mb-4 active:opacity-70"
@@ -44,15 +45,44 @@ export default async function PlaceDetailPage({
       <PlaceImage
         src={place.imageUrl}
         alt={place.name}
-        className="relative w-full h-56 rounded-2xl overflow-hidden mb-5 shadow-sm"
+        className="relative w-full h-56 rounded-2xl overflow-hidden mb-2 shadow-sm"
         priority
       />
+      {attribution && (
+        <p className="text-[11px] text-gray-500 mb-4 leading-snug">
+          {place.imageIsAi ? 'Генерирана илюстрация. ' : 'Снимка: '}
+          {place.imageSourceUrl ? (
+            <a href={place.imageSourceUrl} className="underline underline-offset-2" rel="noreferrer">
+              {attribution}
+            </a>
+          ) : (
+            attribution
+          )}
+          {!place.imageIsAi && ' · Wikimedia Commons'}
+        </p>
+      )}
 
       <h1 className="text-2xl font-bold mb-1">{place.name}</h1>
       <p className="text-sm text-primary mb-3 font-medium">
         {getCategoryLabel(place.category)}
+        {place.region ? ` · ${place.region}` : ''}
       </p>
       <p className="text-gray-600 mb-4 leading-relaxed">{place.description}</p>
+
+      {place.practical && (
+        <div className="bg-amber-50 border border-amber-100 rounded-xl p-4 mb-4 text-sm text-amber-950">
+          <p className="font-medium mb-1">Практическа информация</p>
+          <p className="leading-relaxed">{place.practical}</p>
+        </div>
+      )}
+
+      {place.wikiUrl && (
+        <p className="text-sm mb-4">
+          <a href={place.wikiUrl} className="text-primary underline underline-offset-2" rel="noreferrer">
+            Източник: Уикипедия
+          </a>
+        </p>
+      )}
 
       <div className="flex gap-3 mb-5">
         <a
