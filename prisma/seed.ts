@@ -483,9 +483,114 @@ const places = [
     imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800',
     category: 'historical',
   },
+  {
+    name: 'Царевец',
+    description: 'Средновековната крепост Царевец във Велико Търново – столица на Второто българско царство.',
+    lat: 43.0833,
+    lng: 25.65,
+    imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800',
+    category: 'historical',
+  },
+  {
+    name: 'Бачковски манастир',
+    description: 'Вторият по големина манастир в България, основан през XI век, с уникална архитектура.',
+    lat: 41.9417,
+    lng: 24.8542,
+    imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800',
+    category: 'monastery',
+  },
+  {
+    name: 'Троянски манастир',
+    description: 'Един от най-големите манастири в България, известен с чудотворната икона „Троеручица“.',
+    lat: 42.8667,
+    lng: 24.7833,
+    imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800',
+    category: 'monastery',
+  },
+  {
+    name: 'Перперикон',
+    description: 'Древен скален град в Родопите, светилище от хилядолетия, свързано с тракийската култура.',
+    lat: 41.7167,
+    lng: 25.4667,
+    imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
+    category: 'historical',
+  },
+  {
+    name: 'Белоградчишка крепост',
+    description: 'Средновековна крепост сред Белоградчишките скали.',
+    lat: 43.627,
+    lng: 22.683,
+    imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800',
+    category: 'historical',
+  },
+  {
+    name: 'Варненски аквариум',
+    description: 'Морски аквариум в Морската градина на Варна с богата експозиция.',
+    lat: 43.214,
+    lng: 27.915,
+    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',
+    category: 'park',
+  },
+  {
+    name: 'Калиакра',
+    description: 'Красив нос на Черно море с историческа крепост и живописни скали.',
+    lat: 43.361,
+    lng: 28.466,
+    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800',
+    category: 'nature',
+  },
+  {
+    name: 'Мелник',
+    description: 'Най-малкият град в България, известен с виното, възрожденската архитектура и пясъчните пирамиди.',
+    lat: 41.523,
+    lng: 23.393,
+    imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800',
+    category: 'city',
+  },
+  {
+    name: 'Пясъчните пирамиди в Мелник',
+    description: 'Уникални природни образувания близо до Мелник.',
+    lat: 41.53,
+    lng: 23.4,
+    imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
+    category: 'nature',
+  },
+  {
+    name: 'Роженски манастир',
+    description: 'Един от най-старите и най-големи манастири в Пирин.',
+    lat: 41.533,
+    lng: 23.433,
+    imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800',
+    category: 'monastery',
+  },
 ];
 
 async function main() {
+  console.log('Seeding places (upsert)...');
+  let created = 0;
+  let updated = 0;
+  for (const place of places) {
+    const existing = await prisma.place.findUnique({ where: { name: place.name } });
+    if (existing) {
+      await prisma.place.update({
+        where: { name: place.name },
+        data: {
+          description: place.description,
+          lat: place.lat,
+          lng: place.lng,
+          imageUrl: place.imageUrl,
+          category: place.category,
+        },
+      });
+      updated++;
+    } else {
+      await prisma.place.create({ data: place });
+      created++;
+    }
+  }
+  console.log(`Seed completed: ${created} created, ${updated} updated (total in list: ${places.length})`);
+}
+ {
   const existing = await prisma.place.count();
   if (existing > 0) {
     console.log(`Places already seeded (${existing}). Skipping.`);

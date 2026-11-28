@@ -15,10 +15,10 @@ PWA за откриване на известни места в България
 ✅ Споделяне на прогрес (Web Share / clipboard)  
 ✅ Класация (топ 20)  
 ✅ PWA (manifest, service worker v21, offline страница, икони, install prompt)  
-✅ Neon Postgres + Prisma (60+ уникални места в seed)  
+✅ Neon Postgres + Prisma (70+ уникални места в seed)  
 ✅ Sitemap и health check  
 
-**Последна актуализация:** displayName в класация, security headers, защита на seed endpoints, SW v21.
+**Последна актуализация:** разширен seed до 70+ места с upsert логика, displayName в класация, security headers, защита на seed endpoints, SW v21.
 
 ## Локално стартиране
 
