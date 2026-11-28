@@ -10,7 +10,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Липсват данни' }, { status: 400 });
     }
 
-    const user = await prisma.user.findUnique({ where: { email: email.toLowerCase().trim() } });
+    const user = await prisma.user.findUnique({ where: { email: String(email).toLowerCase().trim() } });
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       return NextResponse.json({ error: 'Грешен имейл или парола' }, { status: 401 });
     }
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     await createSession(user.id);
     return NextResponse.json({ success: true });
   } catch (err: any) {
-    console.error('Login error:', err);
+    console.error('Login error:', err?.message || err);
     return NextResponse.json({ error: 'Сървърна грешка' }, { status: 500 });
   }
 }
