@@ -26,7 +26,7 @@ export default function VisitButton({
       navigator.geolocation.getCurrentPosition(resolve, reject, {
         enableHighAccuracy: true,
         timeout: 15000,
-        maximumAge: 30000,
+        maximumAge: 0,
       });
     });
   }

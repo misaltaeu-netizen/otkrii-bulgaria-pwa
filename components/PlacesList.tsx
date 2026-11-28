@@ -61,10 +61,14 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
 
     const q = query.trim().toLowerCase();
     if (q) {
+      // Името и областта съвпадат по част от думата, описанието само по начало на дума,
+      // за да не излизат случайни резултати (напр. „рил“ в „април“).
+      const wordStart = new RegExp(`(^|[^\\p{L}])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u');
       result = result.filter(
         (p) =>
           (p.name || '').toLowerCase().includes(q) ||
-          (p.description || '').toLowerCase().includes(q)
+          (p.region || '').toLowerCase().includes(q) ||
+          wordStart.test((p.description || '').toLowerCase())
       );
     }
 

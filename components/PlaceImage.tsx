@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function PlaceImage({
   src,
@@ -17,6 +17,16 @@ export default function PlaceImage({
 }) {
   const [error, setError] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // Снимката може да се зареди преди хидратацията и тогава onLoad не се извиква.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete) {
+      if (img.naturalWidth > 0) setLoaded(true);
+      else setError(true);
+    }
+  }, [src]);
 
   if (!src || error) {
     return (
@@ -34,6 +44,7 @@ export default function PlaceImage({
       {/* native img: onError fallback needs a plain element */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
