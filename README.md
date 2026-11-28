@@ -14,11 +14,12 @@ PWA за откриване на известни места в България
 ✅ Профил с прогрес бар, точки, именувани значки и последни посещения  
 ✅ Споделяне на прогрес (Web Share / clipboard)  
 ✅ Класация (топ 20)  
-✅ PWA (manifest, service worker v21, offline страница, икони, install prompt)  
+✅ PWA (manifest, service worker v23, offline страница, икони, install prompt)  
 ✅ Neon Postgres + Prisma (70+ места в локалния seed; повече чрез API endpoints)  
 ✅ Sitemap и health check  
+✅ Seed/setup ендпойнти защитени с SEED_SECRET в production  
 
-**Последна актуализация:** разширен локален seed до 50+ места, поправка на заглавието, готовност за Vercel.
+**Последна актуализация:** защитени seed/setup ендпойнти с SEED_SECRET, SW v23, поправки на координати, готовност за production деплой на Vercel.
 
 ## Локално стартиране
 
@@ -49,10 +50,11 @@ PWA за откриване на известни места в България
    - `DATABASE_URL` (Neon **pooled** connection string)
    - `JWT_SECRET`
    - `NEXT_PUBLIC_APP_URL` (твоят Vercel URL, напр. `https://otkrii-bulgaria.vercel.app`)
+   - `SEED_SECRET` (опционално, но **препоръчително** — защитава `/api/seed*`)  
 3. Build командата е настроена в `vercel.json` / `package.json` да изпълнява `prisma generate && next build`.
 4. След първи деплой изпълни seed:
    - Локално с `DATABASE_URL` от Vercel: `npx prisma db push && npm run db:seed`
-   - Или извикай `/api/seed`, `/api/seed-more`, `/api/seed-extra` (с SEED_SECRET в production).
+   - Или извикай `/api/seed?secret=ТВОЯ_SEED_SECRET`, `/api/seed-100?secret=...` и т.н.
 
 ## Функции
 
