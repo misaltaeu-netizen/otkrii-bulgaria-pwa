@@ -54,10 +54,30 @@ export async function upsertCatalog(prisma: PrismaClient) {
     }
   }
 
+  // Премахва места, които вече не са в каталога (стари имена и дубликати).
+  // Посещенията към тях се трият изрично, за да няма „сираци“ и при база без foreign keys.
+  // Това е единствената разрушителна стъпка на seed-а и е описана в README.
   const names = catalog.map((p) => p.name);
-  const pruned = await prisma.place.deleteMany({
+  const stale = await prisma.place.findMany({
     where: { name: { notIn: names } },
+    select: { id: true, name: true },
   });
+  const staleIds = stale.map((p) => p.id);
+  let removedVisits = 0;
+  if (staleIds.length > 0) {
+    const [visits] = await prisma.$transaction([
+      prisma.visit.deleteMany({ where: { placeId: { in: staleIds } } }),
+      prisma.place.deleteMany({ where: { id: { in: staleIds } } }),
+    ]);
+    removedVisits = visits.count;
+  }
 
-  return { created, updated, pruned: pruned.count, total: catalog.length };
+  return {
+    created,
+    updated,
+    pruned: stale.length,
+    prunedNames: stale.map((p) => p.name),
+    removedVisits,
+    total: catalog.length,
+  };
 }
