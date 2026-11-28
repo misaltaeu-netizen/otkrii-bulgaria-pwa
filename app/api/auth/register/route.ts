@@ -5,9 +5,17 @@ import { createSession } from '@/lib/auth';
 
 export async function POST(req: Request) {
   try {
-    const { email, password, displayName } = await req.json();
+    const body = await req.json();
+    const email = String(body.email || '').toLowerCase().trim();
+    const password = String(body.password || '');
+    const displayName =
+      typeof body.displayName === 'string' ? body.displayName.trim().slice(0, 40) : null;
+
     if (!email || !password || password.length < 6) {
-      return NextResponse.json({ error: 'Невалидни данни' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'Невалидни данни (имейл и парола мин. 6 символа)' },
+        { status: 400 }
+      );
     }
 
     const existing = await prisma.user.findUnique({ where: { email } });
@@ -17,10 +25,10 @@ export async function POST(req: Request) {
 
     const passwordHash = await bcrypt.hash(password, 10);
     const user = await prisma.user.create({
-      data: { 
-        email, 
+      data: {
+        email,
         passwordHash,
-        displayName: displayName?.trim() || null,
+        displayName: displayName || null,
       },
     });
 
