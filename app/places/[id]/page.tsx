@@ -15,7 +15,7 @@ export default async function PlaceDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const user = await getSession();
-  if (!user) redirect('/login');
+  if (!user) redirect('/api/auth/expired');
 
   const { id } = await params;
 

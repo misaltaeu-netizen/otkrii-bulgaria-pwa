@@ -5,7 +5,7 @@ import { MAX_VISIT_DISTANCE_KM, distanceKm, formatDistanceKm } from '@/lib/geo';
 
 export async function POST(req: Request) {
   const user = await getSession();
-  if (!user) return NextResponse.json({ error: 'Неоторизиран' }, { status: 401 });
+  if (!user) return NextResponse.json({ error: 'Влез в профила си, за да продължиш' }, { status: 401 });
 
   let body: { placeId?: string; lat?: number; lng?: number };
   try {
