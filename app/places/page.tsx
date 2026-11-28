@@ -32,7 +32,7 @@ export default async function PlacesPage() {
       {listItems.length === 0 ? (
         <div className="text-center py-12 text-gray-500">
           <p>Няма добавени места все още.</p>
-          <p className="text-sm mt-2">Използвай seed ендпойнтите за да заредиш данни.</p>
+          <p className="text-sm mt-2">След деплой извикай /api/seed (с ?secret=SEED_SECRET в production) или локално npm run db:seed.</p>
         </div>
       ) : (
         <PlacesList places={listItems} />
