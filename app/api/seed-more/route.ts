@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
+import { authorizeSeed } from '@/lib/seed-auth';
 
 const morePlaces = [
   { name: 'Мусала', description: 'Най-високият връх на Балканите (2925 м). Походът е за опитни планинари.', lat: 42.1794, lng: 23.5856, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Musala_from_Yastrebets.jpg/1280px-Musala_from_Yastrebets.jpg', category: 'nature' },
@@ -14,16 +15,9 @@ const morePlaces = [
   { name: 'Ловеч', description: 'Град с покрит мост и крепост Хисаря.', lat: 43.1333, lng: 24.7167, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Lovech_covered_bridge.jpg/1280px-Lovech_covered_bridge.jpg', category: 'city' },
 ];
 
-function authorize(req: Request) {
-  if (process.env.NODE_ENV !== 'production') return true;
-  const secret = process.env.SEED_SECRET;
-  if (!secret) return false;
-  const url = new URL(req.url);
-  return url.searchParams.get('secret') === secret;
-}
-
 export async function GET(req: Request) {
-  if (!authorize(req)) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  const denied = authorizeSeed(req);
+  if (denied) return denied;
   const prisma = new PrismaClient();
   try {
     for (const place of morePlaces) {
