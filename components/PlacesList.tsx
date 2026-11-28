@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { CATEGORY_LABELS } from '@/lib/categories';
 import { LocateFixed } from 'lucide-react';
@@ -37,10 +37,12 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
   const [userLoc, setUserLoc] = useState<{ lat: number; lng: number } | null>(null);
   const [locating, setLocating] = useState(false);
 
+  const safePlaces = Array.isArray(places) ? places : [];
+
   const categories = useMemo(() => {
-    const set = new Set(places.map((p) => p.category));
+    const set = new Set(safePlaces.map((p) => p.category).filter(Boolean));
     return Array.from(set).sort();
-  }, [places]);
+  }, [safePlaces]);
 
   function requestLocation() {
     if (!navigator.geolocation) return;
@@ -57,9 +59,9 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
   }
 
   const filtered = useMemo(() => {
-    let result = places.map((p) => {
+    let result = safePlaces.map((p) => {
       const dist =
-        userLoc != null
+        userLoc != null && Number.isFinite(p.lat) && Number.isFinite(p.lng)
           ? haversine(userLoc.lat, userLoc.lng, p.lat, p.lng)
           : null;
       return { ...p, distance: dist };
@@ -73,19 +75,19 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
     if (q) {
       result = result.filter(
         (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q)
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.description || '').toLowerCase().includes(q)
       );
     }
 
     if (sortBy === 'distance' && userLoc) {
       result.sort((a, b) => (a.distance ?? 9999) - (b.distance ?? 9999));
     } else {
-      result.sort((a, b) => a.name.localeCompare(b.name, 'bg'));
+      result.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'bg'));
     }
 
     return result;
-  }, [places, filter, category, query, sortBy, userLoc]);
+  }, [safePlaces, filter, category, query, sortBy, userLoc]);
 
   return (
     <div>
@@ -168,7 +170,7 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
                   <h2 className="font-semibold truncate">{p.name}</h2>
                   <p className="text-xs text-primary mt-0.5">
                     {CATEGORY_LABELS[p.category] ?? p.category}
-                    {p.distance != null && (
+                    {p.distance != null && Number.isFinite(p.distance) && (
                       <span className="text-gray-400 ml-2">
                         · {p.distance < 1 ? `${Math.round(p.distance * 1000)} м` : `${p.distance.toFixed(1)} км`}
                       </span>
