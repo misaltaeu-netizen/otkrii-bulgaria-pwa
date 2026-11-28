@@ -2,14 +2,11 @@ import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 import { authorizeSeed } from '@/lib/seed-auth';
 
-
-
 export async function GET(req: Request) {
   const denied = authorizeSeed(req);
   if (denied) return denied;
   const prisma = new PrismaClient();
   try {
-    // Create tables manually with raw SQL if they don't exist
     await prisma.$executeRawUnsafe(`
       CREATE TABLE IF NOT EXISTS "User" (
         "id" TEXT NOT NULL,
@@ -21,6 +18,8 @@ export async function GET(req: Request) {
       );
     `);
     await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "User_email_key" ON "User"("email");`);
+    // Add displayName if missing
+    await prisma.$executeRawUnsafe(`ALTER TABLE "User" ADD COLUMN IF NOT EXISTS "displayName" TEXT;`);
 
     await prisma.$executeRawUnsafe(`
       CREATE TABLE IF NOT EXISTS "Session" (
