@@ -39,6 +39,10 @@ export const metadata: Metadata = {
     title: 'Открий България',
     description: 'Откривай известни места в България и трупай точки и значки',
   },
+  icons: {
+    icon: '/icon-192.png',
+    apple: '/icon-192.png',
+  },
 };
 
 export const viewport: Viewport = {
@@ -57,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" href="/icon-192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="theme-color" content="#16a34a" />
       </head>
       <body className="min-h-screen">
         {children}
