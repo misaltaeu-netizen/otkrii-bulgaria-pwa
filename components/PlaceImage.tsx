@@ -29,6 +29,8 @@ export default function PlaceImage({
       {!loaded && (
         <div className="absolute inset-0 bg-gray-200 animate-pulse" />
       )}
+      {/* native img: remote Wikimedia domains vary; onError fallback needs a plain element */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt={alt}
