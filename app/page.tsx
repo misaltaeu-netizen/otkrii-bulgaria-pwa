@@ -38,7 +38,7 @@ export default async function HomePage() {
       </p>
       {nextBadge && (
         <p className="text-xs text-amber-600 mb-2 text-center">
-          Следваща значка: {nextBadge} места
+          Следваща значка: {nextBadge.name} ({nextBadge.threshold} места)
         </p>
       )}
       <div className="h-2 bg-gray-200 rounded-full mb-3 overflow-hidden">

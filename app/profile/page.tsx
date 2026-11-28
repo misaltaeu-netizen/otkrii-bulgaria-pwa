@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import LogoutButton from '@/components/LogoutButton';
 import ShareProgress from '@/components/ShareProgress';
-import { BADGE_THRESHOLDS, getPoints, getNextBadge } from '@/lib/badges';
+import { BADGES, getPoints, getNextBadge } from '@/lib/badges';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,7 +49,7 @@ export default async function ProfilePage() {
           </div>
           {nextBadge ? (
             <p className="text-xs text-gray-500 mt-2">
-              Още {nextBadge - visitedCount} места до следващата значка
+              Още {nextBadge.threshold - visitedCount} места до значката „{nextBadge.name}“
             </p>
           ) : null}
           {!nextBadge && visitedCount > 0 ? (
@@ -71,15 +71,26 @@ export default async function ProfilePage() {
 
       <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-4">
         <h2 className="font-semibold mb-3">Значки</h2>
-        <div className="flex flex-wrap gap-2">
-          {BADGE_THRESHOLDS.map((threshold) => {
-            const unlocked = visitedCount >= threshold;
-            const badgeClass = unlocked
-              ? 'px-3 py-1.5 rounded-full text-sm font-medium bg-amber-100 text-amber-800'
-              : 'px-3 py-1.5 rounded-full text-sm font-medium bg-gray-100 text-gray-400';
+        <div className="grid grid-cols-2 gap-2">
+          {BADGES.map((badge) => {
+            const unlocked = visitedCount >= badge.threshold;
             return (
-              <div key={threshold} className={badgeClass}>
-                {unlocked ? '🏆' : '🔒'} {threshold} места
+              <div
+                key={badge.threshold}
+                className={`p-3 rounded-xl text-sm ${
+                  unlocked
+                    ? 'bg-amber-50 border border-amber-200 text-amber-900'
+                    : 'bg-gray-50 border border-gray-100 text-gray-400'
+                }`}
+                title={badge.description}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-lg">{unlocked ? badge.emoji : '🔒'}</span>
+                  <div>
+                    <div className="font-medium">{badge.name}</div>
+                    <div className="text-xs opacity-75">{badge.threshold} места</div>
+                  </div>
+                </div>
               </div>
             );
           })}
