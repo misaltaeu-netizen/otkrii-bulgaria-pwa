@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Component, ReactNode } from 'react';
 import { LocateFixed } from 'lucide-react';
 
 const BulgariaMap = dynamic(() => import('@/components/BulgariaMap'), {
@@ -21,10 +21,41 @@ type Place = {
   visited: boolean;
 };
 
+class MapErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="h-full w-full flex items-center justify-center bg-gray-100 rounded-xl">
+          <p className="text-gray-500 text-center px-4">
+            Картата не може да се зареди.<br />
+            Опитай да презаредиш страницата.
+          </p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function MapClient({ places }: { places: Place[] }) {
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [locating, setLocating] = useState(false);
   const [locError, setLocError] = useState('');
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   function locateMe() {
     if (!navigator.geolocation) {
@@ -46,13 +77,19 @@ export default function MapClient({ places }: { places: Place[] }) {
     );
   }
 
-  useEffect(() => {
-    // Optional: auto-locate on first load if permission already granted
-  }, []);
+  if (!mounted) {
+    return (
+      <div className="h-full w-full flex items-center justify-center bg-gray-100 rounded-xl">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+      </div>
+    );
+  }
 
   return (
     <div className="relative h-full w-full">
-      <BulgariaMap places={places} userLocation={userLocation} />
+      <MapErrorBoundary>
+        <BulgariaMap places={places || []} userLocation={userLocation} />
+      </MapErrorBoundary>
       <button
         onClick={locateMe}
         disabled={locating}
