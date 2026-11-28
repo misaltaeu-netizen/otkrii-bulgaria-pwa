@@ -32,7 +32,7 @@ export default function LoginForm() {
       await deferredPrompt.userChoice;
       setDeferredPrompt(null);
     } else if (isIOS) {
-      alert('На iPhone: натисни бутона Сподели (квадрат със стрелка) → "Добави към началния екран"');
+      alert('На iPhone: натисни бутона Сподели (квадрат със стрелка) → „Добави към началния екран“');
     }
   }
 
@@ -50,7 +50,9 @@ export default function LoginForm() {
       if (!res.ok) {
         setError(data.error || 'Грешка при вход');
       } else {
-        router.push('/');
+        const from = new URLSearchParams(window.location.search).get('from');
+        const target = from && from.startsWith('/') && !from.startsWith('//') ? from : '/';
+        router.push(target);
         router.refresh();
       }
     } catch {
