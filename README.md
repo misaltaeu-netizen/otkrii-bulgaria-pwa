@@ -15,14 +15,15 @@ PWA за откриване на известни места в България
 ✅ Споделяне на прогрес (Web Share / clipboard)  
 ✅ Класация с маскирани имейли / displayName  
 ✅ PWA (manifest, service worker v28, offline страница, икони, install prompt)  
-✅ Neon Postgres + Prisma (100+ места в локалния seed; повече чрез API endpoints)  
+✅ Neon Postgres + Prisma (100+ места в локалния seed; повече чрез API endpoints, включително 100 Национални туристически обекта)  
 ✅ Sitemap и health check  
 ✅ Seed/setup ендпойнти защитени с SEED_SECRET в production  
 ✅ Бързи връзки от началната страница  
 ✅ Персонализирано поздравление  
 ✅ Security headers + Open Graph  
 
-**Последна актуализация:** SW v28, финална production polish, пълна готовност за Vercel.
+**Последна актуализация:** SW v28, финална production polish, пълна готовност за Vercel.  
+**Статус на деплой:** Проектът е напълно готов за production деплой на Vercel. Build-ът минава успешно, всички основни функции (автентикация, карта, списък, детайл, профил, точки/значки, PWA) са имплементирани.
 
 ## Локално стартиране
 
@@ -57,11 +58,11 @@ PWA за откриване на известни места в България
 3. Build командата е настроена в `vercel.json` / `package.json` да изпълнява `prisma generate && next build`.
 4. След първи деплой изпълни seed:
    - Локално с `DATABASE_URL` от Vercel: `npx prisma db push && npm run db:seed`
-   - Или извикай `/api/seed?secret=ТВОЯ_SEED_SECRET`, `/api/seed-100?secret=...` и т.н.
+   - Или извикай `/api/seed?secret=ТВОЯ_SEED_SECRET` (и другите seed ендпойнти ако искаш повече места)
 
 ## Функции
 
-- Регистрация / вход с имейл и парола
+- Регистрация / вход с email и парола
 - Middleware за защита на routes
 - Интерактивна карта с маркери + „Моето местоположение“
 - Списък с търсене, филтри по категория и статус
