@@ -82,7 +82,9 @@ export default async function LeaderboardPage() {
                         r.id === user.id ? 'text-primary' : ''
                       }`}
                     >
-                      {r.id === user.id ? 'Ти' : maskEmail(r.email)}
+                      {r.id === user.id
+                        ? 'Ти'
+                        : (r.displayName?.trim() || maskEmail(r.email))}
                     </span>
                   </div>
                   <div className="text-right shrink-0 pl-2">
