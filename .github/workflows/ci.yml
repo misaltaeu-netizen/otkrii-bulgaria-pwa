@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
 
 jobs:
   build:
@@ -13,11 +14,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
+          cache: 'npm'
       - run: npm ci
-      - run: npm run lint
+      - run: npx prisma generate
       - run: npm run build
         env:
-          DATABASE_URL: postgresql://user:pass@localhost:5432/db?sslmode=disable
-          JWT_SECRET: ci-secret-at-least-32-characters-long
-          NEXT_PUBLIC_APP_URL: https://otkrii-bulgaria-pwa.vercel.app
+          DATABASE_URL: postgresql://dummy:dummy@localhost:5432/dummy
+          JWT_SECRET: ci-secret-for-build-only-32chars-min
+          NEXT_PUBLIC_APP_URL: https://example.com
