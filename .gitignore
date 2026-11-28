@@ -8,3 +8,5 @@ node_modules
 prisma/migrations
 tsconfig.tsbuildinfo
 *.tsbuildinfo
+__pycache__/
+*.pyc
