@@ -1,12 +1,64 @@
 import { NextResponse } from 'next/server';
-import { execSync } from 'child_process';
+import { PrismaClient } from '@prisma/client';
 
 export async function GET() {
+  const prisma = new PrismaClient();
   try {
-    // This will create the tables if they don't exist
-    execSync('npx prisma db push --accept-data-loss', { stdio: 'inherit' });
-    return NextResponse.json({ success: true, message: 'Таблиците са създадени' });
+    // Create tables manually with raw SQL if they don't exist
+    await prisma.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS "User" (
+        "id" TEXT NOT NULL,
+        "email" TEXT NOT NULL,
+        "passwordHash" TEXT NOT NULL,
+        "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        CONSTRAINT "User_pkey" PRIMARY KEY ("id")
+      );
+    `);
+    await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "User_email_key" ON "User"("email");`);
+
+    await prisma.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS "Session" (
+        "id" TEXT NOT NULL,
+        "token" TEXT NOT NULL,
+        "userId" TEXT NOT NULL,
+        "expiresAt" TIMESTAMP(3) NOT NULL,
+        "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        CONSTRAINT "Session_pkey" PRIMARY KEY ("id")
+      );
+    `);
+    await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "Session_token_key" ON "Session"("token");`);
+
+    await prisma.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS "Place" (
+        "id" TEXT NOT NULL,
+        "name" TEXT NOT NULL,
+        "description" TEXT NOT NULL,
+        "lat" DOUBLE PRECISION NOT NULL,
+        "lng" DOUBLE PRECISION NOT NULL,
+        "imageUrl" TEXT NOT NULL,
+        "category" TEXT NOT NULL DEFAULT 'other',
+        "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        CONSTRAINT "Place_pkey" PRIMARY KEY ("id")
+      );
+    `);
+    await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "Place_name_key" ON "Place"("name");`);
+
+    await prisma.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS "Visit" (
+        "id" TEXT NOT NULL,
+        "userId" TEXT NOT NULL,
+        "placeId" TEXT NOT NULL,
+        "visitedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        CONSTRAINT "Visit_pkey" PRIMARY KEY ("id")
+      );
+    `);
+    await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "Visit_userId_placeId_key" ON "Visit"("userId", "placeId");`);
+
+    return NextResponse.json({ success: true, message: 'Таблиците са създадени успешно' });
   } catch (err: any) {
-    return NextResponse.json({ error: err?.message || 'Failed' }, { status: 500 });
+    console.error(err);
+    return NextResponse.json({ error: err?.message || 'Failed to create tables' }, { status: 500 });
+  } finally {
+    await prisma.$disconnect();
   }
 }
