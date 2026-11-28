@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
+import { authorizeSeed } from '@/lib/seed-auth';
 
 const places = [
   { name: 'Рилски манастир', description: 'Духовното сърце на България. Основан през X век, обект на ЮНЕСКО.', lat: 42.1333, lng: 23.3406, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Rila_Monastery%2C_August_2013.jpg/1280px-Rila_Monastery%2C_August_2013.jpg', category: 'monastery' },
@@ -14,7 +15,10 @@ const places = [
   { name: 'Седемте рилски езера', description: 'Седем ледникови езера в Рила – едно от най-красивите места в България.', lat: 42.1950, lng: 23.3300, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Seven_Rila_Lakes.jpg/1280px-Seven_Rila_Lakes.jpg', category: 'nature' },
 ];
 
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = authorizeSeed(req);
+  if (denied) return denied;
+
   const prisma = new PrismaClient();
   try {
     for (const place of places) {
