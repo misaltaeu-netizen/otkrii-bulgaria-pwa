@@ -14,8 +14,8 @@ PWA за откриване на известни места в България
 ✅ Профил с прогрес бар, точки, значки и последни посещения  
 ✅ Споделяне на прогрес (Web Share / clipboard)  
 ✅ Класация (топ 20)  
-✅ PWA (manifest, service worker v15, offline страница, икони, install prompt)  
-✅ Neon Postgres + Prisma (43+ уникални места в seed)  
+✅ PWA (manifest, service worker v16, offline страница, икони, install prompt)  
+✅ Neon Postgres + Prisma (50+ уникални места в seed)  
 ✅ Sitemap и health check  
 
 ## Локално стартиране
@@ -67,4 +67,4 @@ PWA за откриване на известни места в България
 
 Нови места се добавят чрез seed или директно в таблицата `places`.
 
-**Готов за деплой на Vercel.** Свържи repo-to, добави `DATABASE_URL`, `JWT_SECRET` и `NEXT_PUBLIC_APP_URL`, след което `prisma db push` + seed.
+**Готов за деплой на Vercel.** Свържи repo-to (https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa), добави `DATABASE_URL` (Neon pooled), `JWT_SECRET` и `NEXT_PUBLIC_APP_URL`, след което `prisma db push` + seed. Проектът е пълнофункционален PWA.
