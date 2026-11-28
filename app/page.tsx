@@ -36,22 +36,33 @@ export default async function HomePage() {
       <p className="text-sm text-gray-500 mb-1 text-center">
         Посетени: {visitedCount} / {total} · {points} точки
       </p>
-      {nextBadge && (
+      {nextBadge && total > 0 && (
         <p className="text-xs text-amber-600 mb-2 text-center">
           Следваща значка: {nextBadge.name} ({nextBadge.threshold} места)
         </p>
       )}
-      <div className="h-2 bg-gray-200 rounded-full mb-3 overflow-hidden">
-        <div
-          className="h-full bg-primary transition-all"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
+      {total > 0 && (
+        <div className="h-2 bg-gray-200 rounded-full mb-3 overflow-hidden">
+          <div
+            className="h-full bg-primary transition-all"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      )}
       <p className="text-xs text-gray-400 mb-4 text-center">
         Зелен маркер = посетено · Червен = още не · Син = ти
       </p>
       <div className="h-[70vh] w-full rounded-xl overflow-hidden shadow">
-        <MapClient places={mapPlaces} />
+        {total === 0 ? (
+          <div className="h-full flex items-center justify-center bg-gray-50 rounded-xl">
+            <p className="text-gray-500 text-center px-4">
+              Няма добавени места все още.<br />
+              Използвай seed ендпойнтите за да заредиш данни.
+            </p>
+          </div>
+        ) : (
+          <MapClient places={mapPlaces} />
+        )}
       </div>
     </main>
   );
