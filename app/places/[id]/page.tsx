@@ -2,7 +2,7 @@ import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { redirect, notFound } from 'next/navigation';
 import VisitButton from '@/components/VisitButton';
-import Image from 'next/image';
+import PlaceImage from '@/components/PlaceImage';
 import Link from 'next/link';
 import { ArrowLeft, MapPin } from 'lucide-react';
 import { getCategoryLabel } from '@/lib/categories';
@@ -41,18 +41,13 @@ export default async function PlaceDetailPage({
         Назад към списъка
       </Link>
 
-      <div className="relative w-full h-56 rounded-2xl overflow-hidden mb-5 bg-gray-200 shadow-sm">
-        {place.imageUrl && (
-          <Image
-            src={place.imageUrl}
-            alt={place.name}
-            fill
-            className="object-cover"
-            unoptimized
-            priority
-          />
-        )}
-      </div>
+      <PlaceImage
+        src={place.imageUrl}
+        alt={place.name}
+        className="relative w-full h-56 rounded-2xl overflow-hidden mb-5 shadow-sm"
+        priority
+      />
+
       <h1 className="text-2xl font-bold mb-1">{place.name}</h1>
       <p className="text-sm text-primary mb-3 font-medium">
         {getCategoryLabel(place.category)}
@@ -71,7 +66,7 @@ export default async function PlaceDetailPage({
 
       <div className="bg-green-50 border border-green-100 rounded-xl p-4 mb-4 text-sm">
         <p className="font-medium text-green-800">
-          {visited ? '✓ Вече си посетил това место' : 'Отбележи посещението и вземи +10 точки'}
+          {visited ? '✓ Вече си посетил това място' : 'Отбележи посещението и вземи +10 точки'}
         </p>
       </div>
 
