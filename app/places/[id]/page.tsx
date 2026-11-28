@@ -6,6 +6,8 @@ import PlaceImage from '@/components/PlaceImage';
 import Link from 'next/link';
 import { ArrowLeft, MapPin, Navigation } from 'lucide-react';
 import { getCategoryLabel } from '@/lib/categories';
+import { getCatalogPlace } from '@/lib/catalog';
+import PlaceDetails from '@/components/PlaceDetails';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,6 +31,7 @@ export default async function PlaceDetailPage({
   if (!place) notFound();
 
   const visited = place.visits.length > 0;
+  const details = getCatalogPlace(place.name)?.details;
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
   const attribution = [place.imageAuthor, place.imageLicense].filter(Boolean).join(', ');
 
@@ -75,6 +78,8 @@ export default async function PlaceDetailPage({
         {place.region ? ` · ${place.region}` : ''}
       </p>
       <p className="text-gray-600 mb-4 leading-relaxed">{place.description}</p>
+
+      <PlaceDetails details={details} />
 
       {place.practical && (
         <div className="bg-amber-50 border border-amber-100 rounded-xl p-4 mb-4 text-sm text-amber-950">

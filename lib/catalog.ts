@@ -15,12 +15,32 @@ export type CatalogPlace = {
   imageSourceUrl: string;
   imageIsAi: boolean;
   wikiUrl: string;
+  /** Подробности за посетителя (по раздели). Четат се директно от каталога, не от базата. */
+  details?: PlaceDetails;
+  /** Вътрешно: източниците, на които се базират подробностите. */
+  sources?: string[];
   /** Вътрешно: Commons файлът, ползван като образец за AI илюстрацията. Не се записва в базата. */
   sourceRef?: string;
 };
 
+export type PlaceDetails = {
+  history?: string[];
+  significance?: string[];
+  legends?: string[];
+  miracles?: string[];
+  facts?: string[];
+  tips?: string[];
+};
+
 export function getCatalog(): CatalogPlace[] {
   return places as CatalogPlace[];
+}
+
+let byName: Map<string, CatalogPlace> | null = null;
+
+export function getCatalogPlace(name: string): CatalogPlace | undefined {
+  if (!byName) byName = new Map(getCatalog().map((p) => [p.name, p]));
+  return byName.get(name);
 }
 
 export async function upsertCatalog(prisma: PrismaClient) {
