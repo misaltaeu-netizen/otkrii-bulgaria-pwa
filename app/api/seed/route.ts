@@ -14,16 +14,7 @@ const places = [
   { name: 'Седемте рилски езера', description: 'Седем ледникови езера в Рила – едно от най-красивите места в България.', lat: 42.1950, lng: 23.3300, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Seven_Rila_Lakes.jpg/1280px-Seven_Rila_Lakes.jpg', category: 'nature' },
 ];
 
-function authorize(req: Request) {
-  if (process.env.NODE_ENV !== 'production') return true;
-  const secret = process.env.SEED_SECRET;
-  if (!secret) return false;
-  const url = new URL(req.url);
-  return url.searchParams.get('secret') === secret;
-}
-
-export async function GET(req: Request) {
-  if (!authorize(req)) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+export async function GET() {
   const prisma = new PrismaClient();
   try {
     for (const place of places) {
