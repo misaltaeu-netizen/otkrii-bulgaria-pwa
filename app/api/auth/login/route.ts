@@ -25,11 +25,8 @@ export async function POST(req: Request) {
 
     await createSession(user.id);
     return NextResponse.json({ success: true });
-  } catch (err: any) {
-    console.error('Login error:', err?.message || err);
-    return NextResponse.json(
-      { error: 'Сървърна грешка: ' + (err?.message || 'unknown') },
-      { status: 500 }
-    );
+  } catch (err) {
+    console.error('Login error:', err);
+    return NextResponse.json({ error: 'Сървърна грешка. Опитай отново.' }, { status: 500 });
   }
 }
