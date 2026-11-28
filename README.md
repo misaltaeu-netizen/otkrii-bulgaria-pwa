@@ -14,7 +14,7 @@ PWA за откриване на известни места в България
 ✅ Профил с прогрес бар, точки, именувани значки и последни посещения  
 ✅ Споделяне на прогрес (Web Share / clipboard)  
 ✅ Класация с маскирани имейли / displayName  
-✅ PWA (manifest, service worker v28, offline страница, икони, install prompt)  
+✅ PWA (manifest, service worker v30, offline страница, икони, install prompt)  
 ✅ Neon Postgres + Prisma (100+ места в локалния seed; повече чрез API endpoints, включително 100 Национални туристически обекта)  
 ✅ Sitemap и health check  
 ✅ Seed/setup ендпойнти защитени с SEED_SECRET в production  
@@ -22,7 +22,7 @@ PWA за откриване на известни места в България
 ✅ Персонализирано поздравление  
 ✅ Security headers + Open Graph  
 
-**Последна актуализация:** SW v29, финална production polish + CI, пълна готовност за Vercel.  
+**Последна актуализация:** SW v30, Node engines, финална production polish.
 **Статус на деплой:** Проектът е напълно готов за production деплой на Vercel. Build-ът минава успешно, всички основни функции (автентикация, карта, списък, детайл, профил, точки/значки, PWA) са имплементирани.
 
 ## Локално стартиране
@@ -32,17 +32,21 @@ PWA за откриване на известни места в България
    git clone https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa.git
    cd otkrii-bulgaria-pwa
    ```
-2. Копирай `.env.example` в `.env.local` и попълни:
-   - `DATABASE_URL` — Neon Postgres (**препоръчително pooled** connection string с `pgbouncer=true`)
-   - `JWT_SECRET` — дълъг случаен низ (минимум 32 символа)
-   - `NEXT_PUBLIC_APP_URL` — `http://localhost:3000`
-3. Инсталирай и seed:
+2. Инсталирай зависимости:
    ```bash
    npm install
+   ```
+3. Копирай `.env.example` в `.env` и попълни:
+   - `DATABASE_URL` — Neon Postgres connection string
+   - `JWT_SECRET` — дълъг случаен низ (мин. 32 символа)
+   - `NEXT_PUBLIC_APP_URL` — `http://localhost:3000`
+   - `SEED_SECRET` — опционално за защита на seed ендпойнтите
+4. Създай таблиците и сейдни данните:
+   ```bash
    npx prisma db push
    npm run db:seed
    ```
-4. Стартирай:
+5. Стартирай:
    ```bash
    npm run dev
    ```
@@ -54,7 +58,7 @@ PWA за откриване на известни места в България
    - `DATABASE_URL` (Neon **pooled** connection string)
    - `JWT_SECRET`
    - `NEXT_PUBLIC_APP_URL` (твоят Vercel URL, напр. `https://otkrii-bulgaria.vercel.app`)
-   - `SEED_SECRET` (опционално, но **препоръчително** — защитава `/api/seed*`)  
+   - `SEED_SECRET` (опционално, но **препоръчително** — защитава `/api/seed*`)
 3. Build командата е настроена в `vercel.json` / `package.json` да изпълнява `prisma generate && next build`.
 4. След първи деплой изпълни seed:
    - Локално с `DATABASE_URL` от Vercel: `npx prisma db push && npm run db:seed`

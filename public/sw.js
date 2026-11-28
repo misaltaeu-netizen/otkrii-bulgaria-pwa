@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v29';
+const CACHE_NAME = 'otkrii-bulgaria-v30';
 const urlsToCache = [
   '/',
   '/places',
@@ -52,37 +52,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests: network first, fallback to cache then offline page
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() =>
-          caches.match(event.request).then((cached) => cached || caches.match('/offline'))
-        )
-    );
-    return;
-  }
-
-  // Static assets: cache first
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
+    caches.match(event.request).then((response) => {
+      if (response) return response;
       return fetch(event.request)
-        .then((response) => {
-          if (response.ok && response.type === 'basic') {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
+        .then((res) => {
+          if (!res || res.status !== 200 || res.type !== 'basic') return res;
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          return res;
         })
-        .catch(() => new Response('', { status: 503 }));
+        .catch(() => caches.match('/offline'));
     })
   );
 });
