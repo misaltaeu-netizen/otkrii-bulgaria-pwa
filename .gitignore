@@ -10,3 +10,4 @@ tsconfig.tsbuildinfo
 *.tsbuildinfo
 __pycache__/
 *.pyc
+public/places/

@@ -7,11 +7,13 @@ export default function PlaceImage({
   alt,
   className = '',
   priority = false,
+  aiLabel = false,
 }: {
   src: string | null | undefined;
   alt: string;
   className?: string;
   priority?: boolean;
+  aiLabel?: boolean;
 }) {
   const [error, setError] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -29,7 +31,7 @@ export default function PlaceImage({
       {!loaded && (
         <div className="absolute inset-0 bg-gray-200 animate-pulse" />
       )}
-      {/* native img: remote Wikimedia domains vary; onError fallback needs a plain element */}
+      {/* native img: onError fallback needs a plain element */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
@@ -41,6 +43,11 @@ export default function PlaceImage({
         onLoad={() => setLoaded(true)}
         onError={() => setError(true)}
       />
+      {aiLabel && (
+        <span className="absolute bottom-2 right-2 rounded-md bg-black/60 px-2 py-0.5 text-[11px] font-medium text-white">
+          AI илюстрация
+        </span>
+      )}
     </div>
   );
 }

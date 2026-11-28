@@ -15,6 +15,8 @@ export type CatalogPlace = {
   imageSourceUrl: string;
   imageIsAi: boolean;
   wikiUrl: string;
+  /** Вътрешно: Commons файлът, ползван като образец за AI илюстрацията. Не се записва в базата. */
+  sourceRef?: string;
 };
 
 export function getCatalog(): CatalogPlace[] {

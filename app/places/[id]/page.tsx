@@ -44,22 +44,29 @@ export default async function PlaceDetailPage({
 
       <PlaceImage
         src={place.imageUrl}
-        alt={place.name}
+        alt={place.imageIsAi ? `${place.name} (AI илюстрация)` : place.name}
         className="relative w-full h-56 rounded-2xl overflow-hidden mb-2 shadow-sm"
         priority
+        aiLabel={place.imageIsAi}
       />
-      {attribution && (
+      {place.imageIsAi ? (
         <p className="text-[11px] text-gray-500 mb-4 leading-snug">
-          {place.imageIsAi ? 'Генерирана илюстрация. ' : 'Снимка: '}
-          {place.imageSourceUrl ? (
-            <a href={place.imageSourceUrl} className="underline underline-offset-2" rel="noreferrer">
-              {attribution}
-            </a>
-          ) : (
-            attribution
-          )}
-          {!place.imageIsAi && ' · Wikimedia Commons'}
+          AI илюстрация по истинския вид на обекта, не е снимка.
         </p>
+      ) : (
+        attribution && (
+          <p className="text-[11px] text-gray-500 mb-4 leading-snug">
+            Снимка:{' '}
+            {place.imageSourceUrl ? (
+              <a href={place.imageSourceUrl} className="underline underline-offset-2" rel="noreferrer">
+                {attribution}
+              </a>
+            ) : (
+              attribution
+            )}
+            {' · Wikimedia Commons'}
+          </p>
+        )
       )}
 
       <h1 className="text-2xl font-bold mb-1">{place.name}</h1>
