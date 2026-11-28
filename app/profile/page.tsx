@@ -5,13 +5,14 @@ import Link from 'next/link';
 import LogoutButton from '@/components/LogoutButton';
 import ShareProgress from '@/components/ShareProgress';
 import { BADGES, getPoints, getNextBadge } from '@/lib/badges';
+import { placesLabel } from '@/lib/plural';
 import DisplayNameEditor from '@/components/DisplayNameEditor';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ProfilePage() {
   const user = await getSession();
-  if (!user) redirect('/login');
+  if (!user) redirect('/api/auth/expired');
 
   const [totalPlaces, visitedCount, recentVisits] = await Promise.all([
     prisma.place.count(),
@@ -49,7 +50,7 @@ export default async function ProfilePage() {
           </div>
           {nextBadge ? (
             <p className="text-xs text-gray-500 mt-2">
-              Още {nextBadge.threshold - visitedCount} места до значката „{nextBadge.name}“
+              Още {placesLabel(nextBadge.threshold - visitedCount)} до значката „{nextBadge.name}“
             </p>
           ) : null}
           {!nextBadge && visitedCount > 0 ? (
@@ -77,7 +78,7 @@ export default async function ProfilePage() {
             return (
               <div
                 key={badge.threshold}
-                className={`p-3 rounded-xl text-sm ${
+                className={`p-2.5 rounded-xl text-sm ${
                   unlocked
                     ? 'bg-amber-50 border border-amber-200 text-amber-900'
                     : 'bg-gray-50 border border-gray-100 text-gray-400'
@@ -85,10 +86,10 @@ export default async function ProfilePage() {
                 title={badge.description}
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-lg">{unlocked ? badge.emoji : '🔒'}</span>
-                  <div>
-                    <div className="font-medium">{badge.name}</div>
-                    <div className="text-xs opacity-75">{badge.threshold} места</div>
+                  <span className="text-base shrink-0">{unlocked ? badge.emoji : '🔒'}</span>
+                  <div className="min-w-0">
+                    <div className="font-medium leading-tight text-[13px]">{badge.name}</div>
+                    <div className="text-xs opacity-75">{placesLabel(badge.threshold)}</div>
                   </div>
                 </div>
               </div>
