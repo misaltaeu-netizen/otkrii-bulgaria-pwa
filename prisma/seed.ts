@@ -58,6 +58,27 @@ const places = [
   { name: 'Троянски манастир', description: 'Трети по големина манастир в България, известен с иконата на Богородица Троеручица.', lat: 42.8667, lng: 24.7833, imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800', category: 'monastery' },
   { name: 'Деветашка пещера', description: 'Огромна пещера с богата история и археология край Ловеч.', lat: 43.2333, lng: 24.8833, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'nature' },
   { name: 'Роженски манастир', description: 'Най-големият манастир в Родопите, с красива архитектура.', lat: 41.5333, lng: 24.7, imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800', category: 'monastery' },
+
+  { name: 'Витоша', description: 'Планина над София с красиви маршрути и панорамни гледки.', lat: 42.5833, lng: 23.2833, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'nature' },
+  { name: 'Копривщица', description: 'Възрожденски град, люлка на Априлското въстание.', lat: 42.6333, lng: 24.35, imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800', category: 'city' },
+  { name: 'Габрово', description: 'Градът на хумора с Етъра и красиви околности.', lat: 42.8742, lng: 25.3189, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Казанлък', description: 'Долината на розите и Тракийската гробница.', lat: 42.6167, lng: 25.4, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'city' },
+  { name: 'Шипка', description: 'Паметник на свободата и исторически връх.', lat: 42.75, lng: 25.3333, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'historical' },
+  { name: 'Бачковски манастир', description: 'Втори по големина манастир в България, в Родопите.', lat: 41.9417, lng: 24.85, imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800', category: 'monastery' },
+  { name: 'Асенова крепост', description: 'Средновековна крепост над Асеновград с красива гледка.', lat: 41.9833, lng: 24.8667, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'historical' },
+  { name: 'Кръстова гора', description: 'Свещено място в Родопите с красива природа.', lat: 41.8833, lng: 24.55, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'nature' },
+  { name: 'Пампорово', description: 'Популярен ски курорт в Родопите.', lat: 41.65, lng: 24.6833, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'nature' },
+  { name: 'Боровец', description: 'Най-старият ски курорт в България, в Рила.', lat: 42.2667, lng: 23.6, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'nature' },
+  { name: 'Банско', description: 'Популярен ски курорт и възрожденски град.', lat: 41.8333, lng: 23.4833, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Мелник', description: 'Най-малкият град с уникални пирамиди и вино.', lat: 41.5231, lng: 23.3936, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Рупите', description: 'Мястото на Ванга с красива природа и храм.', lat: 41.45, lng: 23.2667, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'historical' },
+  { name: 'Сандански', description: 'Спа град с топла вода и антични останки.', lat: 41.5667, lng: 23.2833, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Петрич', description: 'Град близо до границата с Гърция и Северна Македония.', lat: 41.4, lng: 23.2167, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Благоевград', description: 'Град в югозападна България с университет и природа.', lat: 42.0167, lng: 23.1, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Кюстендил', description: 'Град с минерални бани и красиви околности.', lat: 42.2833, lng: 22.6833, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'София - НДК', description: 'Национален дворец на културата в центъра на София.', lat: 42.6847, lng: 23.3189, imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800', category: 'city' },
+  { name: 'София - Борисова градина', description: 'Голям парк в центъра на София.', lat: 42.6833, lng: 23.3333, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'nature' },
+  { name: 'София - Витоша булевард', description: 'Главната пешеходна улица на София.', lat: 42.695, lng: 23.322, imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800', category: 'city' },
 ];
 
 async function main() {
