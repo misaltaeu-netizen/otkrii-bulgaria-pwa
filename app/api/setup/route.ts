@@ -1,16 +1,12 @@
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
+import { authorizeSeed } from '@/lib/seed-auth';
 
 
-function authorize(req: Request) {
-  if (process.env.NODE_ENV !== 'production') return true;
-  const secret = process.env.SEED_SECRET;
-  if (!secret) return false;
-  const url = new URL(req.url);
-  return url.searchParams.get('secret') === secret;
-}
+
 export async function GET(req: Request) {
-  if (!authorize(req)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const denied = authorizeSeed(req);
+  if (denied) return denied;
   const prisma = new PrismaClient();
   try {
     // Create tables manually with raw SQL if they don't exist
