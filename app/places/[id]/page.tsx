@@ -56,8 +56,6 @@ export default async function PlaceDetailPage({
 
       <a
         href={mapsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
         className="inline-flex items-center gap-2 text-sm text-primary mb-6 font-medium"
       >
         <MapPin size={16} />
