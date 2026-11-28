@@ -5,7 +5,7 @@ import { createSession } from '@/lib/auth';
 
 export async function POST(req: Request) {
   try {
-    const { email, password } = await req.json();
+    const { email, password, displayName } = await req.json();
     if (!email || !password || password.length < 6) {
       return NextResponse.json({ error: 'Невалидни данни' }, { status: 400 });
     }
@@ -17,7 +17,11 @@ export async function POST(req: Request) {
 
     const passwordHash = await bcrypt.hash(password, 10);
     const user = await prisma.user.create({
-      data: { email, passwordHash },
+      data: { 
+        email, 
+        passwordHash,
+        displayName: displayName?.trim() || null,
+      },
     });
 
     await createSession(user.id);

@@ -7,6 +7,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
 export type SessionUser = {
   id: string;
   email: string;
+  displayName: string | null;
 };
 
 export async function createSession(userId: string) {
@@ -45,7 +46,7 @@ export async function getSession(): Promise<SessionUser | null> {
       return null;
     }
 
-    return { id: session.user.id, email: session.user.email };
+    return { id: session.user.id, email: session.user.email, displayName: session.user.displayName };
   } catch {
     return null;
   }

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import LogoutButton from '@/components/LogoutButton';
 import ShareProgress from '@/components/ShareProgress';
 import { BADGES, getPoints, getNextBadge } from '@/lib/badges';
+import DisplayNameEditor from '@/components/DisplayNameEditor';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,9 +35,8 @@ export default async function ProfilePage() {
       <h1 className="text-2xl font-bold mb-6">Профил</h1>
 
       <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-4">
-        <p className="text-sm text-gray-500">
-          {emailLabel}
-        </p>
+        <DisplayNameEditor initialName={user.displayName} />
+        <p className="text-xs text-gray-500 mt-1">{emailLabel}</p>
         <div className="mt-4">
           <div className="flex justify-between text-sm mb-1">
             <span>Посетени места</span>

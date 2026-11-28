@@ -15,6 +15,7 @@ export default async function LeaderboardPage() {
     select: {
       id: true,
       email: true,
+      displayName: true,
       _count: { select: { visits: true } },
     },
     orderBy: { visits: { _count: 'desc' } },
@@ -25,6 +26,7 @@ export default async function LeaderboardPage() {
     .map((u) => ({
       id: u.id,
       email: u.email,
+      displayName: u.displayName,
       visited: u._count.visits,
       points: getPoints(u._count.visits),
     }))
