@@ -2,7 +2,7 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-// Expanded seed with 40+ unique places. Safe to run multiple times (upsert).
+// Expanded seed with 100+ unique places. Safe to run multiple times (upsert).
 // More places available via /api/seed, /api/seed-more, /api/seed-extra after deploy.
 const places = [
   { name: 'Рилски манастир', description: 'Най-големият и най-известен манастир в България, обект на ЮНЕСКО. Основан през X век.', lat: 42.1333, lng: 23.3403, imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800', category: 'monastery' },
@@ -79,6 +79,35 @@ const places = [
   { name: 'София - НДК', description: 'Национален дворец на културата в центъра на София.', lat: 42.6847, lng: 23.3189, imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800', category: 'city' },
   { name: 'София - Борисова градина', description: 'Голям парк в центъра на София.', lat: 42.6833, lng: 23.3333, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'nature' },
   { name: 'София - Витоша булевард', description: 'Главната пешеходна улица на София.', lat: 42.695, lng: 23.322, imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800', category: 'city' },
+  { name: 'Троянски манастир', description: 'Трети по големина манастир в България, в Стара планина.', lat: 42.8667, lng: 24.7833, imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800', category: 'monastery' },
+  { name: 'Етъра', description: 'Архитектурно-етнографски комплекс край Габрово с занаяти и работилници.', lat: 42.8167, lng: 25.35, imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800', category: 'historical' },
+  { name: 'Арбанаси', description: 'Възрожденско село край Велико Търново с църкви и къщи.', lat: 43.1, lng: 25.6667, imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800', category: 'city' },
+  { name: 'Никополис ад Иструм', description: 'Античен римски град край Велико Търново.', lat: 43.2167, lng: 25.6167, imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800', category: 'historical' },
+  { name: 'Калиакра', description: 'Нос и резерват с красиви скали и легенди.', lat: 43.3667, lng: 28.4667, imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800', category: 'nature' },
+  { name: 'Побитите камъни', description: 'Уникални скални колони край Варна.', lat: 43.2333, lng: 27.7, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'nature' },
+  { name: 'Аладжа манастир', description: 'Скален манастир край Варна от средновековието.', lat: 43.2667, lng: 28.0167, imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800', category: 'monastery' },
+  { name: 'Несебър - Стария град', description: 'ЮНЕСКО обект с десетки църкви и старинен град.', lat: 42.659, lng: 27.736, imageUrl: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800', category: 'city' },
+  { name: 'Слънчев бряг', description: 'Най-големият морски курорт в България.', lat: 42.7, lng: 27.7167, imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800', category: 'city' },
+  { name: 'Златни пясъци', description: 'Популярен курорт северно от Варна с плаж и гора.', lat: 43.2833, lng: 28.0333, imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800', category: 'city' },
+  { name: 'Балчик - Дворецът', description: 'Дворец на кралица Мария с ботаническа градина.', lat: 43.4083, lng: 28.1667, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'historical' },
+  { name: 'Каварна', description: 'Град с история и близост до Калиакра.', lat: 43.4333, lng: 28.3333, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Шуменска крепост', description: 'Средновековна крепост над Шумен.', lat: 43.2667, lng: 26.9167, imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800', category: 'historical' },
+  { name: 'Плиска', description: 'Първата столица на България, археологически резерват.', lat: 43.3833, lng: 27.1333, imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800', category: 'historical' },
+  { name: 'Преслав', description: 'Втората столица на Първото българско царство.', lat: 43.15, lng: 26.8167, imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800', category: 'historical' },
+  { name: 'Мадара', description: 'Село с Мадарския конник и исторически резерват.', lat: 43.2778, lng: 27.1189, imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800', category: 'historical' },
+  { name: 'Велико Търново - Царевец', description: 'Крепостта Царевец, символ на българската държавност.', lat: 43.0833, lng: 25.6528, imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800', category: 'historical' },
+  { name: 'Габрово', description: 'Град на хумора и близост до Етъра.', lat: 42.8667, lng: 25.3333, imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800', category: 'city' },
+  { name: 'Трявна', description: 'Възрожденски град с дърворезба и музеи.', lat: 42.8667, lng: 25.5, imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800', category: 'city' },
+  { name: 'Карлово', description: 'Роден град на Васил Левски, с музей и природа.', lat: 42.6333, lng: 24.8, imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800', category: 'city' },
+  { name: 'Казанлък', description: 'Град на розите с тракийска гробница (ЮНЕСКО).', lat: 42.6167, lng: 25.4, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Шипка - паметник', description: 'Паметник на свободата на Шипка.', lat: 42.7489, lng: 25.3211, imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800', category: 'historical' },
+  { name: 'Сопот', description: 'Роден град на Иван Вазов, с манастир.', lat: 42.65, lng: 24.75, imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800', category: 'city' },
+  { name: 'Хисаря', description: 'Спа град с римски бани и стени.', lat: 42.5, lng: 24.7, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Стара Загора', description: 'Град с античен форум и модерна история.', lat: 42.4258, lng: 25.6342, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Ямбол', description: 'Град в югоизточна България с река Тунджа.', lat: 42.4833, lng: 26.5, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Сливен', description: 'Град в подножието на Стара планина, известен с текстил.', lat: 42.6833, lng: 26.3333, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Бургас', description: 'Пристанищен град с морски градини и солници.', lat: 42.5, lng: 27.4667, imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800', category: 'city' },
+  { name: 'Поморие', description: 'Курортен град с солено езеро и история.', lat: 42.5667, lng: 27.6333, imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800', category: 'city' },
 ];
 
 async function main() {
