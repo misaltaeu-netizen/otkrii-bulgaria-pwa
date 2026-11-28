@@ -590,15 +590,6 @@ async function main() {
   }
   console.log(`Seed completed: ${created} created, ${updated} updated (total in list: ${places.length})`);
 }
- {
-  const existing = await prisma.place.count();
-  if (existing > 0) {
-    console.log(`Places already seeded (${existing}). Skipping.`);
-    return;
-  }
-  await prisma.place.createMany({ data: places });
-  console.log(`Seed completed: ${places.length} places`);
-}
 
 main()
   .catch((e) => {
