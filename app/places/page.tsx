@@ -29,7 +29,14 @@ export default async function PlacesPage() {
   return (
     <main className="p-4 max-w-lg mx-auto">
       <h1 className="text-2xl font-bold mb-4">Всички места</h1>
-      <PlacesList places={listItems} />
+      {listItems.length === 0 ? (
+        <div className="text-center py-12 text-gray-500">
+          <p>Няма добавени места все още.</p>
+          <p className="text-sm mt-2">Използвай seed ендпойнтите за да заредиш данни.</p>
+        </div>
+      ) : (
+        <PlacesList places={listItems} />
+      )}
     </main>
   );
 }
