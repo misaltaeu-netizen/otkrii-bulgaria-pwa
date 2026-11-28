@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 
 export default function PlaceImage({
   src,
@@ -30,15 +29,13 @@ export default function PlaceImage({
       {!loaded && (
         <div className="absolute inset-0 bg-gray-200 animate-pulse" />
       )}
-      <Image
+      <img
         src={src}
         alt={alt}
-        fill
-        className={`object-cover transition-opacity duration-300 ${
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
           loaded ? 'opacity-100' : 'opacity-0'
         }`}
-        unoptimized
-        priority={priority}
+        loading={priority ? 'eager' : 'lazy'}
         onLoad={() => setLoaded(true)}
         onError={() => setError(true)}
       />
