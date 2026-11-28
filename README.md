@@ -14,7 +14,7 @@ PWA за откриване на известни места в България
 ✅ Профил с прогрес бар, точки, именувани значки и последни посещения  
 ✅ Споделяне на прогрес (Web Share / clipboard)  
 ✅ Класация (топ 20)  
-✅ PWA (manifest, service worker v24, offline страница, икони, install prompt)  
+✅ PWA (manifest, service worker v25, offline страница, икони, install prompt)  
 ✅ Neon Postgres + Prisma (70+ места в локалния seed; повече чрез API endpoints, включително 100 Национални туристически обекта)  
 ✅ Sitemap и health check  
 ✅ Seed/setup ендпойнти защитени с SEED_SECRET в production  

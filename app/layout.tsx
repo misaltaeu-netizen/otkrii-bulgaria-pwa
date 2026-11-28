@@ -4,14 +4,40 @@ import Navbar from '@/components/Navbar';
 import ServiceWorker from '@/components/ServiceWorker';
 import InstallPrompt from '@/components/InstallPrompt';
 
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://otkrii-bulgaria.vercel.app';
+
 export const metadata: Metadata = {
-  title: 'Открий България',
-  description: 'Откривай известни места в България, отбелязвай ги и трупай точки и значки',
+  title: {
+    default: 'Открий България',
+    template: '%s | Открий България',
+  },
+  description: 'Откривай известни места в България, отбелязвай ги и трупай точки и значки. PWA за пътешественици.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
     title: 'Открий България',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'bg_BG',
+    url: APP_URL,
+    title: 'Открий България',
+    description: 'Откривай известни места в България, отбелязвай ги и трупай точки и значки',
+    siteName: 'Открий България',
+    images: [
+      {
+        url: `${APP_URL}/icon-512.png`,
+        width: 512,
+        height: 512,
+        alt: 'Открий България',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Открий България',
+    description: 'Откривай известни места в България и трупай точки и значки',
   },
 };
 
@@ -20,6 +46,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -29,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/icon-192.png" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body className="min-h-screen">
         {children}
