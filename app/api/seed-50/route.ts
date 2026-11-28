@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
+import { authorizeSeed } from '@/lib/seed-auth';
 
 const places = [
   { name: 'Шумен', description: 'Град в Североизточна България с богата история.', lat: 43.2667, lng: 26.9333, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Shumen.jpg/1280px-Shumen.jpg', category: 'city' },
@@ -18,22 +19,15 @@ const places = [
   { name: 'Кърджали', description: 'Град в Южна България.', lat: 41.65, lng: 25.3667, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Kardzhali.jpg/1280px-Kardzhali.jpg', category: 'city' },
   { name: 'Смолян', description: 'Град в сърцето на Родопите.', lat: 41.5775, lng: 24.7011, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Smolyan_city.jpg/1280px-Smolyan_city.jpg', category: 'city' },
   { name: 'Девин', description: 'Курортен град в Родопите с минерални извори.', lat: 41.7431, lng: 24.4, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Devin.jpg/1280px-Devin.jpg', category: 'nature' },
-  { name: 'Боровец', description: 'Град в подножието на Витоша.', lat: 42.7, lng: 23.6667, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Borovets.jpg/1280px-Borovets.jpg', category: 'nature' },
+  { name: 'Боровец', description: 'Най-старият ски курорт в България, в подножието на Рила.', lat: 42.2670, lng: 23.6030, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Borovets.jpg/1280px-Borovets.jpg', category: 'nature' },
   { name: 'Самоков', description: 'Град в Рила с красива природа.', lat: 42.3333, lng: 23.55, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Samokov.jpg/1280px-Samokov.jpg', category: 'city' },
   { name: 'Елена', description: 'Град в Средна Гора.', lat: 42.9333, lng: 25.8833, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Elena_Bulgaria.jpg/1280px-Elena_Bulgaria.jpg', category: 'city' },
   { name: 'Дряново', description: 'Град в Средна Стара планина.', lat: 42.9833, lng: 25.4833, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dryanovo.jpg/1280px-Dryanovo.jpg', category: 'city' },
 ];
 
-function authorize(req: Request) {
-  if (process.env.NODE_ENV !== 'production') return true;
-  const secret = process.env.SEED_SECRET;
-  if (!secret) return false;
-  const url = new URL(req.url);
-  return url.searchParams.get('secret') === secret;
-}
-
 export async function GET(req: Request) {
-  if (!authorize(req)) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  const denied = authorizeSeed(req);
+  if (denied) return denied;
   const prisma = new PrismaClient();
   try {
     for (const place of places) {
