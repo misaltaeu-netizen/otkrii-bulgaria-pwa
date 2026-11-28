@@ -5,7 +5,12 @@ import { createSession } from '@/lib/auth';
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
+    let body: Record<string, unknown>;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ error: 'Невалидно запитване' }, { status: 400 });
+    }
     const email = String(body.email || '').toLowerCase().trim();
     const password = String(body.password || '');
     const displayName =
