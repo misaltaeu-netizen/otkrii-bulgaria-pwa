@@ -3,6 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { redirect } from 'next/navigation';
 import MapClient from '@/components/MapClient';
 import { getPoints, getNextBadge } from '@/lib/badges';
+import Link from 'next/link';
+import { List, User, Trophy } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,6 +54,31 @@ export default async function HomePage() {
       <p className="text-xs text-gray-400 mb-4 text-center">
         Зелен маркер = посетено · Червен = още не · Син = ти
       </p>
+
+      <div className="flex gap-2 mb-4">
+        <Link
+          href="/places"
+          className="flex-1 flex items-center justify-center gap-1.5 bg-white border border-gray-200 rounded-xl py-2.5 text-sm font-medium text-gray-700 active:bg-gray-50"
+        >
+          <List size={16} />
+          Списък
+        </Link>
+        <Link
+          href="/profile"
+          className="flex-1 flex items-center justify-center gap-1.5 bg-white border border-gray-200 rounded-xl py-2.5 text-sm font-medium text-gray-700 active:bg-gray-50"
+        >
+          <User size={16} />
+          Профил
+        </Link>
+        <Link
+          href="/leaderboard"
+          className="flex-1 flex items-center justify-center gap-1.5 bg-white border border-gray-200 rounded-xl py-2.5 text-sm font-medium text-gray-700 active:bg-gray-50"
+        >
+          <Trophy size={16} />
+          Класация
+        </Link>
+      </div>
+
       <div className="h-[70vh] w-full rounded-xl overflow-hidden shadow">
         {total === 0 ? (
           <div className="h-full flex items-center justify-center bg-gray-50 rounded-xl">
@@ -64,6 +91,10 @@ export default async function HomePage() {
           <MapClient places={mapPlaces} />
         )}
       </div>
+
+      <p className="text-xs text-gray-400 mt-3 text-center">
+        Кликни маркер за детайли · Бутонът горе вдясно намира теб
+      </p>
     </main>
   );
 }

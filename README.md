@@ -15,11 +15,12 @@ PWA за откриване на известни места в България
 ✅ Споделяне на прогрес (Web Share / clipboard)  
 ✅ Класация (топ 20)  
 ✅ PWA (manifest, service worker v24, offline страница, икони, install prompt)  
-✅ Neon Postgres + Prisma (72+ места в локалния seed; повече чрез API endpoints)  
+✅ Neon Postgres + Prisma (70+ места в локалния seed; повече чрез API endpoints, включително 100 Национални туристически обекта)  
 ✅ Sitemap и health check  
-✅ Seed/setup ендпойнти защитени с SEED_SECRET в production (отворени само в dev без secret)  
+✅ Seed/setup ендпойнти защитени с SEED_SECRET в production  
+✅ Бързи връзки от началната страница към списък / профил / класация  
 
-**Последна актуализация:** възстановена защита на seed/setup с SEED_SECRET, SW v24, готовност за production деплой на Vercel.
+**Последна актуализация:** подобрена начална страница с бързи действия, SW v24, готовност за production деплой на Vercel.
 
 ## Локално стартиране
 
