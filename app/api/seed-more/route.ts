@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 
 const morePlaces = [
-  { name: 'Мусала', description: 'Най-високият връх на Балканите (2925 м). Походот е за опитни планинари.', lat: 42.1794, lng: 23.5856, imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80', category: 'nature' },
+  { name: 'Мусала', description: 'Най-високият връх на Балканите (2925 м). Походът е за опитни планинари.', lat: 42.1794, lng: 23.5856, imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80', category: 'nature' },
   { name: 'Аладжа манастир', description: 'Скален манастир край Варна с клетки и църква, издълбани в скалата.', lat: 43.2775, lng: 28.0167, imageUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1200&q=80', category: 'monastery' },
   { name: 'Калиакра', description: 'Нос с крепост, легенди и красиви скали на северното Черноморие.', lat: 43.3689, lng: 28.465, imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80', category: 'historical' },
   { name: 'Деветашка пещера', description: 'Огромна пещера с отворен таван и богата история от праисторически времена.', lat: 43.2333, lng: 24.8833, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80', category: 'nature' },
@@ -29,7 +29,16 @@ const morePlaces = [
   { name: 'Национален парк Пирин', description: 'Планински парк с върхове, езера и ендемична флора. Обект на ЮНЕСКО.', lat: 41.7667, lng: 23.4, imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80', category: 'nature' },
 ];
 
-export async function GET() {
+function authorize(req: Request) {
+  if (process.env.NODE_ENV !== 'production') return true;
+  const secret = process.env.SEED_SECRET;
+  if (!secret) return false;
+  const url = new URL(req.url);
+  return url.searchParams.get('secret') === secret;
+}
+
+export async function GET(req: Request) {
+  if (!authorize(req)) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   const prisma = new PrismaClient();
   try {
     for (const place of morePlaces) {
