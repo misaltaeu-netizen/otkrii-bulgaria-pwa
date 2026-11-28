@@ -24,16 +24,7 @@ const places = [
   { name: 'Добрич', description: 'Град в Североизточна България.', lat: 43.5667, lng: 27.8333, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Dobrich.jpg/1280px-Dobrich.jpg', category: 'city' },
 ];
 
-function authorize(req: Request) {
-  if (process.env.NODE_ENV !== 'production') return true;
-  const secret = process.env.SEED_SECRET;
-  if (!secret) return false;
-  const url = new URL(req.url);
-  return url.searchParams.get('secret') === secret;
-}
-
-export async function GET(req: Request) {
-  if (!authorize(req)) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+export async function GET() {
   const prisma = new PrismaClient();
   try {
     for (const place of places) {
