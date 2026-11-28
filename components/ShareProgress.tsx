@@ -14,7 +14,7 @@ export default function ShareProgress({
 }) {
   const [copied, setCopied] = useState(false);
 
-  const text = `Открих ${visited} от ${total} места в България и трупах ${points} точки в Открий България! 🗺️`;
+  const text = `Открих ${visited} от ${total} места в България и натрупах ${points} точки в Открий България! 🗺️`;
 
   async function share() {
     if (navigator.share) {

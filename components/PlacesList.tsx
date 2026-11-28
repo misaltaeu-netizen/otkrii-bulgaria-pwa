@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { CATEGORY_LABELS } from '@/lib/categories';
+import { distanceKm, formatDistanceKm } from '@/lib/geo';
 import { LocateFixed } from 'lucide-react';
 
 type PlaceItem = {
@@ -11,23 +12,10 @@ type PlaceItem = {
   description: string;
   visited: boolean;
   category: string;
+  region?: string;
   lat: number;
   lng: number;
 };
-
-function haversine(lat1: number, lon1: number, lat2: number, lon2: number): number {
-  const R = 6371;
-  const dLat = ((lat2 - lat1) * Math.PI) / 180;
-  const dLon = ((lon2 - lon1) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat1 * Math.PI) / 180) *
-      Math.cos((lat2 * Math.PI) / 180) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
-}
 
 export default function PlacesList({ places }: { places: PlaceItem[] }) {
   const [query, setQuery] = useState('');
@@ -37,7 +25,7 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
   const [userLoc, setUserLoc] = useState<{ lat: number; lng: number } | null>(null);
   const [locating, setLocating] = useState(false);
 
-  const safePlaces = Array.isArray(places) ? places : [];
+  const safePlaces = useMemo(() => (Array.isArray(places) ? places : []), [places]);
 
   const categories = useMemo(() => {
     const set = new Set(safePlaces.map((p) => p.category).filter(Boolean));
@@ -62,7 +50,7 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
     let result = safePlaces.map((p) => {
       const dist =
         userLoc != null && Number.isFinite(p.lat) && Number.isFinite(p.lng)
-          ? haversine(userLoc.lat, userLoc.lng, p.lat, p.lng)
+          ? distanceKm(userLoc.lat, userLoc.lng, p.lat, p.lng)
           : null;
       return { ...p, distance: dist };
     });
@@ -73,10 +61,14 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
 
     const q = query.trim().toLowerCase();
     if (q) {
+      // Името и областта съвпадат по част от думата, описанието само по начало на дума,
+      // за да не излизат случайни резултати (напр. „рил“ в „април“).
+      const wordStart = new RegExp(`(^|[^\\p{L}])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u');
       result = result.filter(
         (p) =>
           (p.name || '').toLowerCase().includes(q) ||
-          (p.description || '').toLowerCase().includes(q)
+          (p.region || '').toLowerCase().includes(q) ||
+          wordStart.test((p.description || '').toLowerCase())
       );
     }
 
@@ -170,9 +162,10 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
                   <h2 className="font-semibold truncate">{p.name}</h2>
                   <p className="text-xs text-primary mt-0.5">
                     {CATEGORY_LABELS[p.category] ?? p.category}
+                    {p.region ? ` · ${p.region}` : ''}
                     {p.distance != null && Number.isFinite(p.distance) && (
                       <span className="text-gray-400 ml-2">
-                        · {p.distance < 1 ? `${Math.round(p.distance * 1000)} м` : `${p.distance.toFixed(1)} км`}
+                        · {formatDistanceKm(p.distance)}
                       </span>
                     )}
                   </p>

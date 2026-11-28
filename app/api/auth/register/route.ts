@@ -5,15 +5,21 @@ import { createSession } from '@/lib/auth';
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
+    let body: Record<string, unknown>;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ error: 'Невалидно запитване' }, { status: 400 });
+    }
     const email = String(body.email || '').toLowerCase().trim();
     const password = String(body.password || '');
     const displayName =
       typeof body.displayName === 'string' ? body.displayName.trim().slice(0, 40) : null;
 
-    if (!email || !password || password.length < 6) {
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!email || !emailOk || !password || password.length < 6) {
       return NextResponse.json(
-        { error: 'Невалидни данни (имейл и парола мин. 6 символа)' },
+        { error: 'Невалидни данни (валиден имейл и парола мин. 6 символа)' },
         { status: 400 }
       );
     }
@@ -34,8 +40,8 @@ export async function POST(req: Request) {
 
     await createSession(user.id);
     return NextResponse.json({ success: true });
-  } catch (err: any) {
+  } catch (err) {
     console.error('Register error:', err);
-    return NextResponse.json({ error: err?.message || 'Сървърна грешка' }, { status: 500 });
+    return NextResponse.json({ error: 'Сървърна грешка. Опитай отново.' }, { status: 500 });
   }
 }

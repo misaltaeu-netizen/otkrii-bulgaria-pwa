@@ -8,9 +8,17 @@ export async function GET(req: Request) {
   const prisma = new PrismaClient();
   try {
     await prisma.$executeRawUnsafe(`ALTER TABLE "User" ADD COLUMN IF NOT EXISTS "displayName" TEXT;`);
-    return NextResponse.json({ success: true, message: 'displayName column added' });
-  } catch (err: any) {
-    return NextResponse.json({ error: err?.message }, { status: 500 });
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "region" TEXT NOT NULL DEFAULT '';`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "practical" TEXT NOT NULL DEFAULT '';`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "imageAuthor" TEXT NOT NULL DEFAULT '';`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "imageLicense" TEXT NOT NULL DEFAULT '';`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "imageSourceUrl" TEXT NOT NULL DEFAULT '';`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "imageIsAi" BOOLEAN NOT NULL DEFAULT false;`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "wikiUrl" TEXT NOT NULL DEFAULT '';`);
+    return NextResponse.json({ success: true, message: 'Липсващите колони са добавени' });
+  } catch (err) {
+    console.error('Migrate error:', err);
+    return NextResponse.json({ error: 'Неуспешна миграция' }, { status: 500 });
   } finally {
     await prisma.$disconnect();
   }

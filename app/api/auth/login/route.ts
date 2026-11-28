@@ -5,7 +5,12 @@ import { createSession } from '@/lib/auth';
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
+    let body: Record<string, unknown>;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ error: 'Невалидно запитване' }, { status: 400 });
+    }
     const email = String(body.email || '').toLowerCase().trim();
     const password = String(body.password || '');
 
@@ -25,11 +30,8 @@ export async function POST(req: Request) {
 
     await createSession(user.id);
     return NextResponse.json({ success: true });
-  } catch (err: any) {
-    console.error('Login error:', err?.message || err);
-    return NextResponse.json(
-      { error: 'Сървърна грешка: ' + (err?.message || 'unknown') },
-      { status: 500 }
-    );
+  } catch (err) {
+    console.error('Login error:', err);
+    return NextResponse.json({ error: 'Сървърна грешка. Опитай отново.' }, { status: 500 });
   }
 }

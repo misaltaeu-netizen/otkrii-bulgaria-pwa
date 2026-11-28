@@ -3,13 +3,14 @@ import { prisma } from '@/lib/prisma';
 import { redirect } from 'next/navigation';
 import { getPoints } from '@/lib/badges';
 import Link from 'next/link';
+import { placesLabel } from '@/lib/plural';
 import { Trophy } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
 export default async function LeaderboardPage() {
   const user = await getSession();
-  if (!user) redirect('/login');
+  if (!user) redirect('/api/auth/expired');
 
   const users = await prisma.user.findMany({
     select: {
@@ -35,9 +36,8 @@ export default async function LeaderboardPage() {
 
   const myIndex = ranked.findIndex((r) => r.id === user.id);
   const myRank = myIndex >= 0 ? myIndex + 1 : 0;
-  const myStats = users.find((u) => u.id === user.id);
-  const myPoints = myStats ? getPoints(myStats._count.visits) : 0;
-  const myVisited = myStats?._count.visits ?? 0;
+  const myVisited = await prisma.visit.count({ where: { userId: user.id } });
+  const myPoints = getPoints(myVisited);
 
   return (
     <main className="p-4 max-w-lg mx-auto">
@@ -52,7 +52,7 @@ export default async function LeaderboardPage() {
       <div className="bg-primary/10 border border-primary/20 rounded-xl p-4 mb-5">
         <p className="text-sm text-gray-600">Твоята позиция</p>
         <p className="text-lg font-bold text-primary">
-          {myRank > 0 ? `#${myRank}` : '—'} · {myPoints} т. · {myVisited} места
+          {myRank > 0 ? `#${myRank}` : 'без класиране'} · {myPoints} т. · {placesLabel(myVisited)}
         </p>
       </div>
 
@@ -89,7 +89,7 @@ export default async function LeaderboardPage() {
                   </div>
                   <div className="text-right shrink-0 pl-2">
                     <div className="font-semibold text-primary">{r.points} т.</div>
-                    <div className="text-xs text-gray-400">{r.visited} места</div>
+                    <div className="text-xs text-gray-400">{placesLabel(r.visited)}</div>
                   </div>
                 </li>
               );

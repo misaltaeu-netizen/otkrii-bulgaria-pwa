@@ -4,7 +4,7 @@ import { prisma } from '@/lib/prisma';
 
 export async function PATCH(req: Request) {
   const user = await getSession();
-  if (!user) return NextResponse.json({ error: 'Неоторизиран' }, { status: 401 });
+  if (!user) return NextResponse.json({ error: 'Влез в профила си, за да продължиш' }, { status: 401 });
 
   try {
     const { displayName } = await req.json();

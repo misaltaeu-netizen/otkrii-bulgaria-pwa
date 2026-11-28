@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://otkrii-bulgaria.vercel.app/sitemap.xml
+Sitemap: https://otkrii-bulgaria-pwa.vercel.app/sitemap.xml

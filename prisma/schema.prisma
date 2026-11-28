@@ -27,15 +27,22 @@ model Session {
 }
 
 model Place {
-  id          String   @id @default(cuid())
-  name        String   @unique
-  description String
-  lat         Float
-  lng         Float
-  imageUrl    String
-  category    String   @default("other")
-  createdAt   DateTime @default(now())
-  visits      Visit[]
+  id             String   @id @default(cuid())
+  name           String   @unique
+  description    String
+  lat            Float
+  lng            Float
+  imageUrl       String
+  category       String   @default("other")
+  region         String   @default("")
+  practical      String   @default("")
+  imageAuthor    String   @default("")
+  imageLicense   String   @default("")
+  imageSourceUrl String   @default("")
+  imageIsAi      Boolean  @default(false)
+  wikiUrl        String   @default("")
+  createdAt      DateTime @default(now())
+  visits         Visit[]
 }
 
 model Visit {

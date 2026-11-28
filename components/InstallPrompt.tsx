@@ -2,15 +2,16 @@
 
 import { useEffect, useState } from 'react';
 import { Download, X } from 'lucide-react';
+import type { BeforeInstallPromptEvent } from '@/lib/pwa';
 
 export default function InstallPrompt() {
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [show, setShow] = useState(false);
 
   useEffect(() => {
     const handler = (e: Event) => {
       e.preventDefault();
-      setDeferredPrompt(e);
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
       // Show after a short delay so it doesn't interrupt immediately
       setTimeout(() => setShow(true), 2000);
     };
@@ -21,8 +22,10 @@ export default function InstallPrompt() {
   if (!show || !deferredPrompt) return null;
 
   async function install() {
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
+    const promptEvent = deferredPrompt;
+    if (!promptEvent) return;
+    await promptEvent.prompt();
+    const { outcome } = await promptEvent.userChoice;
     if (outcome === 'accepted') setShow(false);
     setDeferredPrompt(null);
   }

@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function PlacesPage() {
   const user = await getSession();
-  if (!user) redirect('/login');
+  if (!user) redirect('/api/auth/expired');
 
   const places = await prisma.place.findMany({
     include: {
@@ -22,6 +22,7 @@ export default async function PlacesPage() {
     description: p.description,
     visited: p.visits.length > 0,
     category: p.category,
+    region: p.region,
     lat: p.lat,
     lng: p.lng,
   }));
@@ -32,7 +33,7 @@ export default async function PlacesPage() {
       {listItems.length === 0 ? (
         <div className="text-center py-12 text-gray-500">
           <p>Няма добавени места все още.</p>
-          <p className="text-sm mt-2">След деплой извикай /api/seed (с ?secret=SEED_SECRET в production) или локално npm run db:seed.</p>
+          <p className="text-sm mt-2">Опитай отново след малко.</p>
         </div>
       ) : (
         <PlacesList places={listItems} />

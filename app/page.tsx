@@ -4,13 +4,14 @@ import { redirect } from 'next/navigation';
 import MapClient from '@/components/MapClient';
 import { getPoints, getNextBadge } from '@/lib/badges';
 import Link from 'next/link';
+import { placesLabel } from '@/lib/plural';
 import { List, User, Trophy } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const user = await getSession();
-  if (!user) redirect('/login');
+  if (!user) redirect('/api/auth/expired');
 
   const places = await prisma.place.findMany({
     include: {
@@ -44,7 +45,7 @@ export default async function HomePage() {
       </p>
       {nextBadge && total > 0 && (
         <p className="text-xs text-amber-600 mb-2 text-center">
-          Следваща значка: {nextBadge.name} ({nextBadge.threshold} места)
+          Следваща значка: {nextBadge.name} ({placesLabel(nextBadge.threshold)})
         </p>
       )}
       {total > 0 && (
@@ -87,8 +88,7 @@ export default async function HomePage() {
         {total === 0 ? (
           <div className="h-full flex items-center justify-center bg-gray-50 rounded-xl">
             <p className="text-gray-500 text-center px-4">
-              Няма добавени места все още.<br />
-              След деплой извикай /api/seed или /api/seed-more за да заредиш местата.
+              Местата се зареждат. Опитай отново след малко.
             </p>
           </div>
         ) : (

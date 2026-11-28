@@ -48,6 +48,14 @@ export async function GET(req: Request) {
     `);
     await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "Place_name_key" ON "Place"("name");`);
 
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "region" TEXT NOT NULL DEFAULT '';`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "practical" TEXT NOT NULL DEFAULT '';`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "imageAuthor" TEXT NOT NULL DEFAULT '';`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "imageLicense" TEXT NOT NULL DEFAULT '';`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "imageSourceUrl" TEXT NOT NULL DEFAULT '';`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "imageIsAi" BOOLEAN NOT NULL DEFAULT false;`);
+    await prisma.$executeRawUnsafe(`ALTER TABLE "Place" ADD COLUMN IF NOT EXISTS "wikiUrl" TEXT NOT NULL DEFAULT '';`);
+
     await prisma.$executeRawUnsafe(`
       CREATE TABLE IF NOT EXISTS "Visit" (
         "id" TEXT NOT NULL,
@@ -59,10 +67,25 @@ export async function GET(req: Request) {
     `);
     await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "Visit_userId_placeId_key" ON "Visit"("userId", "placeId");`);
 
+    // Foreign keys с каскадно триене (както в prisma/schema.prisma). Добавят се само ако липсват
+    // и само ако няма „сираци“, иначе ограничението не може да се създаде.
+    await prisma.$executeRawUnsafe(`DELETE FROM "Session" s WHERE NOT EXISTS (SELECT 1 FROM "User" u WHERE u."id" = s."userId");`);
+    await prisma.$executeRawUnsafe(`DELETE FROM "Visit" v WHERE NOT EXISTS (SELECT 1 FROM "User" u WHERE u."id" = v."userId") OR NOT EXISTS (SELECT 1 FROM "Place" p WHERE p."id" = v."placeId");`);
+    const fks: [string, string][] = [
+      ['Session_userId_fkey', `ALTER TABLE "Session" ADD CONSTRAINT "Session_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE`],
+      ['Visit_userId_fkey', `ALTER TABLE "Visit" ADD CONSTRAINT "Visit_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE`],
+      ['Visit_placeId_fkey', `ALTER TABLE "Visit" ADD CONSTRAINT "Visit_placeId_fkey" FOREIGN KEY ("placeId") REFERENCES "Place"("id") ON DELETE CASCADE ON UPDATE CASCADE`],
+    ];
+    for (const [name, sql] of fks) {
+      await prisma.$executeRawUnsafe(
+        `DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = '${name}') THEN ${sql}; END IF; END $$;`
+      );
+    }
+
     return NextResponse.json({ success: true, message: 'Таблиците са създадени успешно' });
-  } catch (err: any) {
+  } catch (err) {
     console.error(err);
-    return NextResponse.json({ error: err?.message || 'Failed to create tables' }, { status: 500 });
+    return NextResponse.json({ error: 'Неуспешно създаване на таблиците' }, { status: 500 });
   } finally {
     await prisma.$disconnect();
   }

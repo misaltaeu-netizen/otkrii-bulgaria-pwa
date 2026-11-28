@@ -3,8 +3,9 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import ServiceWorker from '@/components/ServiceWorker';
 import InstallPrompt from '@/components/InstallPrompt';
+import { getAppUrl } from '@/lib/app-url';
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://otkrii-bulgaria.vercel.app';
+const APP_URL = getAppUrl();
 
 export const metadata: Metadata = {
   title: {
@@ -49,21 +50,21 @@ export const viewport: Viewport = {
   themeColor: '#16a34a',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="bg">
       <head>
-        <link rel="icon" href="/icon-192.png" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/icon-192.png" type="image/png" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="theme-color" content="#16a34a" />
       </head>
-      <body className="min-h-screen">
+      <body className="min-h-screen pb-24">
         {children}
         <Navbar />
         <ServiceWorker />

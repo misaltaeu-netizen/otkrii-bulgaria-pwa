@@ -53,6 +53,22 @@ function Recenter({ center }: { center: [number, number] | null }) {
   return null;
 }
 
+const BULGARIA_BOUNDS: [[number, number], [number, number]] = [
+  [41.23, 22.36],
+  [44.22, 28.61],
+];
+
+// При отваряне показва цяла България, независимо от размера на екрана.
+function FitBulgaria({ skip }: { skip: boolean }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!skip) map.fitBounds(BULGARIA_BOUNDS, { padding: [4, 4] });
+    // само при първото зареждане
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map]);
+  return null;
+}
+
 export default function BulgariaMap({
   places,
   userLocation,
@@ -73,11 +89,14 @@ export default function BulgariaMap({
         touchZoom={true}
         doubleClickZoom={true}
         zoomControl={true}
+        zoomSnap={0.25}
+        zoomDelta={0.5}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+        <FitBulgaria skip={!!userLocation} />
         <Recenter center={userLocation || null} />
         {userLocation && userLocation.length === 2 && (
           <Marker position={userLocation} icon={icons.blue}>
