@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
+import { authorizeSeed } from '@/lib/seed-auth';
 
 const places = [
   { name: 'Маглиж', description: 'Град в Южна България.', lat: 41.3833, lng: 26.1333, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Maglizh.jpg/1280px-Maglizh.jpg', category: 'city' },
@@ -16,16 +17,9 @@ const places = [
   { name: 'Куклен', description: 'Град в Южна България.', lat: 41.9833, lng: 25.1833, imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Kuklen.jpg/1280px-Kuklen.jpg', category: 'city' },
 ];
 
-function authorize(req: Request) {
-  if (process.env.NODE_ENV !== 'production') return true;
-  const secret = process.env.SEED_SECRET;
-  if (!secret) return false;
-  const url = new URL(req.url);
-  return url.searchParams.get('secret') === secret;
-}
-
 export async function GET(req: Request) {
-  if (!authorize(req)) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  const denied = authorizeSeed(req);
+  if (denied) return denied;
   const prisma = new PrismaClient();
   try {
     for (const place of places) {
