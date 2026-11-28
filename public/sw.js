@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v25';
+const CACHE_NAME = 'otkrii-bulgaria-v26';
 const urlsToCache = [
   '/',
   '/places',
@@ -52,50 +52,37 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for navigations (fresh HTML when online)
+  // Navigation requests: network first, fallback to cache then offline page
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
           return response;
         })
         .catch(() =>
-          caches.match(event.request).then(
-            (cached) => cached || caches.match('/offline') || caches.match('/')
-          )
+          caches.match(event.request).then((cached) => cached || caches.match('/offline'))
         )
     );
     return;
   }
 
-  // Cache-first for static assets
+  // Static assets: cache first
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      return (
-        response ||
-        fetch(event.request)
-          .then((fetchResponse) => {
-            if (
-              fetchResponse &&
-              fetchResponse.status === 200 &&
-              url.origin === self.location.origin
-            ) {
-              const clone = fetchResponse.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-            }
-            return fetchResponse;
-          })
-          .catch(() => {
-            if (url.pathname.includes('/markers/')) {
-              return caches.match(event.request);
-            }
-            return new Response('Offline', { status: 503 });
-          })
-      );
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request)
+        .then((response) => {
+          if (response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => new Response('', { status: 503 }));
     })
   );
 });

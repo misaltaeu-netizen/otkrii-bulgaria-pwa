@@ -31,10 +31,14 @@ export default async function HomePage() {
   const points = getPoints(visitedCount);
   const nextBadge = getNextBadge(visitedCount);
   const progress = total > 0 ? Math.round((visitedCount / total) * 100) : 0;
+  const greetingName = user.displayName?.trim() || 'пътешественик';
 
   return (
     <main className="p-4 max-w-lg mx-auto">
       <h1 className="text-2xl font-bold mb-1 text-center">Открий България</h1>
+      <p className="text-sm text-gray-600 mb-1 text-center">
+        Здравей, {greetingName}!
+      </p>
       <p className="text-sm text-gray-500 mb-1 text-center">
         Посетени: {visitedCount} / {total} · {points} точки
       </p>
