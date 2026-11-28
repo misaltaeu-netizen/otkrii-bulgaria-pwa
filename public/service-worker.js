@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v31';
+const CACHE_NAME = 'otkrii-bulgaria-v32';
 
 // Само публични и статични ресурси. Личните страници (профил, класация) не се кешират
 // предварително, защото без вход връщат пренасочване.
@@ -6,8 +6,11 @@ const PRECACHE = [
   '/offline.html',
   '/manifest.json',
   '/favicon.svg',
+  '/favicon.ico',
   '/icon-192.png',
   '/icon-512.png',
+  '/icon-512-maskable.png',
+  '/apple-touch-icon.png',
   '/markers/marker-icon-2x-green.png',
   '/markers/marker-icon-2x-red.png',
   '/markers/marker-icon-2x-blue.png',
@@ -37,7 +40,7 @@ function isStaticAsset(url) {
     url.pathname.startsWith('/_next/static/') ||
     url.pathname.startsWith('/places/') && url.pathname.endsWith('.webp') ||
     url.pathname.startsWith('/markers/') ||
-    /^\/(icon-\d+\.png|favicon\.svg|manifest\.json)$/.test(url.pathname)
+    /^\/(icon-\d+(?:-maskable)?\.png|apple-touch-icon\.png|favicon\.(?:svg|ico)|manifest\.json)$/.test(url.pathname)
   );
 }
 
