@@ -1,36 +1,54 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { MAX_VISIT_DISTANCE_KM, distanceKm, formatDistanceKm } from '@/lib/geo';
 
 export async function POST(req: Request) {
   const user = await getSession();
   if (!user) return NextResponse.json({ error: 'Неоторизиран' }, { status: 401 });
 
-  let body: { placeId?: string };
+  let body: { placeId?: string; lat?: number; lng?: number };
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: 'Невалиден запитване' }, { status: 400 });
+    return NextResponse.json({ error: 'Невалидно запитване' }, { status: 400 });
   }
 
-  const { placeId } = body;
+  const { placeId, lat, lng } = body;
   if (!placeId || typeof placeId !== 'string') {
     return NextResponse.json({ error: 'Липсва placeId' }, { status: 400 });
   }
+  if (typeof lat !== 'number' || typeof lng !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lng)) {
+    return NextResponse.json(
+      { error: 'За да отбележиш посещение, трябва да разрешиш достъп до местоположението си.' },
+      { status: 400 }
+    );
+  }
 
   try {
-    // Verify place exists
     const place = await prisma.place.findUnique({ where: { id: placeId } });
     if (!place) {
       return NextResponse.json({ error: 'Мястото не съществува' }, { status: 404 });
     }
 
+    const km = distanceKm(lat, lng, place.lat, place.lng);
+    if (km > MAX_VISIT_DISTANCE_KM) {
+      return NextResponse.json(
+        {
+          error: `Трябва да си на по-малко от ${MAX_VISIT_DISTANCE_KM} км от мястото, за да го отбележиш. Сега си на ${formatDistanceKm(km)}.`,
+          distanceKm: km,
+        },
+        { status: 403 }
+      );
+    }
+
     await prisma.visit.create({
       data: { userId: user.id, placeId },
     });
-    return NextResponse.json({ success: true });
-  } catch (e: any) {
-    if (e.code === 'P2002') {
+    return NextResponse.json({ success: true, distanceKm: km });
+  } catch (e: unknown) {
+    const code = typeof e === 'object' && e && 'code' in e ? (e as { code: string }).code : undefined;
+    if (code === 'P2002') {
       return NextResponse.json({ error: 'Вече си бил тук' }, { status: 400 });
     }
     console.error('Visit error:', e);

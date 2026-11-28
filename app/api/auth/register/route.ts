@@ -11,9 +11,10 @@ export async function POST(req: Request) {
     const displayName =
       typeof body.displayName === 'string' ? body.displayName.trim().slice(0, 40) : null;
 
-    if (!email || !password || password.length < 6) {
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!email || !emailOk || !password || password.length < 6) {
       return NextResponse.json(
-        { error: 'Невалидни данни (имейл и парола мин. 6 символа)' },
+        { error: 'Невалидни данни (валиден имейл и парола мин. 6 символа)' },
         { status: 400 }
       );
     }
@@ -34,8 +35,8 @@ export async function POST(req: Request) {
 
     await createSession(user.id);
     return NextResponse.json({ success: true });
-  } catch (err: any) {
+  } catch (err) {
     console.error('Register error:', err);
-    return NextResponse.json({ error: err?.message || 'Сървърна грешка' }, { status: 500 });
+    return NextResponse.json({ error: 'Сървърна грешка. Опитай отново.' }, { status: 500 });
   }
 }

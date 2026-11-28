@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { MAX_VISIT_DISTANCE_KM } from '@/lib/geo';
 
 export default function VisitButton({
   placeId,
@@ -16,16 +17,49 @@ export default function VisitButton({
   const [success, setSuccess] = useState(false);
   const router = useRouter();
 
+  function getPosition(): Promise<GeolocationPosition> {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) {
+        reject(new Error('Браузърът не поддържа геолокация.'));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(resolve, reject, {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 30000,
+      });
+    });
+  }
+
   async function markVisited() {
     if (visited) return;
     setLoading(true);
     setError('');
     setSuccess(false);
     try {
+      let position: GeolocationPosition;
+      try {
+        position = await getPosition();
+      } catch (geoErr) {
+        const code = geoErr && typeof geoErr === 'object' && 'code' in geoErr ? (geoErr as GeolocationPositionError).code : null;
+        if (code === 1) {
+          setError('Разреши достъп до местоположението, за да потвърдим, че наистина си на мястото (до 2 км).');
+        } else if (code === 3) {
+          setError('Не успяхме да определим местоположението навреме. Опитай отново на открито.');
+        } else {
+          setError('Не успяхме да определим местоположението ти. Провери настройките за геолокация.');
+        }
+        return;
+      }
+
       const res = await fetch('/api/visit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ placeId }),
+        body: JSON.stringify({
+          placeId,
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        }),
       });
       const data = await res.json();
       if (res.ok) {
@@ -51,8 +85,13 @@ export default function VisitButton({
           visited ? 'bg-green-500' : 'bg-primary'
         } disabled:opacity-70 active:scale-[0.98] transition-transform`}
       >
-        {visited ? '✓ Бях тук (+10 точки)' : loading ? 'Записване...' : 'Бях тук'}
+        {visited ? '✓ Бях тук (+10 точки)' : loading ? 'Проверка на местоположението...' : 'Бях тук'}
       </button>
+      {!visited && (
+        <p className="text-xs text-gray-500 mt-2 text-center">
+          За да отбележиш посещение, трябва да си на по-малко от {MAX_VISIT_DISTANCE_KM} км от мястото.
+        </p>
+      )}
       {success && (
         <p className="text-green-600 text-sm mt-2 text-center font-medium">
           Поздравления! +10 точки добавени.
