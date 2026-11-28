@@ -47,6 +47,17 @@ const places = [
   { name: 'Велико Търново', description: 'Старата столица с живописни къщи, крепости и история.', lat: 43.0757, lng: 25.6172, imageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800', category: 'city' },
   { name: 'Етъра', description: 'Етнографски комплекс край Габрово с занаяти и воденици.', lat: 42.8167, lng: 25.35, imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800', category: 'historical' },
   { name: 'Хисаря', description: 'Курорт с минерални води и римски бани и стени.', lat: 42.5, lng: 24.7, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'historical' },
+
+  { name: 'Бачковски манастир', description: 'Вторият по големина манастир в България, основан през XI век, с красива архитектура и стенописи.', lat: 41.9425, lng: 24.8492, imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800', category: 'monastery' },
+  { name: 'Мусала', description: 'Най-високият връх на Балканския полуостров (2925 м) в Рила планина.', lat: 42.1794, lng: 23.5856, imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800', category: 'nature' },
+  { name: 'Копривщица', description: 'Възрожденски град-музей с уникални къщи и история от Априлското въстание.', lat: 42.6417, lng: 24.3583, imageUrl: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800', category: 'city' },
+  { name: 'Мадарски конник', description: 'Уникален скален релеф от ранното средновековие, обект на ЮНЕСКО.', lat: 43.2778, lng: 27.1189, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'historical' },
+  { name: 'Балчик - Дворецът', description: 'Красив дворец и ботаническа градина на черноморския бряг.', lat: 43.4089, lng: 28.1675, imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800', category: 'historical' },
+  { name: 'Мелник', description: 'Най-малкият град в България с уникални пирамиди и вино.', lat: 41.5231, lng: 23.3936, imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800', category: 'city' },
+  { name: 'Калиакра', description: 'Живописен нос с крепост и легенди на северното Черноморие.', lat: 43.3636, lng: 28.4631, imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800', category: 'nature' },
+  { name: 'Троянски манастир', description: 'Трети по големина манастир в България, известен с иконата на Богородица Троеручица.', lat: 42.8667, lng: 24.7833, imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800', category: 'monastery' },
+  { name: 'Деветашка пещера', description: 'Огромна пещера с богата история и археология край Ловеч.', lat: 43.2333, lng: 24.8833, imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800', category: 'nature' },
+  { name: 'Роженски манастир', description: 'Най-големият манастир в Родопите, с красива архитектура.', lat: 41.5333, lng: 24.7, imageUrl: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=800', category: 'monastery' },
 ];
 
 async function main() {
