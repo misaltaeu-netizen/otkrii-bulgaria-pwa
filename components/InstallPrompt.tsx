@@ -158,7 +158,7 @@ export default function InstallPrompt() {
 
   return (
     <>
-      <div className={`fixed left-0 right-0 z-[55] px-4 ${bottomOffset}`}>
+      <div className={`fixed left-0 right-0 z-[1100] px-4 ${bottomOffset}`}>
         <div className="max-w-lg mx-auto">
           <button
             type="button"
@@ -171,7 +171,7 @@ export default function InstallPrompt() {
       </div>
 
       {sheet && (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center">
+        <div className="fixed inset-0 z-[1200] flex items-end justify-center">
           <button
             type="button"
             className="absolute inset-0 bg-black/50"
