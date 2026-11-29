@@ -94,6 +94,14 @@ export default async function HomePage() {
         </div>
       )}
 
+      {!user && (
+        <p className="text-center mb-3">
+          <Link href="/regions" className="text-sm text-primary font-medium hover:underline">
+            Разгледай регионите →
+          </Link>
+        </p>
+      )}
+
       <RecommendedPlace places={mapPlaces} />
 
       <div className="flex gap-2 mb-4">
@@ -136,7 +144,7 @@ export default async function HomePage() {
         Кликни маркер за детайли · Бутонът горе вдясно намира теб
       </p>
       <p className="text-[10px] text-gray-300 mt-1 text-center">
-        v1.1.9 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
+        v1.1.10 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
       </p>
     </main>
   );
