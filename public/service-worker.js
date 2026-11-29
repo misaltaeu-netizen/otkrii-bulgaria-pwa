@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v35';
+const CACHE_NAME = 'otkrii-bulgaria-v36';
 
 // Само публични и статични ресурси. Личните страници (профил, класация) не се кешират
 // предварително, защото без вход връщат пренасочване.
@@ -28,10 +28,25 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+      await self.clients.claim();
+      const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      await Promise.all(
+        windows.map((client) => {
+          try {
+            client.postMessage({ type: 'SW_UPDATED', version: CACHE_NAME });
+          } catch (_) {
+            /* ignore */
+          }
+          if (typeof client.navigate === 'function' && client.url) {
+            return client.navigate(client.url);
+          }
+          return Promise.resolve();
+        })
+      );
+    })()
   );
 });
 
@@ -49,15 +64,26 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   if (url.origin !== self.location.origin) return;
 
-  // API – мрежа само
-  if (url.pathname.startsWith('/api/')) return;
+  // API: винаги от мрежата, никога от кеша на service worker-а
+  if (url.pathname.startsWith('/api/')) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' }).catch(
+        () =>
+          new Response(JSON.stringify({ error: 'Няма връзка с интернет' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json' },
+          })
+      )
+    );
+    return;
+  }
 
-  // HTML навигация – network first, fallback offline
+  // HTML навигация: първо мрежата, при липса на връзка последната запазена версия или /offline
   if (event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && !res.redirected) {
             const clone = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
           }
@@ -70,7 +96,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Статични – cache first
+  // Статични файлове: първо кеша
   if (isStaticAsset(url)) {
     event.respondWith(
       caches.match(event.request).then(
