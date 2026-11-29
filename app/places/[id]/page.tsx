@@ -17,19 +17,20 @@ export default async function PlaceDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const user = await getSession();
-
   const { id } = await params;
 
   const place = await prisma.place.findUnique({
     where: { id },
-    include: {
-      visits: user ? { where: { userId: user.id } } : { where: { userId: 'none' } },
-    },
+    include: user
+      ? { visits: { where: { userId: user.id } } }
+      : undefined,
   });
 
   if (!place) notFound();
 
-  const visited = user ? place.visits.length > 0 : false;
+  const visited = user
+    ? ((place as { visits?: unknown[] }).visits?.length ?? 0) > 0
+    : false;
   const details = getCatalogPlace(place.name)?.details;
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
   const attribution = [place.imageAuthor, place.imageLicense].filter(Boolean).join(', ');
@@ -122,22 +123,22 @@ export default async function PlaceDetailPage({
           <VisitButton placeId={place.id} alreadyVisited={visited} />
         </>
       ) : (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
-          <p className="text-sm text-amber-800 mb-3">
-            Влез или се регистрирай, за да отбележиш, че си бил тук и да получиш точки.
+        <div className="rounded-xl border border-green-100 bg-green-50 p-4 text-sm text-center">
+          <p className="font-medium text-green-900 mb-2">
+            Влез, за да отбележиш „Бях тук“ и да получиш +10 точки
           </p>
           <div className="flex gap-2 justify-center">
             <Link
               href={`/login?from=/places/${place.id}`}
-              className="bg-primary text-white text-sm font-medium px-4 py-2 rounded-lg"
+              className="px-4 py-2 rounded-lg bg-primary text-white text-sm font-medium"
             >
-              Влез
+              Вход
             </Link>
             <Link
               href="/register"
-              className="bg-white border border-gray-300 text-sm font-medium px-4 py-2 rounded-lg"
+              className="px-4 py-2 rounded-lg border border-green-300 bg-white text-green-800 text-sm font-medium"
             >
-              Регистрирай се
+              Регистрация
             </Link>
           </div>
         </div>
