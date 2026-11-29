@@ -13,7 +13,7 @@ body {
   background: var(--background);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
-  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px) + var(--install-btn-space, 0px));
 }
 
 .leaflet-container {
@@ -43,4 +43,13 @@ a {
 /* Smooth transitions */
 * {
   -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes install-arrow-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.install-arrow-bounce {
+  animation: install-arrow-bounce 1.2s ease-in-out infinite;
 }
