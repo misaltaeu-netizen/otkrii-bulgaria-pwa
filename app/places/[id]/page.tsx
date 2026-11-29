@@ -1,6 +1,6 @@
 import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import { redirect, notFound } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import VisitButton from '@/components/VisitButton';
 import PlaceImage from '@/components/PlaceImage';
 import Link from 'next/link';
@@ -17,20 +17,19 @@ export default async function PlaceDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const user = await getSession();
-  if (!user) redirect('/api/auth/expired');
 
   const { id } = await params;
 
   const place = await prisma.place.findUnique({
     where: { id },
     include: {
-      visits: { where: { userId: user.id } },
+      visits: user ? { where: { userId: user.id } } : { where: { userId: 'none' } },
     },
   });
 
   if (!place) notFound();
 
-  const visited = place.visits.length > 0;
+  const visited = user ? place.visits.length > 0 : false;
   const details = getCatalogPlace(place.name)?.details;
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
   const attribution = [place.imageAuthor, place.imageLicense].filter(Boolean).join(', ');
@@ -113,13 +112,36 @@ export default async function PlaceDetailPage({
         </a>
       </div>
 
-      <div className="bg-green-50 border border-green-100 rounded-xl p-4 mb-4 text-sm">
-        <p className="font-medium text-green-800">
-          {visited ? '✓ Вече си посетил това място' : 'Отбележи посещението и вземи +10 точки'}
-        </p>
-      </div>
-
-      <VisitButton placeId={place.id} alreadyVisited={visited} />
+      {user ? (
+        <>
+          <div className="bg-green-50 border border-green-100 rounded-xl p-4 mb-4 text-sm">
+            <p className="font-medium text-green-800">
+              {visited ? '✓ Вече си посетил това място' : 'Отбележи посещението и вземи +10 точки'}
+            </p>
+          </div>
+          <VisitButton placeId={place.id} alreadyVisited={visited} />
+        </>
+      ) : (
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
+          <p className="text-sm text-amber-800 mb-3">
+            Влез или се регистрирай, за да отбележиш, че си бил тук и да получиш точки.
+          </p>
+          <div className="flex gap-2 justify-center">
+            <Link
+              href={`/login?from=/places/${place.id}`}
+              className="bg-primary text-white text-sm font-medium px-4 py-2 rounded-lg"
+            >
+              Влез
+            </Link>
+            <Link
+              href="/register"
+              className="bg-white border border-gray-300 text-sm font-medium px-4 py-2 rounded-lg"
+            >
+              Регистрирай се
+            </Link>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
