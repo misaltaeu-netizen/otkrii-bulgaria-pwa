@@ -1,40 +1,14 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Download } from 'lucide-react';
-import type { BeforeInstallPromptEvent } from '@/lib/pwa';
 
 export default function LoginForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isIOS, setIsIOS] = useState(false);
   const router = useRouter();
-
-  useEffect(() => {
-    const ua = navigator.userAgent;
-    setIsIOS(/iPad|iPhone|iPod/.test(ua) && !('MSStream' in window));
-
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
-    };
-    window.addEventListener('beforeinstallprompt', handler);
-    return () => window.removeEventListener('beforeinstallprompt', handler);
-  }, []);
-
-  async function handleInstall() {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      setDeferredPrompt(null);
-    } else if (isIOS) {
-      alert('На iPhone: натисни бутона Сподели (квадрат със стрелка) → „Добави към началния екран“');
-    }
-  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -98,17 +72,6 @@ export default function LoginForm() {
       >
         {loading ? 'Влизане...' : 'Влез'}
       </button>
-
-      {(deferredPrompt || isIOS) && (
-        <button
-          type="button"
-          onClick={handleInstall}
-          className="w-full flex items-center justify-center gap-2 border border-gray-300 text-gray-700 font-medium py-3 rounded-xl active:bg-gray-50"
-        >
-          <Download size={18} />
-          {isIOS ? 'Добави на екрана' : 'Свали приложението'}
-        </button>
-      )}
     </form>
   );
 }
