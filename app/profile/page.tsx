@@ -137,6 +137,11 @@ export default async function ProfilePage() {
 
       <ShareProgress visited={visitedCount} total={totalPlaces} points={points} />
       <ResetVisitsButton />
+      <div className="mt-6 text-center">
+        <Link href="/about" className="text-sm text-gray-500 hover:text-primary">
+          За приложението
+        </Link>
+      </div>
       <LogoutButton />
     </main>
   );

@@ -8,6 +8,8 @@ import { ArrowLeft, MapPin, Navigation } from 'lucide-react';
 import { getCategoryLabel } from '@/lib/categories';
 import { getCatalogPlace } from '@/lib/catalog';
 import PlaceDetails from '@/components/PlaceDetails';
+import SharePlace from '@/components/SharePlace';
+import { getAppUrl } from '@/lib/app-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -78,6 +80,10 @@ export default async function PlaceDetailPage({
         {place.region ? ` · ${place.region}` : ''}
       </p>
       <p className="text-gray-600 mb-4 leading-relaxed">{place.description}</p>
+
+      <div className="mb-5">
+        <SharePlace name={place.name} url={`${getAppUrl()}/places/${place.id}`} />
+      </div>
 
       <PlaceDetails details={details} />
 
