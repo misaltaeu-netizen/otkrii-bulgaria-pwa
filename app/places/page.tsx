@@ -9,9 +9,9 @@ export default async function PlacesPage() {
   const user = await getSession();
 
   const places = await prisma.place.findMany({
-    include: {
-      visits: user ? { where: { userId: user.id } } : { where: { userId: 'none' } },
-    },
+    include: user
+      ? { visits: { where: { userId: user.id } } }
+      : undefined,
     orderBy: { name: 'asc' },
   });
 
@@ -19,7 +19,7 @@ export default async function PlacesPage() {
     id: p.id,
     name: p.name,
     description: p.description,
-    visited: user ? p.visits.length > 0 : false,
+    visited: user ? ((p as { visits?: unknown[] }).visits?.length ?? 0) > 0 : false,
     category: p.category,
     region: p.region,
     lat: p.lat,
@@ -28,13 +28,20 @@ export default async function PlacesPage() {
 
   return (
     <main className="p-4 max-w-lg mx-auto">
-      <h1 className="text-2xl font-bold mb-4">Всички места</h1>
+      <h1 className="text-2xl font-bold mb-2">Всички места</h1>
       {!user && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-center text-sm text-amber-800">
-          Влез, за да отбелязваш посещения и да трупаш точки.{' '}
-          <Link href="/login" className="underline font-medium">Вход</Link>
-          {' · '}
-          <Link href="/register" className="underline font-medium">Регистрация</Link>
+        <div className="mb-4 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          <p className="mb-2">
+            Разглеждаш като гост. За да отбелязваш посещения и да виждаш прогреса си,{' '}
+            <Link href="/login" className="font-medium underline underline-offset-2">
+              влез
+            </Link>{' '}
+            или{' '}
+            <Link href="/register" className="font-medium underline underline-offset-2">
+              се регистрирай
+            </Link>
+            .
+          </p>
         </div>
       )}
       {listItems.length === 0 ? (
