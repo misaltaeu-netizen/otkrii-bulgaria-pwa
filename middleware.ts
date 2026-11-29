@@ -1,37 +1,51 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-const authOnlyPaths = ['/login', '/register'];
-const publicPaths = ['/offline', '/places'];
+// Публични: вход/регистрация, offline и разглеждане без акаунт (карта, списък, детайли)
+const publicExact = ['/', '/offline'];
+const publicPrefixes = ['/login', '/register', '/places'];
+
+// Профил и класация изискват вход
+const protectedPrefixes = ['/profile', '/leaderboard'];
 
 export function middleware(request: NextRequest) {
   const token = request.cookies.get('session')?.value;
   const { pathname } = request.nextUrl;
-
-  const isHome = pathname === '/';
-  const isAuthOnly = authOnlyPaths.some((p) => pathname.startsWith(p));
-  const isPublicContent = isHome || publicPaths.some((p) => pathname.startsWith(p));
 
   // Skip all API routes and static assets (APIs handle their own auth)
   if (pathname.startsWith('/api') || pathname.startsWith('/_next') || pathname.includes('.')) {
     return NextResponse.next();
   }
 
-  // Logged-in users should not stay on login/register
-  if (token && isAuthOnly) {
-    return NextResponse.redirect(new URL('/', request.url));
-  }
+  const isPublic =
+    publicExact.includes(pathname) ||
+    publicPrefixes.some((p) => pathname === p || pathname.startsWith(p + '/'));
 
-  // Guests can see home, places, offline, login, register
-  if (!token && !isPublicContent && !isAuthOnly) {
+  const isProtected = protectedPrefixes.some(
+    (p) => pathname === p || pathname.startsWith(p + '/')
+  );
+
+  // Защитени страници без токен → вход
+  if (!token && isProtected) {
     const loginUrl = new URL('/login', request.url);
     loginUrl.searchParams.set('from', pathname);
     return NextResponse.redirect(loginUrl);
   }
 
+  // Влезли потребители на /login или /register → начало (offline остава достъпен)
+  if (token && (pathname.startsWith('/login') || pathname.startsWith('/register'))) {
+    return NextResponse.redirect(new URL('/', request.url));
+  }
+
+  // Гостите могат да разглеждат публичните страници; останалото без токен се пуска
+  // само ако не е protected (вече обработено по-горе)
+  void isPublic;
+
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|icon-|manifest|sw\\.js|service-worker\\.js|robots\\.txt|sitemap\\.xml).*)'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|icon-|manifest|sw\\.js|service-worker\\.js|robots\\.txt|sitemap\\.xml|markers|offline\\.html).*)',
+  ],
 };
