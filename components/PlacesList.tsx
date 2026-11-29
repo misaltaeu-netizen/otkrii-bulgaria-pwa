@@ -70,7 +70,8 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
 
     const q = query.trim().toLowerCase();
     if (q) {
-      const wordStart = new RegExp(`(^|[^\\p{L}])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u');
+      // Името и областта съвпадат по част от думата, описанието само по начало на дума.
+      const wordStart = new RegExp(`(^|[^\\p{L}])${q.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}`, 'u');
       result = result.filter(
         (p) =>
           (p.name || '').toLowerCase().includes(q) ||
