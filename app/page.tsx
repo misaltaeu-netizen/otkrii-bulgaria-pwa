@@ -2,6 +2,7 @@ import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { redirect } from 'next/navigation';
 import MapClient from '@/components/MapClient';
+import RecommendedPlace from '@/components/RecommendedPlace';
 import { getPoints, getNextBadge } from '@/lib/badges';
 import Link from 'next/link';
 import { placesLabel } from '@/lib/plural';
@@ -25,6 +26,8 @@ export default async function HomePage() {
     lat: p.lat,
     lng: p.lng,
     visited: p.visits.length > 0,
+    region: p.region,
+    category: p.category,
   }));
 
   const visitedCount = mapPlaces.filter((p) => p.visited).length;
@@ -59,6 +62,8 @@ export default async function HomePage() {
       <p className="text-xs text-gray-400 mb-4 text-center">
         Зелен маркер = посетено · Червен = още не · Син = ти
       </p>
+
+      <RecommendedPlace places={mapPlaces} />
 
       <div className="flex gap-2 mb-4">
         <Link
