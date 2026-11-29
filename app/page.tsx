@@ -5,7 +5,7 @@ import RecommendedPlace from '@/components/RecommendedPlace';
 import { getPoints, getNextBadge } from '@/lib/badges';
 import Link from 'next/link';
 import { placesLabel } from '@/lib/plural';
-import { List, User, Trophy } from 'lucide-react';
+import { List, User, Trophy, Shuffle } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -127,6 +127,11 @@ export default async function HomePage() {
           Класация
         </Link>
       </div>
+      <p className="text-center mb-4">
+        <Link href="/places" className="inline-flex items-center gap-1 text-sm text-primary font-medium hover:underline">
+          <Shuffle size={14} /> Случайно място
+        </Link>
+      </p>
 
       <div className="h-[70vh] w-full rounded-xl overflow-hidden shadow">
         {total === 0 ? (
@@ -144,7 +149,7 @@ export default async function HomePage() {
         Кликни маркер за детайли · Бутонът горе вдясно намира теб
       </p>
       <p className="text-[10px] text-gray-300 mt-1 text-center">
-        v1.1.11 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
+        v1.1.13 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
       </p>
     </main>
   );
