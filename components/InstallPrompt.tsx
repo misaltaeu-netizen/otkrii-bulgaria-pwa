@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useId, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import type { BeforeInstallPromptEvent } from '@/lib/pwa';
 import {
   getInstallPlatform,
+  isAuthRoute,
   isStandaloneDisplay,
   shouldShowInstallButton,
   type InstallPlatform,
@@ -58,12 +59,14 @@ export default function InstallPrompt() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [copied, setCopied] = useState(false);
-  const hideNavbar = pathname === '/login' || pathname === '/register';
+  const onAuthScreen = isAuthRoute(pathname);
+  const deferredPromptRef = useRef(deferredPrompt);
+  deferredPromptRef.current = deferredPrompt;
 
   const refreshVisibility = useCallback((hasPrompt: boolean) => {
-    setVisible(shouldShowInstallButton(window, hasPrompt));
+    setVisible(shouldShowInstallButton(window, hasPrompt, pathname));
     setPlatform(getInstallPlatform(window.navigator));
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (isStandaloneDisplay(window)) {
@@ -72,7 +75,7 @@ export default function InstallPrompt() {
     }
 
     setPlatform(getInstallPlatform(window.navigator));
-    refreshVisibility(false);
+    refreshVisibility(Boolean(deferredPromptRef.current));
 
     const onPrompt = (event: Event) => {
       event.preventDefault();
@@ -96,15 +99,20 @@ export default function InstallPrompt() {
   }, [refreshVisibility]);
 
   useEffect(() => {
+    if (!onAuthScreen) setSheet(null);
+  }, [onAuthScreen]);
+
+  useEffect(() => {
     if (!visible) {
       document.body.style.removeProperty('--install-btn-space');
       return;
     }
-    document.body.style.setProperty('--install-btn-space', hideNavbar ? '0px' : '5.5rem');
+    // Login/register have no bottom nav; keep space so the form is not covered.
+    document.body.style.setProperty('--install-btn-space', '1.5rem');
     return () => {
       document.body.style.removeProperty('--install-btn-space');
     };
-  }, [visible, hideNavbar]);
+  }, [visible]);
 
   useEffect(() => {
     if (!sheet) return;
@@ -152,9 +160,7 @@ export default function InstallPrompt() {
     }
   }
 
-  const bottomOffset = hideNavbar
-    ? 'bottom-[max(0.75rem,env(safe-area-inset-bottom))]'
-    : 'bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))]';
+  const bottomOffset = 'bottom-[max(0.75rem,env(safe-area-inset-bottom))]';
 
   return (
     <>

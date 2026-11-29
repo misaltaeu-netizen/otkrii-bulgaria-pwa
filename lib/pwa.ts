@@ -58,10 +58,16 @@ export function getInstallPlatform(nav: NavigatorLike): InstallPlatform {
   return 'desktop';
 }
 
+export function isAuthRoute(pathname: string | null | undefined): boolean {
+  return pathname === '/login' || pathname === '/register';
+}
+
 export function shouldShowInstallButton(
   target: MediaTarget,
-  hasNativePrompt: boolean
+  hasNativePrompt: boolean,
+  pathname: string | null | undefined
 ): boolean {
+  if (!isAuthRoute(pathname)) return false;
   if (isStandaloneDisplay(target)) return false;
   const nav = target.navigator || {};
   const platform = getInstallPlatform(nav);

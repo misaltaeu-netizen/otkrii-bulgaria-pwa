@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {
   getInstallPlatform,
   isAndroidDevice,
+  isAuthRoute,
   isIosDevice,
   isMobileDevice,
   isStandaloneDisplay,
@@ -102,24 +103,41 @@ const browserWindow = {
   matchMedia: () => ({ matches: false }),
 };
 
-assert.equal(shouldShowInstallButton(browserWindow, false), true);
+assert.equal(isAuthRoute('/login'), true);
+assert.equal(isAuthRoute('/register'), true);
+assert.equal(isAuthRoute('/'), false);
+assert.equal(isAuthRoute('/places'), false);
+assert.equal(isAuthRoute('/places/rilski-manastir'), false);
+assert.equal(isAuthRoute('/profile'), false);
+assert.equal(isAuthRoute('/login?from=/profile'), false);
+
+assert.equal(shouldShowInstallButton(browserWindow, false, '/login'), true);
+assert.equal(shouldShowInstallButton(browserWindow, false, '/register'), true);
+assert.equal(shouldShowInstallButton(browserWindow, false, '/'), false);
+assert.equal(shouldShowInstallButton(browserWindow, false, '/places/starosel'), false);
+assert.equal(shouldShowInstallButton(browserWindow, true, '/places'), false);
 assert.equal(
   shouldShowInstallButton(
     { navigator: { ...safariIphone, standalone: true }, matchMedia: () => ({ matches: false }) },
-    false
+    false,
+    '/login'
   ),
   false
 );
 assert.equal(
-  shouldShowInstallButton({ navigator: desktopChrome, matchMedia: () => ({ matches: false }) }, false),
+  shouldShowInstallButton({ navigator: desktopChrome, matchMedia: () => ({ matches: false }) }, false, '/login'),
   false
 );
 assert.equal(
-  shouldShowInstallButton({ navigator: desktopChrome, matchMedia: () => ({ matches: false }) }, true),
+  shouldShowInstallButton({ navigator: desktopChrome, matchMedia: () => ({ matches: false }) }, true, '/login'),
   true
 );
 assert.equal(
-  shouldShowInstallButton({ navigator: androidChrome, matchMedia: () => ({ matches: false }) }, false),
+  shouldShowInstallButton({ navigator: desktopChrome, matchMedia: () => ({ matches: false }) }, true, '/'),
+  false
+);
+assert.equal(
+  shouldShowInstallButton({ navigator: androidChrome, matchMedia: () => ({ matches: false }) }, false, '/login'),
   true
 );
 assert.equal(
@@ -128,7 +146,8 @@ assert.equal(
       navigator: androidChrome,
       matchMedia: (query: string) => ({ matches: query.includes('display-mode: standalone') }),
     },
-    true
+    true,
+    '/login'
   ),
   false
 );
