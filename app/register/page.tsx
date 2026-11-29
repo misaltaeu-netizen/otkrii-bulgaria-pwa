@@ -18,6 +18,11 @@ export default function RegisterPage() {
             Влез
           </Link>
         </p>
+        <p className="text-center text-sm mt-3">
+          <Link href="/" className="text-gray-500 underline underline-offset-2">
+            Разгледай като гост
+          </Link>
+        </p>
       </div>
     </main>
   );
