@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 // Публични: вход/регистрация, offline и разглеждане без акаунт (карта, списък, детайли)
-const publicExact = ['/', '/offline'];
+const publicExact = ['/', '/offline', '/about'];
 const publicPrefixes = ['/login', '/register', '/places'];
 
 // Профил и класация изискват вход
