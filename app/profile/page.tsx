@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import LogoutButton from '@/components/LogoutButton';
 import ShareProgress from '@/components/ShareProgress';
+import ResetVisitsButton from '@/components/ResetVisitsButton';
 import { BADGES, getPoints, getNextBadge } from '@/lib/badges';
 import { placesLabel } from '@/lib/plural';
 import DisplayNameEditor from '@/components/DisplayNameEditor';
@@ -135,6 +136,7 @@ export default async function ProfilePage() {
       ) : null}
 
       <ShareProgress visited={visitedCount} total={totalPlaces} points={points} />
+      <ResetVisitsButton />
       <LogoutButton />
     </main>
   );
