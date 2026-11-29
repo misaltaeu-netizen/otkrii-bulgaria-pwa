@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v34';
+const CACHE_NAME = 'otkrii-bulgaria-v35';
 
 // Само публични и статични ресурси. Личните страници (профил, класация) не се кешират
 // предварително, защото без вход връщат пренасочване.
@@ -38,69 +38,52 @@ self.addEventListener('activate', (event) => {
 function isStaticAsset(url) {
   return (
     url.pathname.startsWith('/_next/static/') ||
-    url.pathname.startsWith('/places/') && url.pathname.endsWith('.webp') ||
+    (url.pathname.startsWith('/places/') && url.pathname.match(/\.(webp|png|jpe?g|svg)$/i)) ||
     url.pathname.startsWith('/markers/') ||
-    /^\/(icon-\d+(?:-maskable)?\.png|apple-touch-icon\.png|favicon\.(?:svg|ico)|manifest\.json)$/.test(url.pathname)
+    url.pathname.match(/\.(js|css|woff2?|png|jpg|jpeg|webp|svg|ico)$/i)
   );
 }
 
 self.addEventListener('fetch', (event) => {
-  const { request } = event;
-  if (request.method !== 'GET') return;
-
-  const url = new URL(request.url);
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET') return;
   if (url.origin !== self.location.origin) return;
 
-  // API: винаги от мрежата, никога от кеша
-  if (url.pathname.startsWith('/api/')) {
-    event.respondWith(
-      fetch(request).catch(
-        () =>
-          new Response(JSON.stringify({ error: 'Няма връзка с интернет' }), {
-            status: 503,
-            headers: { 'Content-Type': 'application/json' },
-          })
-      )
-    );
-    return;
-  }
+  // API – мрежа само
+  if (url.pathname.startsWith('/api/')) return;
 
-  // Страници: първо мрежата, при липса на връзка последната запазена версия или /offline.
-  // Пренасочвания (напр. към вход) не се записват.
-  if (request.mode === 'navigate') {
+  // HTML навигация – network first, fallback offline
+  if (event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok && !response.redirected) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      fetch(event.request)
+        .then((res) => {
+          if (res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
           }
-          return response;
+          return res;
         })
         .catch(() =>
-          caches.match(request).then((cached) => cached || caches.match('/offline.html'))
+          caches.match(event.request).then((cached) => cached || caches.match('/offline.html'))
         )
     );
     return;
   }
 
-  // Статични файлове с хеш в името и снимки: първо кеша
+  // Статични – cache first
   if (isStaticAsset(url)) {
     event.respondWith(
-      caches.match(request).then((cached) => {
-        if (cached) return cached;
-        return fetch(request).then((response) => {
-          if (response.ok && response.type === 'basic') {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        });
-      })
+      caches.match(event.request).then(
+        (cached) =>
+          cached ||
+          fetch(event.request).then((res) => {
+            if (res.ok) {
+              const clone = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+            }
+            return res;
+          })
+      )
     );
-    return;
   }
-
-  // Всичко останало (RSC данни при навигация в приложението и т.н.): само мрежата,
-  // за да не се показват стари данни за посещения и точки.
 });
