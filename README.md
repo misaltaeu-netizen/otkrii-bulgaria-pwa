@@ -5,7 +5,7 @@ PWA за откриване на известни места в България
 **Жив сайт:** https://otkrii-bulgaria-pwa.vercel.app  
 **Repo:** https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa
 
-## Статус (v1.1.6)
+## Статус (v1.1.8)
 
 - Автентикация (JWT + httpOnly cookie + sessions)
 - **Гост режим**: карта, списък и детайли на местата са достъпни без вход; отбелязването на посещения изисква акаунт
@@ -16,7 +16,7 @@ PWA за откриване на известни места в България
 - Профил с прогрес, именувани значки (до 100 места) и споделяне
 - Класация (топ 20)
 - **Страница „За приложението“** (/about)
-- PWA (manifest, service worker v41, offline страница, икони, бутон „Свали приложението“ за Android с едно натискане и за iPhone с кратко упътване)
+- PWA (manifest, service worker v43, offline страница, икони, бутон „Свали приложението“ за Android с едно натискане и за iPhone с кратко упътване)
 - Каноничен каталог с 100 уникални забележителности (без повтарящи се имена и без обикновени градчета)
 - Всяко място има текст от българската Уикипедия, проверени координати в България и AI илюстрация по истинския вид на обекта (с етикет „AI илюстрация“)
 - Подробен одит на координати, текстове и снимки: `docs/audit.md`
@@ -25,36 +25,4 @@ PWA за откриване на известни места в България
 - Възможност за нулиране на посещенията от профила (за тестване)
 - Препоръчано следващо място на началната страница (най-близо или случайно)
 - Споделяне на отделно място от детайлната страница
-- **Готов за деплой на Vercel (v1.1.7)** – виж `docs/DEPLOY.md`
-
-## Локално стартиране
-
-1. Клонирай репото и копирай `.env.example` в `.env.local`:
-   - `DATABASE_URL`: Neon Postgres (**препоръчително pooled** с `pgbouncer=true`)
-   - `JWT_SECRET`: дълъг случаен низ (минимум 32 символа; задължителен в production)
-   - `NEXT_PUBLIC_APP_URL`: `http://localhost:3000`
-   - `SEED_SECRET`: за локален тест на `/api/seed` (в development не е задължителен)
-2. Инсталирай, обнови схемата и зареди каталога:
-   ```bash
-   npm install
-   npx prisma db push
-   npm run db:seed
-   ```
-3. Стартирай с `npm run dev`.
-
-Каталогът е в `data/places.json`. AI илюстрациите са в `data/place-images/batch-NN.json` (base64 WebP) и се разпакетират в `public/places/` автоматично преди `dev` и `build` (`scripts/decode-place-images.mjs`). Източникът и скриптът за обновяване от Уикипедия/Commons са `data/places-source.json` и `scripts/fetch_places.py`.
-
-## Деплой на Vercel
-
-1. Свържи това repo в Vercel. Build командата е `npm run build` (тя разпакетира и снимките).
-2. Добави Environment Variables:
-   - `DATABASE_URL` (Neon **pooled** connection string)
-   - `JWT_SECRET` (задължителен)
-   - `NEXT_PUBLIC_APP_URL` = `https://otkrii-bulgaria-pwa.vercel.app` (или твоят домейн)
-   - `SEED_SECRET` (задължителен в production)
-3. След първи деплой или след промяна на схемата извикай последователно (с тайната):
-   - `/api/setup?secret=ТВОЯ_SEED_SECRET` (добавя липсващите външни ключове и чисти осиротели записи),
-   - `/api/migrate?secret=ТВОЯ_SEED_SECRET` (добавя новите колони), после
-   - `/api/seed?secret=ТВОЯ_SEED_SECRET` (зарежда 100-те места и премахва старите записи, които не са в каталога, заедно с техните посещения).
-
-Виж пълния checklist в `docs/DEPLOY.md`.
+- **Готов за деплой на Vercel (v1.1.8)** – виж `docs/DEPLOY.md`
