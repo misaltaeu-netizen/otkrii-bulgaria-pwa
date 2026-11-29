@@ -21,6 +21,7 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'visited' | 'new'>('all');
   const [category, setCategory] = useState<string>('all');
+  const [region, setRegion] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'name' | 'distance'>('name');
   const [userLoc, setUserLoc] = useState<{ lat: number; lng: number } | null>(null);
   const [locating, setLocating] = useState(false);
@@ -30,6 +31,13 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
   const categories = useMemo(() => {
     const set = new Set(safePlaces.map((p) => p.category).filter(Boolean));
     return Array.from(set).sort();
+  }, [safePlaces]);
+
+  const regions = useMemo(() => {
+    const set = new Set(
+      safePlaces.map((p) => p.region).filter((r): r is string => Boolean(r && r.trim()))
+    );
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'bg'));
   }, [safePlaces]);
 
   function requestLocation() {
@@ -58,11 +66,10 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
     if (filter === 'visited') result = result.filter((p) => p.visited);
     if (filter === 'new') result = result.filter((p) => !p.visited);
     if (category !== 'all') result = result.filter((p) => p.category === category);
+    if (region !== 'all') result = result.filter((p) => p.region === region);
 
     const q = query.trim().toLowerCase();
     if (q) {
-      // Името и областта съвпадат по част от думата, описанието само по начало на дума,
-      // за да не излизат случайни резултати (напр. „рил“ в „април“).
       const wordStart = new RegExp(`(^|[^\\p{L}])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u');
       result = result.filter(
         (p) =>
@@ -79,7 +86,7 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
     }
 
     return result;
-  }, [safePlaces, filter, category, query, sortBy, userLoc]);
+  }, [safePlaces, filter, category, region, query, sortBy, userLoc]);
 
   return (
     <div>
@@ -124,7 +131,7 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
         ))}
       </div>
 
-      <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
+      <div className="flex gap-2 mb-2 overflow-x-auto pb-1">
         <button
           onClick={() => setCategory('all')}
           className={`px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap ${
@@ -149,6 +156,38 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
           </button>
         ))}
       </div>
+
+      {regions.length > 1 && (
+        <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
+          <button
+            onClick={() => setRegion('all')}
+            className={`px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap ${
+              region === 'all'
+                ? 'bg-sky-100 text-sky-800'
+                : 'bg-gray-50 text-gray-500'
+            }`}
+          >
+            Всички области
+          </button>
+          {regions.map((r) => (
+            <button
+              key={r}
+              onClick={() => setRegion(r)}
+              className={`px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap ${
+                region === r
+                  ? 'bg-sky-100 text-sky-800'
+                  : 'bg-gray-50 text-gray-500'
+              }`}
+            >
+              {r}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <p className="text-xs text-gray-400 mb-2">
+        {filtered.length} {filtered.length === 1 ? 'място' : 'места'}
+      </p>
 
       <ul className="space-y-2">
         {filtered.map((p) => (
