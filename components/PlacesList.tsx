@@ -70,14 +70,12 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
 
     const q = query.trim().toLowerCase();
     if (q) {
-      // Името и областта съвпадат по част от думата, описанието само по начало на дума.
-      const wordStart = new RegExp(`(^|[^\\p{L}])${q.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}`, 'u');
-      result = result.filter(
-        (p) =>
-          (p.name || '').toLowerCase().includes(q) ||
-          (p.region || '').toLowerCase().includes(q) ||
-          wordStart.test((p.description || '').toLowerCase())
-      );
+      result = result.filter((p) => {
+        const name = (p.name || '').toLowerCase();
+        const reg = (p.region || '').toLowerCase();
+        const desc = (p.description || '').toLowerCase();
+        return name.includes(q) || reg.includes(q) || desc.includes(q);
+      });
     }
 
     if (sortBy === 'distance' && userLoc) {
@@ -199,7 +197,7 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
             >
               <div className="flex justify-between items-start gap-2">
                 <div className="min-w-0">
-                  <h2 className="font-semibold truncate">{p.name}</h2>
+                  <h2 className={'font-semibold truncate'}>{p.name}</h2>
                   <p className="text-xs text-primary mt-0.5">
                     {CATEGORY_LABELS[p.category] ?? p.category}
                     {p.region ? ` · ${p.region}` : ''}
@@ -209,7 +207,7 @@ export default function PlacesList({ places }: { places: PlaceItem[] }) {
                       </span>
                     )}
                   </p>
-                  <p className="text-sm text-gray-500 mt-1 line-clamp-2">{p.description}</p>
+                  <p className={'text-sm text-gray-500 mt-1 line-clamp-2'}>{p.description}</p>
                 </div>
                 <span
                   className={`shrink-0 text-xs font-medium px-2 py-1 rounded-full ${
