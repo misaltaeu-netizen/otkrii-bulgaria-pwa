@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v37';
+const CACHE_NAME = 'otkrii-bulgaria-v38';
 
 // Само публични и статични ресурси. Личните страници (профил, класация) не се кешират
 // предварително, защото без вход връщат пренасочване.
@@ -50,66 +50,37 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-function isStaticAsset(url) {
-  return (
-    url.pathname.startsWith('/_next/static/') ||
-    (url.pathname.startsWith('/places/') && url.pathname.match(/\.(webp|png|jpe?g|svg)$/i)) ||
-    url.pathname.startsWith('/markers/') ||
-    url.pathname.match(/\.(js|css|woff2?|png|jpg|jpeg|webp|svg|ico)$/i)
-  );
-}
-
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  if (event.request.method !== 'GET') return;
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // API: винаги от мрежата, никога от кеша на service worker-а
-  if (url.pathname.startsWith('/api/')) {
+  // Network-first for HTML navigation, cache-first for static assets
+  if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request, { cache: 'no-store' }).catch(
-        () =>
-          new Response(JSON.stringify({ error: 'Няма връзка с интернет' }), {
-            status: 503,
-            headers: { 'Content-Type': 'application/json' },
-          })
-      )
-    );
-    return;
-  }
-
-  // HTML навигация: първо мрежата, при липса на връзка последната запазена версия или /offline
-  if (event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html')) {
-    event.respondWith(
-      fetch(event.request)
+      fetch(request)
         .then((res) => {
-          if (res.ok && !res.redirected) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
-          }
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           return res;
         })
-        .catch(() =>
-          caches.match(event.request).then((cached) => cached || caches.match('/offline.html'))
-        )
+        .catch(() => caches.match(request).then((cached) => cached || caches.match('/offline.html')))
     );
     return;
   }
 
-  // Статични файлове: първо кеша
-  if (isStaticAsset(url)) {
-    event.respondWith(
-      caches.match(event.request).then(
-        (cached) =>
-          cached ||
-          fetch(event.request).then((res) => {
-            if (res.ok) {
-              const clone = res.clone();
-              caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
-            }
-            return res;
-          })
-      )
-    );
-  }
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+      return fetch(request).then((res) => {
+        if (res.ok && (url.pathname.startsWith('/markers/') || url.pathname.endsWith('.png') || url.pathname.endsWith('.svg'))) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return res;
+      }).catch(() => caches.match('/offline.html'));
+    })
+  );
 });
