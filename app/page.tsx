@@ -130,6 +130,9 @@ export default async function HomePage() {
       <p className="text-xs text-gray-400 mt-3 text-center">
         Кликни маркер за детайли · Бутонът горе вдясно намира теб
       </p>
+      <p className="text-[10px] text-gray-300 mt-1 text-center">
+        v1.1.1 · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
+      </p>
     </main>
   );
 }
