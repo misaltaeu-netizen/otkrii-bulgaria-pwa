@@ -17,11 +17,11 @@ type PlaceItem = {
   lng: number;
 };
 
-export default function PlacesList({ places }: { places: PlaceItem[] }) {
+export default function PlacesList({ places, initialRegion }: { places: PlaceItem[]; initialRegion?: string }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'visited' | 'new'>('all');
   const [category, setCategory] = useState<string>('all');
-  const [region, setRegion] = useState<string>('all');
+  const [region, setRegion] = useState<string>(initialRegion || 'all');
   const [sortBy, setSortBy] = useState<'name' | 'distance'>('name');
   const [userLoc, setUserLoc] = useState<{ lat: number; lng: number } | null>(null);
   const [locating, setLocating] = useState(false);

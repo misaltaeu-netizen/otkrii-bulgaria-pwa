@@ -60,6 +60,11 @@ export default async function HomePage() {
               />
             </div>
           )}
+          <p className="text-center mb-3">
+            <Link href="/regions" className="text-sm text-primary font-medium hover:underline">
+              Прогрес по региони →
+            </Link>
+          </p>
           <p className="text-xs text-gray-400 mb-4 text-center">
             Зелен маркер = посетено · Червен = още не · Син = ти
           </p>
@@ -131,7 +136,7 @@ export default async function HomePage() {
         Кликни маркер за детайли · Бутонът горе вдясно намира теб
       </p>
       <p className="text-[10px] text-gray-300 mt-1 text-center">
-        v1.1.8 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
+        v1.1.9 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
       </p>
     </main>
   );

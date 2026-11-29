@@ -33,7 +33,7 @@ export default function AboutPage() {
           </div>
           <div className="flex items-start gap-2">
             <Users className="w-5 h-5 text-primary mt-0.5 shrink-0" />
-            <span>Класация и споделяне на прогрес</span>
+            <span>Класация · <a href="/regions" className="underline">Региони</a> и споделяне на прогрес</span>
           </div>
         </div>
       </div>
