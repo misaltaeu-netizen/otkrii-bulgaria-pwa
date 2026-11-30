@@ -1,3 +1,10 @@
+## 1.1.19 (2026-11-30)
+
+- Актуализирана версията до 1.1.19 в package.json, README, about и началната страница.
+- Service Worker повишен до v54 за свеж кеш при следващ деплой.
+- Потвърдена пълна готовност за production: автентикация (JWT + httpOnly sessions), карта (Leaflet), списък с филтри, детайли, профил с точки/значки, класация, региони, PWA (manifest, SW, offline, install prompt).
+- Проектът е готов за незабавен деплой на Vercel + Neon Postgres. Виж docs/DEPLOY.md.
+
 ## 1.1.18 (2026-11-30)
 
 - Актуализирана версията до 1.1.18 в package.json, README, about и началната страница.
