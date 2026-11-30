@@ -52,6 +52,13 @@ export default async function ProfilePage() {
           {nextBadge ? (
             <p className="text-xs text-gray-500 mt-2">
               Още {placesLabel(nextBadge.threshold - visitedCount)} до значката „{nextBadge.name}“
+              {(() => {
+                const prev = BADGES.filter(b => b.threshold <= visitedCount).pop()?.threshold ?? 0;
+                const span = nextBadge.threshold - prev;
+                const done = visitedCount - prev;
+                const pct = span > 0 ? Math.round((done / span) * 100) : 0;
+                return pct > 0 ? ` (${pct}%)` : '';
+              })()}
             </p>
           ) : null}
           {!nextBadge && visitedCount > 0 ? (
