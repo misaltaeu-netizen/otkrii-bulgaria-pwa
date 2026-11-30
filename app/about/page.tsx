@@ -49,7 +49,7 @@ export default function AboutPage() {
       </div>
 
       <p className="text-center text-xs text-gray-400 dark:text-slate-500">
-        Версия 1.1.29 · Данните са от българската Уикипедия · Илюстрациите са AI-генерирани
+        Версия 1.1.30 · Данните са от българската Уикипедия · Илюстрациите са AI-генерирани
       </p>
 
       <p className="text-center mt-4">
