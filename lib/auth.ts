@@ -50,11 +50,17 @@ export async function getSession(): Promise<SessionUser | null> {
     });
 
     if (!session || session.expiresAt < new Date()) {
+      // Изтриваме изтеклата сесия и бисквитката, за да няма „зомби“ cookie
+      await prisma.session.deleteMany({ where: { token } }).catch(() => {});
+      cookieStore.delete('session');
       return null;
     }
 
     return { id: session.user.id, email: session.user.email, displayName: session.user.displayName };
   } catch {
+    // Невалиден JWT — чистим cookie и DB ред ако има
+    await prisma.session.deleteMany({ where: { token } }).catch(() => {});
+    cookieStore.delete('session');
     return null;
   }
 }
