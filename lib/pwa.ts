@@ -62,12 +62,21 @@ export function isAuthRoute(pathname: string | null | undefined): boolean {
   return pathname === '/login' || pathname === '/register';
 }
 
+/** Маршрути, на които показваме бутона за инсталация (PWA). */
+export function isInstallPromptRoute(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  if (pathname === '/' || pathname === '/about' || pathname === '/regions') return true;
+  if (pathname === '/login' || pathname === '/register') return true;
+  if (pathname === '/places' || pathname.startsWith('/places/')) return true;
+  return false;
+}
+
 export function shouldShowInstallButton(
   target: MediaTarget,
   hasNativePrompt: boolean,
   pathname: string | null | undefined
 ): boolean {
-  if (!isAuthRoute(pathname)) return false;
+  if (!isInstallPromptRoute(pathname)) return false;
   if (isStandaloneDisplay(target)) return false;
   const nav = target.navigator || {};
   const platform = getInstallPlatform(nav);
