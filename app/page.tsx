@@ -41,10 +41,10 @@ export default async function HomePage() {
 
       {user ? (
         <>
-          <p className="text-sm text-gray-600 mb-1 text-center">
+          <p className="text-sm text-gray-600 dark:text-slate-300 mb-1 text-center">
             Здравей, {greetingName}!
           </p>
-          <p className="text-sm text-gray-500 mb-1 text-center">
+          <p className="text-sm text-gray-500 dark:text-slate-400 mb-1 text-center">
             Посетени: {visitedCount} / {total} · {points} точки
           </p>
           {nextBadge && total > 0 && (
@@ -53,7 +53,7 @@ export default async function HomePage() {
             </p>
           )}
           {total > 0 && (
-            <div className="h-2 bg-gray-200 rounded-full mb-3 overflow-hidden">
+            <div className="h-2 bg-gray-200 dark:bg-slate-700 rounded-full mb-3 overflow-hidden">
               <div
                 className="h-full bg-primary transition-all"
                 style={{ width: `${progress}%` }}
@@ -70,7 +70,7 @@ export default async function HomePage() {
           </p>
         </>
       ) : (
-        <div className="mb-4 rounded-xl border border-green-100 bg-green-50 px-4 py-3 text-center">
+        <div className="mb-4 rounded-xl border border-green-100 dark:border-green-900 bg-green-50 dark:bg-green-950 px-4 py-3 text-center">
           <p className="text-sm text-green-900 font-medium mb-1">
             Разглеждаш като гост · {total} места на картата
           </p>
@@ -107,21 +107,21 @@ export default async function HomePage() {
       <div className="flex gap-2 mb-4">
         <Link
           href="/places"
-          className="flex-1 flex items-center justify-center gap-1.5 bg-white border border-gray-200 rounded-xl py-2.5 text-sm font-medium text-gray-700 active:bg-gray-50"
+          className="flex-1 flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl py-2.5 text-sm font-medium text-gray-700 dark:text-slate-200 active:bg-gray-50 dark:active:bg-slate-700"
         >
           <List size={16} />
           Списък
         </Link>
         <Link
           href={user ? '/profile' : '/login?from=/profile'}
-          className="flex-1 flex items-center justify-center gap-1.5 bg-white border border-gray-200 rounded-xl py-2.5 text-sm font-medium text-gray-700 active:bg-gray-50"
+          className="flex-1 flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl py-2.5 text-sm font-medium text-gray-700 dark:text-slate-200 active:bg-gray-50 dark:active:bg-slate-700"
         >
           <User size={16} />
           Профил
         </Link>
         <Link
           href={user ? '/leaderboard' : '/login?from=/leaderboard'}
-          className="flex-1 flex items-center justify-center gap-1.5 bg-white border border-gray-200 rounded-xl py-2.5 text-sm font-medium text-gray-700 active:bg-gray-50"
+          className="flex-1 flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl py-2.5 text-sm font-medium text-gray-700 dark:text-slate-200 active:bg-gray-50 dark:active:bg-slate-700"
         >
           <Trophy size={16} />
           Класация
@@ -135,8 +135,8 @@ export default async function HomePage() {
 
       <div className="h-[70vh] w-full rounded-xl overflow-hidden shadow">
         {total === 0 ? (
-          <div className="h-full flex items-center justify-center bg-gray-50 rounded-xl">
-            <p className="text-gray-500 text-center px-4">
+          <div className="h-full flex items-center justify-center bg-gray-50 dark:bg-slate-800 rounded-xl">
+            <p className="text-gray-500 dark:text-slate-400 text-center px-4">
               Местата се зареждат. Опитай отново след малко.
             </p>
           </div>
@@ -149,7 +149,7 @@ export default async function HomePage() {
         Кликни маркер за детайли · Бутонът горе вдясно намира теб
       </p>
       <p className="text-[10px] text-gray-300 mt-1 text-center">
-        v1.1.25 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
+        v1.1.26 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
       </p>
     </main>
   );

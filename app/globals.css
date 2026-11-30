@@ -8,6 +8,13 @@
   --primary: #16a34a;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground: #f1f5f9;
+    --background: #0f172a;
+  }
+}
+
 body {
   color: var(--foreground);
   background: var(--background);
@@ -38,18 +45,4 @@ a {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-/* Smooth transitions */
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-@keyframes install-arrow-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
-}
-
-.install-arrow-bounce {
-  animation: install-arrow-bounce 1.2s ease-in-out infinite;
 }
