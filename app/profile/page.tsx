@@ -8,6 +8,7 @@ import ResetVisitsButton from '@/components/ResetVisitsButton';
 import { BADGES, getPoints, getNextBadge } from '@/lib/badges';
 import { placesLabel } from '@/lib/plural';
 import DisplayNameEditor from '@/components/DisplayNameEditor';
+import { CATEGORY_LABELS } from '@/lib/categories';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,7 +16,7 @@ export default async function ProfilePage() {
   const user = await getSession();
   if (!user) redirect('/api/auth/expired');
 
-  const [totalPlaces, visitedCount, recentVisits] = await Promise.all([
+  const [totalPlaces, visitedCount, recentVisits, categoryStats] = await Promise.all([
     prisma.place.count(),
     prisma.visit.count({ where: { userId: user.id } }),
     prisma.visit.findMany({
@@ -24,7 +25,22 @@ export default async function ProfilePage() {
       orderBy: { visitedAt: 'desc' },
       take: 8,
     }),
+    prisma.place.groupBy({
+      by: ['category'],
+      _count: { id: true },
+    }),
   ]);
+
+  const visitsByCategory = await prisma.visit.findMany({
+    where: { userId: user.id },
+    include: { place: { select: { category: true } } },
+  });
+
+  const visitedByCat: Record<string, number> = {};
+  for (const v of visitsByCategory) {
+    const cat = v.place.category || 'other';
+    visitedByCat[cat] = (visitedByCat[cat] || 0) + 1;
+  }
 
   const points = getPoints(visitedCount);
   const progress = totalPlaces > 0 ? Math.round((visitedCount / totalPlaces) * 100) : 0;
@@ -36,49 +52,68 @@ export default async function ProfilePage() {
     <main className="p-4 max-w-lg mx-auto">
       <h1 className="text-2xl font-bold mb-6">Профил</h1>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 mb-4">
-        <DisplayNameEditor initialName={user.displayName} />
-        <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">{emailLabel}</p>
-        <div className="mt-4">
-          <div className="flex justify-between text-sm mb-1">
-            <span>Посетени места</span>
-            <span className="font-semibold">
-              {visitedCount} / {totalPlaces}
-            </span>
+      <div className="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 mb-6">
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div className="min-w-0">
+            <DisplayNameEditor initialName={user.displayName || ''} />
+            <p className="text-xs text-gray-400 dark:text-slate-500 truncate mt-1">{emailLabel}</p>
           </div>
-          <div className="h-3 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div className="text-right shrink-0">
+            <div className="text-2xl font-bold text-primary">{points}</div>
+            <div className="text-xs text-gray-500 dark:text-slate-400">точки</div>
+          </div>
+        </div>
+
+        <div className="mb-3">
+          <div className="flex justify-between text-sm mb-1">
+            <span className="text-gray-600 dark:text-slate-300">
+              Посетени: {visitedCount} / {totalPlaces}
+            </span>
+            <span className="font-medium">{progress}%</span>
+          </div>
+          <div className="h-2 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
             <div className="h-full bg-primary transition-all" style={barStyle} />
           </div>
-          {nextBadge ? (
-            <p className="text-xs text-gray-500 dark:text-slate-400 mt-2">
-              Още {placesLabel(nextBadge.threshold - visitedCount)} до значката „{nextBadge.name}“
-              {(() => {
-                const prev = BADGES.filter(b => b.threshold <= visitedCount).pop()?.threshold ?? 0;
-                const span = nextBadge.threshold - prev;
-                const done = visitedCount - prev;
-                const pct = span > 0 ? Math.round((done / span) * 100) : 0;
-                return pct > 0 ? ` (${pct}%)` : '';
-              })()}
-            </p>
-          ) : null}
-          {!nextBadge && visitedCount > 0 ? (
-            <p className="text-xs text-green-600 mt-2 font-medium">
-              Всички значки отключени! 🎉
-            </p>
-          ) : null}
         </div>
-        <p className="mt-4 text-lg font-semibold">
-          Точки: {points}
-        </p>
-        <Link
-          href="/leaderboard"
-          className="mt-3 inline-flex text-sm text-primary font-medium"
-        >
-          Виж класацията →
-        </Link>
+
+        {nextBadge && (
+          <p className="text-xs text-amber-600 dark:text-amber-400">
+            Следваща значка: {nextBadge.name} — още {placesLabel(nextBadge.threshold - visitedCount)}
+          </p>
+        )}
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 mb-4">
+      {categoryStats.length > 0 && (
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 mb-6">
+          <h2 className="font-semibold mb-3">Прогрес по категории</h2>
+          <div className="space-y-2">
+            {categoryStats.map((stat) => {
+              const cat = stat.category || 'other';
+              const total = stat._count.id;
+              const visited = visitedByCat[cat] || 0;
+              const pct = total > 0 ? Math.round((visited / total) * 100) : 0;
+              return (
+                <div key={cat}>
+                  <div className="flex justify-between text-sm mb-0.5">
+                    <span>{CATEGORY_LABELS[cat] || cat}</span>
+                    <span className="text-gray-500 dark:text-slate-400">
+                      {visited}/{total} · {pct}%
+                    </span>
+                  </div>
+                  <div className="h-1.5 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-primary"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <div className="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 mb-6">
         <h2 className="font-semibold mb-3">Значки</h2>
         <div className="grid grid-cols-2 gap-2">
           {BADGES.map((badge) => {
@@ -86,9 +121,9 @@ export default async function ProfilePage() {
             return (
               <div
                 key={badge.threshold}
-                className={`p-2.5 rounded-xl text-sm ${
+                className={`rounded-lg p-2.5 text-sm ${
                   unlocked
-                    ? 'bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-100'
+                    ? 'bg-green-50 dark:bg-green-950 border border-green-100 dark:border-green-900'
                     : 'bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-700 text-gray-400 dark:text-slate-500'
                 }`}
                 title={badge.description}
@@ -128,9 +163,7 @@ export default async function ProfilePage() {
                     href={href}
                     className="flex justify-between items-center py-2 px-1 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 active:bg-gray-100 dark:active:bg-slate-600"
                   >
-                    <span className="font-medium text-sm truncate pr-2">
-                      {name}
-                    </span>
+                    <span className="font-medium text-sm truncate pr-2">{name}</span>
                     <span className="text-xs text-gray-400 dark:text-slate-500 whitespace-nowrap">
                       {dateStr}
                     </span>
