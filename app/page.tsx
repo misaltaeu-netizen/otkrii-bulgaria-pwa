@@ -49,7 +49,7 @@ export default async function HomePage() {
           </p>
           {nextBadge && total > 0 && (
             <p className="text-xs text-amber-600 mb-2 text-center">
-              Следваща значка: {nextBadge.name} ({placesLabel(nextBadge.threshold)})
+              Следваща значка: {nextBadge.name} — още {placesLabel(nextBadge.threshold - visitedCount)}
             </p>
           )}
           {total > 0 && (
@@ -149,7 +149,7 @@ export default async function HomePage() {
         Кликни маркер за детайли · Бутонът горе вдясно намира теб
       </p>
       <p className="text-[10px] text-gray-300 mt-1 text-center">
-        v1.1.20 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
+        v1.1.21 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
       </p>
     </main>
   );
