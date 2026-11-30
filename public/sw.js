@@ -49,19 +49,14 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // API винаги не се кешират
-  if (url.pathname.startsWith('/api/')) return;
-
-  // Навигация: network-first, fallback към offline
+  // Network-first for navigations
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(request, copy)).catch(() => {});
+          return res;
         })
         .catch(() =>
           caches.match(request).then((cached) => cached || caches.match('/offline.html'))
@@ -70,17 +65,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Статика: cache-first
+  // Cache-first for static assets
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.ok && (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/places/') || url.pathname.endsWith('.png') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.webp') || url.pathname.endsWith('.ico'))) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      return fetch(request).then((res) => {
+        if (res.ok && (url.pathname.startsWith('/_next/') || url.pathname.match(/\.(js|css|png|jpg|jpeg|webp|svg|woff2?)$/))) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(request, copy)).catch(() => {});
         }
-        return response;
-      }).catch(() => cached);
+        return res;
+      });
     })
   );
 });
