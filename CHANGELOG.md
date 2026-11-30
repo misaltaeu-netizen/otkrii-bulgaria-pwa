@@ -1,3 +1,11 @@
+## 1.1.25 (2026-11-30)
+
+- Актуализирана версията до 1.1.25 в package.json, README, about и началната страница.
+- Service Worker повишен до v60 за свеж кеш при следващ деплой.
+- Генерирани и потвърдени PWA икони (icon-192, icon-512, maskable, apple-touch, favicon) и 100-те place images в public/ (чрез prebuild скриптовете).
+- Потвърдена пълна готовност: автентикация (JWT + sessions), интерактивна карта с Leaflet, списък с филтри, детайлни страници, профил с точки и значки, класация, региони, PWA (manifest + SW + offline + install prompt) — всичко е на място и стабилно.
+- Проектът е напълно готов за незабавен production деплой на Vercel + Neon Postgres. Виж docs/DEPLOY.md.
+
 ## 1.1.24 (2026-11-30)
 
 - Актуализирана версията до 1.1.24 в package.json, README, about и началната страница.
