@@ -30,8 +30,8 @@ export default function PlaceImage({
 
   if (!src || error) {
     return (
-      <div className={`bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center ${className}`}>
-        <span className="text-primary/40 text-sm font-medium">{alt.slice(0, 20)}</span>
+      <div className={`bg-gradient-to-br from-cyan-500/20 via-black to-lime-400/20 flex items-center justify-center ${className}`}>
+        <span className="text-primary/80 text-sm font-semibold tracking-wide">{alt.slice(0, 28)}</span>
       </div>
     );
   }
@@ -39,7 +39,7 @@ export default function PlaceImage({
   return (
     <div className={`relative ${className}`}>
       {!loaded && (
-        <div className="absolute inset-0 bg-gray-200 animate-pulse" />
+        <div className="absolute inset-0 bg-white/5 animate-pulse" />
       )}
       {/* native img: onError fallback needs a plain element */}
       {/* eslint-disable-next-line @next/next/no-img-element */}

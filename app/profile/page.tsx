@@ -5,9 +5,11 @@ import Link from 'next/link';
 import LogoutButton from '@/components/LogoutButton';
 import ShareProgress from '@/components/ShareProgress';
 import ResetVisitsButton from '@/components/ResetVisitsButton';
+import DisplayNameEditor from '@/components/DisplayNameEditor';
+import StampBook from '@/components/StampBook';
 import { BADGES, getPoints, getNextBadge } from '@/lib/badges';
 import { placesLabel } from '@/lib/plural';
-import DisplayNameEditor from '@/components/DisplayNameEditor';
+import { catalogNames, listAppPlaces } from '@/lib/places';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,45 +17,51 @@ export default async function ProfilePage() {
   const user = await getSession();
   if (!user) redirect('/api/auth/expired');
 
-  const [totalPlaces, visitedCount, recentVisits] = await Promise.all([
-    prisma.place.count(),
-    prisma.visit.count({ where: { userId: user.id } }),
+  const names = catalogNames();
+  const [places, recentVisits] = await Promise.all([
+    listAppPlaces(user.id),
     prisma.visit.findMany({
-      where: { userId: user.id },
+      where: { userId: user.id, place: { name: { in: names } } },
       include: { place: true },
       orderBy: { visitedAt: 'desc' },
       take: 8,
     }),
   ]);
 
+  const totalPlaces = places.length;
+  const visitedCount = places.filter((p) => p.visited).length;
   const points = getPoints(visitedCount);
   const progress = totalPlaces > 0 ? Math.round((visitedCount / totalPlaces) * 100) : 0;
   const nextBadge = getNextBadge(visitedCount);
   const emailLabel = user.email;
   const barStyle = { width: progress + '%' };
+  const bronze = visitedCount >= 25;
+  const silver = visitedCount >= 50;
+  const gold = visitedCount >= 100;
 
   return (
-    <main className="p-4 max-w-lg mx-auto">
-      <h1 className="text-2xl font-bold mb-6">Профил</h1>
+    <main className="p-4 max-w-lg mx-auto fade-up">
+      <p className="text-[11px] tracking-[0.18em] uppercase text-primary mb-1">Твоята книжка</p>
+      <h1 className="text-2xl font-black mb-5 neon-title">Профил</h1>
 
-      <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-4">
+      <div className="glass rounded-2xl p-5 mb-4">
         <DisplayNameEditor initialName={user.displayName} />
-        <p className="text-xs text-gray-500 mt-1">{emailLabel}</p>
+        <p className="text-xs text-muted mt-1">{emailLabel}</p>
         <div className="mt-4">
           <div className="flex justify-between text-sm mb-1">
-            <span>Посетени места</span>
-            <span className="font-semibold">
+            <span>Събрани печати</span>
+            <span className="font-semibold text-neon-green">
               {visitedCount} / {totalPlaces}
             </span>
           </div>
-          <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
-            <div className="h-full bg-primary transition-all" style={barStyle} />
+          <div className="progress-track">
+            <div className="progress-fill" style={barStyle} />
           </div>
           {nextBadge ? (
-            <p className="text-xs text-gray-500 mt-2">
+            <p className="text-xs text-muted mt-2">
               Още {placesLabel(nextBadge.threshold - visitedCount)} до значката „{nextBadge.name}“
               {(() => {
-                const prev = BADGES.filter(b => b.threshold <= visitedCount).pop()?.threshold ?? 0;
+                const prev = BADGES.filter((b) => b.threshold <= visitedCount).pop()?.threshold ?? 0;
                 const span = nextBadge.threshold - prev;
                 const done = visitedCount - prev;
                 const pct = span > 0 ? Math.round((done / span) * 100) : 0;
@@ -62,23 +70,25 @@ export default async function ProfilePage() {
             </p>
           ) : null}
           {!nextBadge && visitedCount > 0 ? (
-            <p className="text-xs text-green-600 mt-2 font-medium">
-              Всички значки отключени! 🎉
-            </p>
+            <p className="text-xs text-neon-green mt-2 font-medium">Всички значки отключени!</p>
           ) : null}
         </div>
+        <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+          <div className={`rounded-xl py-2 ${bronze ? 'stamp-on' : 'glass'}`}>Бронз · 25</div>
+          <div className={`rounded-xl py-2 ${silver ? 'stamp-on' : 'glass'}`}>Сребро · 50</div>
+          <div className={`rounded-xl py-2 ${gold ? 'stamp-on' : 'glass'}`}>Злато · 100</div>
+        </div>
         <p className="mt-4 text-lg font-semibold">
-          Точки: {points}
+          Точки: <span className="text-primary">{points}</span>
         </p>
-        <Link
-          href="/leaderboard"
-          className="mt-3 inline-flex text-sm text-primary font-medium"
-        >
+        <Link href="/leaderboard" className="mt-3 inline-flex text-sm text-primary font-medium">
           Виж класацията →
         </Link>
       </div>
 
-      <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-4">
+      <StampBook places={places} />
+
+      <div className="glass rounded-2xl p-5 mb-4">
         <h2 className="font-semibold mb-3">Значки</h2>
         <div className="grid grid-cols-2 gap-2">
           {BADGES.map((badge) => {
@@ -87,9 +97,7 @@ export default async function ProfilePage() {
               <div
                 key={badge.threshold}
                 className={`p-2.5 rounded-xl text-sm ${
-                  unlocked
-                    ? 'bg-amber-50 border border-amber-200 text-amber-900'
-                    : 'bg-gray-50 border border-gray-100 text-gray-400'
+                  unlocked ? 'border border-neon-green/50 bg-neon-green/10 text-neon-green' : 'glass text-muted'
                 }`}
                 title={badge.description}
               >
@@ -105,15 +113,13 @@ export default async function ProfilePage() {
           })}
         </div>
         {visitedCount === 0 ? (
-          <p className="text-sm text-gray-500 mt-3">
-            Посети поне едно място, за да отключиш първата значка!
-          </p>
+          <p className="text-sm text-muted mt-3">Събери поне един печат, за да отключиш първата значка!</p>
         ) : null}
       </div>
 
       {recentVisits.length > 0 ? (
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-6">
-          <h2 className="font-semibold mb-3">Последни посещения</h2>
+        <div className="glass rounded-2xl p-5 mb-6">
+          <h2 className="font-semibold mb-3">Последни печати</h2>
           <ul className="space-y-2">
             {recentVisits.map((v) => {
               const name = v.place.name;
@@ -124,16 +130,9 @@ export default async function ProfilePage() {
               });
               return (
                 <li key={v.id}>
-                  <Link
-                    href={href}
-                    className="flex justify-between items-center py-2 px-1 rounded-lg hover:bg-gray-50 active:bg-gray-100"
-                  >
-                    <span className="font-medium text-sm truncate pr-2">
-                      {name}
-                    </span>
-                    <span className="text-xs text-gray-400 whitespace-nowrap">
-                      {dateStr}
-                    </span>
+                  <Link href={href} className="flex justify-between items-center py-2 px-1 rounded-lg active:bg-white/5">
+                    <span className="font-medium text-sm truncate pr-2">{name}</span>
+                    <span className="text-xs text-muted whitespace-nowrap">{dateStr}</span>
                   </Link>
                 </li>
               );
@@ -145,10 +144,10 @@ export default async function ProfilePage() {
       <ShareProgress visited={visitedCount} total={totalPlaces} points={points} />
       <ResetVisitsButton />
       <div className="mt-6 text-center">
-        <Link href="/regions" className="text-sm text-primary font-medium hover:underline block mb-2">
+        <Link href="/regions" className="text-sm text-primary font-medium block mb-2">
           Прогрес по региони
         </Link>
-        <Link href="/about" className="text-sm text-gray-500 hover:text-primary">
+        <Link href="/about" className="text-sm text-muted">
           За приложението
         </Link>
       </div>

@@ -4,7 +4,10 @@ export const CATEGORY_LABELS: Record<string, string> = {
   city: 'Град',
   nature: 'Природа',
   historical: 'История',
+  museum: 'Музей',
   park: 'Парк',
+  peak: 'Връх',
+  memorial: 'Паметник',
   other: 'Друго',
 };
 

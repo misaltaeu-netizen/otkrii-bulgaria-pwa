@@ -16,10 +16,7 @@ export default function Navbar() {
   if (pathname === '/login' || pathname === '/register') return null;
 
   return (
-    <nav
-      className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 safe-area-nav"
-      aria-label="Основна навигация"
-    >
+    <nav className="fixed bottom-0 left-0 right-0 z-50 nav-shell safe-area-nav" aria-label="Основна навигация">
       <div className="flex justify-around items-center h-16 max-w-lg mx-auto">
         {links.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || (href !== '/' && pathname.startsWith(href));
@@ -29,7 +26,7 @@ export default function Navbar() {
               href={href}
               aria-current={active ? 'page' : undefined}
               className={`flex flex-col items-center gap-1 text-xs font-medium transition-colors min-w-[64px] ${
-                active ? 'text-primary' : 'text-gray-500'
+                active ? 'nav-active' : 'text-muted'
               }`}
             >
               <Icon size={22} aria-hidden="true" />

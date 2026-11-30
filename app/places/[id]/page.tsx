@@ -1,5 +1,4 @@
 import { getSession } from '@/lib/auth';
-import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import VisitButton from '@/components/VisitButton';
 import PlaceImage from '@/components/PlaceImage';
@@ -7,6 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, MapPin, Navigation } from 'lucide-react';
 import { getCategoryLabel } from '@/lib/categories';
 import { getCatalogPlace } from '@/lib/catalog';
+import { getAppPlace } from '@/lib/places';
 import PlaceDetails from '@/components/PlaceDetails';
 import SharePlace from '@/components/SharePlace';
 import { getAppUrl } from '@/lib/app-url';
@@ -20,29 +20,16 @@ export default async function PlaceDetailPage({
 }) {
   const user = await getSession();
   const { id } = await params;
-
-  const place = await prisma.place.findUnique({
-    where: { id },
-    include: user
-      ? { visits: { where: { userId: user.id } } }
-      : undefined,
-  });
-
+  const place = await getAppPlace(id, user?.id);
   if (!place) notFound();
 
-  const visited = user
-    ? ((place as { visits?: unknown[] }).visits?.length ?? 0) > 0
-    : false;
   const details = getCatalogPlace(place.name)?.details;
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
   const attribution = [place.imageAuthor, place.imageLicense].filter(Boolean).join(', ');
 
   return (
-    <main className="p-4 max-w-lg mx-auto pb-24">
-      <Link
-        href="/places"
-        className="inline-flex items-center gap-1 text-sm text-primary mb-4 active:opacity-70"
-      >
+    <main className="p-4 max-w-lg mx-auto pb-24 fade-up">
+      <Link href="/places" className="inline-flex items-center gap-1 text-sm text-primary mb-4 active:opacity-70">
         <ArrowLeft size={16} />
         Назад към списъка
       </Link>
@@ -50,17 +37,17 @@ export default async function PlaceDetailPage({
       <PlaceImage
         src={place.imageUrl}
         alt={place.imageIsAi ? `${place.name} (AI илюстрация)` : place.name}
-        className="relative w-full h-56 rounded-2xl overflow-hidden mb-2 shadow-sm"
+        className="relative w-full h-56 rounded-2xl overflow-hidden mb-2 map-frame"
         priority
         aiLabel={place.imageIsAi}
       />
       {place.imageIsAi ? (
-        <p className="text-[11px] text-gray-500 mb-4 leading-snug">
+        <p className="text-[11px] text-muted mb-4 leading-snug">
           AI илюстрация по истинския вид на обекта, не е снимка.
         </p>
       ) : (
         attribution && (
-          <p className="text-[11px] text-gray-500 mb-4 leading-snug">
+          <p className="text-[11px] text-muted mb-4 leading-snug">
             Снимка:{' '}
             {place.imageSourceUrl ? (
               <a href={place.imageSourceUrl} className="underline underline-offset-2" rel="noreferrer">
@@ -74,12 +61,25 @@ export default async function PlaceDetailPage({
         )
       )}
 
-      <h1 className="text-2xl font-bold mb-1">{place.name}</h1>
-      <p className="text-sm text-primary mb-3 font-medium">
-        {getCategoryLabel(place.category)}
-        {place.region ? ` · ${place.region}` : ''}
-      </p>
-      <p className="text-gray-600 mb-4 leading-relaxed">{place.description}</p>
+      <div className="flex items-start gap-3 mb-3">
+        {place.stamp ? (
+          <span className={`stamp stamp-lg shrink-0 ${place.visited ? 'stamp-on' : ''}`} aria-hidden="true">
+            {place.stamp}
+          </span>
+        ) : null}
+        <div className="min-w-0">
+          {place.stamp ? (
+            <p className="text-[11px] tracking-[0.16em] uppercase text-primary mb-1">Печат №{place.stamp}</p>
+          ) : null}
+          <h1 className="text-2xl font-black leading-tight">{place.name}</h1>
+          <p className="text-sm text-primary mt-1 font-medium">
+            {getCategoryLabel(place.category)}
+            {place.region ? ` · ${place.region}` : ''}
+          </p>
+        </div>
+      </div>
+
+      <p className="text-muted mb-4 leading-relaxed">{place.description}</p>
 
       <div className="mb-5">
         <SharePlace name={place.name} url={`${getAppUrl()}/places/${place.id}`} />
@@ -88,9 +88,9 @@ export default async function PlaceDetailPage({
       <PlaceDetails details={details} />
 
       {place.practical && (
-        <div className="bg-amber-50 border border-amber-100 rounded-xl p-4 mb-4 text-sm text-amber-950">
-          <p className="font-medium mb-1">Практическа информация</p>
-          <p className="leading-relaxed">{place.practical}</p>
+        <div className="glass rounded-2xl p-4 mb-4 text-sm">
+          <p className="font-medium mb-1 text-neon-green">Практическа информация</p>
+          <p className="leading-relaxed text-muted">{place.practical}</p>
         </div>
       )}
 
@@ -103,16 +103,13 @@ export default async function PlaceDetailPage({
       )}
 
       <div className="flex gap-3 mb-5">
-        <a
-          href={mapsUrl}
-          className="flex-1 inline-flex items-center justify-center gap-2 bg-blue-600 text-white font-medium py-3 rounded-xl active:bg-blue-700"
-        >
+        <a href={mapsUrl} className="neon-btn flex-1 inline-flex items-center justify-center gap-2 py-3">
           <Navigation size={18} />
           Навигирай
         </a>
         <a
           href={`https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lng}`}
-          className="inline-flex items-center justify-center gap-2 border border-gray-300 text-gray-700 font-medium px-4 py-3 rounded-xl active:bg-gray-50"
+          className="neon-btn-ghost inline-flex items-center justify-center gap-2 px-4 py-3"
         >
           <MapPin size={18} />
           Карта
@@ -121,29 +118,23 @@ export default async function PlaceDetailPage({
 
       {user ? (
         <>
-          <div className="bg-green-50 border border-green-100 rounded-xl p-4 mb-4 text-sm">
-            <p className="font-medium text-green-800">
-              {visited ? '✓ Вече си посетил това място' : 'Отбележи посещението и вземи +10 точки'}
+          <div className="glass rounded-2xl p-4 mb-4 text-sm">
+            <p className="font-medium">
+              {place.visited
+                ? 'Печатът вече е в книжката ти'
+                : 'Събери печата на място и вземи +10 точки'}
             </p>
           </div>
-          <VisitButton placeId={place.id} alreadyVisited={visited} />
+          <VisitButton placeId={place.id} alreadyVisited={place.visited} />
         </>
       ) : (
-        <div className="rounded-xl border border-green-100 bg-green-50 p-4 text-sm text-center">
-          <p className="font-medium text-green-900 mb-2">
-            Влез, за да отбележиш „Бях тук“ и да получиш +10 точки
-          </p>
+        <div className="glass rounded-2xl p-4 text-sm text-center">
+          <p className="font-medium mb-2">Влез, за да събереш печата и да получиш +10 точки</p>
           <div className="flex gap-2 justify-center">
-            <Link
-              href={`/login?from=/places/${place.id}`}
-              className="px-4 py-2 rounded-lg bg-primary text-white text-sm font-medium"
-            >
+            <Link href={`/login?from=/places/${place.id}`} className="neon-btn px-4 py-2 text-sm">
               Вход
             </Link>
-            <Link
-              href="/register"
-              className="px-4 py-2 rounded-lg border border-green-300 bg-white text-green-800 text-sm font-medium"
-            >
+            <Link href="/register" className="neon-btn-ghost px-4 py-2 text-sm">
               Регистрация
             </Link>
           </div>

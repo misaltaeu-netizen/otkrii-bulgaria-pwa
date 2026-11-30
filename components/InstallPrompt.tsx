@@ -169,7 +169,7 @@ export default function InstallPrompt() {
           <button
             type="button"
             onClick={onInstallClick}
-            className="w-full min-h-14 rounded-2xl bg-[#14532d] text-white text-lg font-extrabold shadow-lg px-4 py-3.5 leading-tight active:scale-[0.99] active:bg-[#166534]"
+            className="neon-btn w-full min-h-14 text-lg font-extrabold px-4 py-3.5 leading-tight"
           >
             Свали приложението
           </button>
@@ -188,37 +188,37 @@ export default function InstallPrompt() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative w-full max-w-lg bg-white rounded-t-3xl px-5 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl"
+            className="relative w-full max-w-lg glass rounded-t-3xl px-5 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))]"
           >
-            <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-gray-300" />
+            <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-white/20" />
 
             {sheet === 'ios-safari' && (
               <>
-                <h2 id={titleId} className="text-xl font-extrabold text-gray-900 mb-2 text-center">
+                <h2 id={titleId} className="text-xl font-extrabold text-white mb-2 text-center">
                   Добави към началния екран
                 </h2>
-                <p className="text-sm text-gray-700 mb-4 text-center">
+                <p className="text-sm text-muted mb-4 text-center">
                   Apple не позволява инсталиране с едно натискане. Направи двете стъпки:
                 </p>
                 <ol className="space-y-3 mb-5">
                   <li className="flex gap-3 items-start">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#14532d] text-white">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black text-neon-green border border-neon-green/40">
                       <ShareIcon className="h-6 w-6" />
                     </span>
-                    <p className="text-sm text-gray-900 font-medium pt-2">
+                    <p className="text-sm text-white font-medium pt-2">
                       1. Натисни бутона Сподели (квадрат със стрелка нагоре) долу в Safari.
                     </p>
                   </li>
                   <li className="flex gap-3 items-start">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#14532d] text-white">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black text-neon-green border border-neon-green/40">
                       <HomeScreenIcon className="h-6 w-6" />
                     </span>
-                    <p className="text-sm text-gray-900 font-medium pt-2">
+                    <p className="text-sm text-white font-medium pt-2">
                       2. Избери „Добави към началния екран“ и после „Добави“.
                     </p>
                   </li>
                 </ol>
-                <div className="flex flex-col items-center pt-1 pb-2 text-[#14532d]" aria-hidden="true">
+                <div className="flex flex-col items-center pt-1 pb-2 text-primary" aria-hidden="true">
                   <p className="text-xs font-bold uppercase tracking-wide mb-1">Сподели е тук долу</p>
                   <svg viewBox="0 0 48 72" className="h-16 w-10 install-arrow-bounce">
                     <path
@@ -236,16 +236,16 @@ export default function InstallPrompt() {
 
             {sheet === 'ios-other' && (
               <>
-                <h2 id={titleId} className="text-xl font-extrabold text-gray-900 mb-2 text-center">
+                <h2 id={titleId} className="text-xl font-extrabold text-white mb-2 text-center">
                   Отвори адреса в Safari
                 </h2>
-                <p className="text-sm text-gray-700 mb-4 text-center">
+                <p className="text-sm text-muted mb-4 text-center">
                   От този браузър не може да се сложи икона на началния екран. Копирай линка, отвори го в Safari и там натисни Сподели, после „Добави към началния екран“.
                 </p>
                 <button
                   type="button"
                   onClick={copyLink}
-                  className="w-full min-h-14 rounded-2xl bg-[#14532d] text-white text-base font-extrabold px-4 py-3.5 mb-3 active:bg-[#166534]"
+                  className="neon-btn w-full min-h-14 text-base font-extrabold px-4 py-3.5 mb-3"
                 >
                   {copied ? 'Копирано' : 'Копирай линка'}
                 </button>
@@ -254,10 +254,10 @@ export default function InstallPrompt() {
 
             {sheet === 'android-fallback' && (
               <>
-                <h2 id={titleId} className="text-xl font-extrabold text-gray-900 mb-2 text-center">
+                <h2 id={titleId} className="text-xl font-extrabold text-white mb-2 text-center">
                   Как да инсталираш
                 </h2>
-                <p className="text-sm text-gray-700 mb-4 text-center">
+                <p className="text-sm text-muted mb-4 text-center">
                   Отвори менюто на браузъра (трите точки) и избери „Инсталирай приложението“ или „Добавяне към началния екран“.
                 </p>
               </>
@@ -266,7 +266,7 @@ export default function InstallPrompt() {
             <button
               type="button"
               onClick={() => setSheet(null)}
-              className="w-full min-h-12 rounded-2xl bg-gray-900 text-white text-base font-bold px-4 py-3 active:bg-black"
+              className="neon-btn-ghost w-full min-h-12 text-base font-bold px-4 py-3"
             >
               Разбрах
             </button>

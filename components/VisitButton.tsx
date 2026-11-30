@@ -81,23 +81,21 @@ export default function VisitButton({
       <button
         onClick={markVisited}
         disabled={visited || loading}
-        className={`w-full py-3 rounded-xl font-medium text-white ${
-          visited ? 'bg-green-500' : 'bg-primary'
-        } disabled:opacity-70 active:scale-[0.98] transition-transform`}
+        className={`w-full py-3 ${visited ? 'neon-btn-green' : 'neon-btn'} disabled:opacity-70`}
       >
-        {visited ? '✓ Бях тук (+10 точки)' : loading ? 'Проверка на местоположението...' : 'Бях тук'}
+        {visited ? 'Печатът е събран · +10 точки' : loading ? 'Проверка на местоположението...' : 'Събери печата'}
       </button>
       {!visited && (
-        <p className="text-xs text-gray-500 mt-2 text-center">
-          За да отбележиш посещение, трябва да си на по-малко от {MAX_VISIT_DISTANCE_KM} км от мястото.
+        <p className="text-xs text-muted mt-2 text-center">
+          За да събереш печата, трябва да си на по-малко от {MAX_VISIT_DISTANCE_KM} км от мястото.
         </p>
       )}
       {success && (
-        <p className="text-green-600 text-sm mt-2 text-center font-medium">
-          Поздравления! +10 точки добавени.
+        <p className="text-neon-green text-sm mt-2 text-center font-medium">
+          Поздравления! Печатът е в книжката. +10 точки.
         </p>
       )}
-      {error && <p className="text-red-500 text-sm mt-2 text-center">{error}</p>}
+      {error && <p className="text-red-400 text-sm mt-2 text-center">{error}</p>}
     </div>
   );
 }

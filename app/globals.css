@@ -3,24 +3,97 @@
 @tailwind utilities;
 
 :root {
-  --foreground: #0f172a;
-  --background: #f8fafc;
-  --primary: #16a34a;
+  --foreground: #e9fff6;
+  --background: #05060a;
+  --primary: #00e5ff;
+  --neon-green: #39ff14;
+  --muted: #8ea0b8;
+}
+
+html {
+  background: #05060a;
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
+  background:
+    radial-gradient(ellipse 90% 45% at 0% -10%, rgba(0, 229, 255, 0.18), transparent 55%),
+    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(57, 255, 20, 0.12), transparent 50%),
+    radial-gradient(ellipse 60% 35% at 50% 110%, rgba(0, 229, 255, 0.08), transparent 50%),
+    #05060a;
+  background-attachment: fixed;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
-  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px) + var(--install-btn-space, 0px));
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px) + var(--install-btn-space, 0px));
+  min-height: 100vh;
 }
 
 .leaflet-container {
   height: 100%;
   width: 100%;
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   z-index: 0;
+  background: #070b12;
+  font-family: inherit;
+}
+
+/* Безплатни OSM плочки, оцветени в тъмен неон. Маркерите са извън този слой. */
+.map-frame .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(165deg) saturate(0.35) brightness(0.82) contrast(1.08);
+}
+
+.leaflet-control-zoom a {
+  background: #071018 !important;
+  color: #00e5ff !important;
+  border-color: rgba(0, 229, 255, 0.35) !important;
+}
+
+.leaflet-bar {
+  border: none !important;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.25) !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #071018;
+  color: #e9fff6;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+}
+
+.leaflet-popup-content-wrapper {
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  border-radius: 0.85rem;
+}
+
+.leaflet-popup-content a {
+  color: #00e5ff;
+}
+
+.leaflet-control-attribution {
+  background: rgba(5, 6, 10, 0.75) !important;
+  color: #8ea0b8 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #00e5ff !important;
+}
+
+.neon-pin-wrap {
+  background: transparent !important;
+  border: none !important;
+}
+
+.neon-pin {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--pin);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--pin) 28%, transparent),
+    0 0 16px var(--pin);
+  animation: pin-pulse 2.4s ease-in-out infinite;
 }
 
 button,
@@ -32,7 +105,6 @@ a {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Professional polish */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -40,16 +112,215 @@ a {
   overflow: hidden;
 }
 
-/* Smooth transitions */
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
+.text-muted {
+  color: var(--muted);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(16, 26, 42, 0.82), rgba(6, 10, 18, 0.78));
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(57, 255, 20, 0.04),
+    0 12px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+}
+
+.neon-title {
+  background: linear-gradient(100deg, #d9fbff 0%, #00e5ff 42%, #39ff14 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.35));
+}
+
+.neon-btn {
+  background: linear-gradient(100deg, #00e5ff, #39ff14);
+  color: #04140c;
+  font-weight: 700;
+  border-radius: 0.95rem;
+  box-shadow:
+    0 0 18px rgba(0, 229, 255, 0.35),
+    0 0 28px rgba(57, 255, 20, 0.18);
+}
+
+.neon-btn:active {
+  transform: scale(0.98);
+}
+
+.neon-btn:disabled {
+  opacity: 0.65;
+}
+
+.neon-btn-green {
+  background: #39ff14;
+  color: #04140c;
+  font-weight: 700;
+  border-radius: 0.95rem;
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.45);
+}
+
+.neon-btn-ghost {
+  border: 1px solid rgba(0, 229, 255, 0.55);
+  color: #c9fbff;
+  background: rgba(0, 229, 255, 0.06);
+  border-radius: 0.95rem;
+  font-weight: 600;
+}
+
+.neon-btn-ghost:active {
+  background: rgba(0, 229, 255, 0.14);
+}
+
+.neon-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: #f3fffb;
+  border-radius: 0.95rem;
+  padding: 0.8rem 1rem;
+}
+
+.neon-input::placeholder {
+  color: #6e8298;
+}
+
+.neon-input:focus {
+  outline: none;
+  border-color: #39ff14;
+  box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.25);
+}
+
+.neon-chip {
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  color: #9fb4c9;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.neon-chip-on {
+  background: linear-gradient(90deg, #00e5ff, #39ff14);
+  color: #04140c;
+  border-color: transparent;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+}
+
+.progress-track {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  border: 1px solid rgba(0, 229, 255, 0.22);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00e5ff, #39ff14);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.75);
+  transition: width 0.45s ease;
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(0, 229, 255, 0.55);
+  color: #8ea0b8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: rgba(0, 229, 255, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stamp:active {
+  transform: scale(0.94);
+}
+
+.stamp-on {
+  border-style: solid;
+  border-color: rgba(4, 30, 12, 0.35);
+  color: #04140c;
+  background: radial-gradient(circle at 32% 30%, #f4ffd8, #7dff57 42%, #14c96a 78%);
+  box-shadow:
+    0 0 0 1px rgba(57, 255, 20, 0.4),
+    0 0 14px rgba(57, 255, 20, 0.7);
+}
+
+.stamp-lg {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 1rem;
+  border-width: 2px;
+}
+
+.map-frame {
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(57, 255, 20, 0.08),
+    0 0 32px rgba(0, 229, 255, 0.18);
+}
+
+.nav-shell {
+  background: rgba(5, 8, 14, 0.86);
+  border-top: 1px solid rgba(0, 229, 255, 0.32);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 -10px 30px rgba(0, 229, 255, 0.08);
+}
+
+.nav-active {
+  color: #39ff14;
+  text-shadow: 0 0 12px rgba(57, 255, 20, 0.65);
+}
+
+@keyframes pin-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
 @keyframes install-arrow-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
 }
 
 .install-arrow-bounce {
   animation: install-arrow-bounce 1.2s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.45s ease both;
 }

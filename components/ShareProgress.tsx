@@ -14,7 +14,7 @@ export default function ShareProgress({
 }) {
   const [copied, setCopied] = useState(false);
 
-  const text = `Открих ${visited} от ${total} места в България и натрупах ${points} точки в Открий България! 🗺️`;
+  const text = `Събрах ${visited} от ${total} печата в Открий България и натрупах ${points} точки!`;
 
   async function share() {
     if (navigator.share) {
@@ -41,7 +41,7 @@ export default function ShareProgress({
   return (
     <button
       onClick={share}
-      className="w-full mt-4 flex items-center justify-center gap-2 py-3 rounded-xl border border-primary text-primary font-medium active:scale-[0.98] transition-transform bg-primary/5"
+      className="neon-btn-ghost w-full mt-4 flex items-center justify-center gap-2 py-3"
     >
       {copied ? <Check size={18} /> : <Share2 size={18} />}
       {copied ? 'Копирано!' : 'Сподели прогреса'}

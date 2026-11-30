@@ -15,6 +15,8 @@ export type CatalogPlace = {
   imageSourceUrl: string;
   imageIsAi: boolean;
   wikiUrl: string;
+  /** Номер на печата в „100 национални туристически обекта“ (1–100). */
+  stamp?: string;
   /** Подробности за посетителя (по раздели). Четат се директно от каталога, не от базата. */
   details?: PlaceDetails;
   /** Вътрешно: източниците, на които се базират подробностите. */

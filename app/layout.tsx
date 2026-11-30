@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     default: 'Открий България',
     template: '%s | Открий България',
   },
-  description: 'Откривай известни места в България, отбелязвай ги и трупай точки и значки. PWA за пътешественици.',
+  description: '100 национални туристически обекта. Събирай печати, откривай местата на картата и трупай точки. PWA за пътешественици.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
-    statusBarStyle: 'default',
+    statusBarStyle: 'black-translucent',
     title: 'Открий България',
   },
   openGraph: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     locale: 'bg_BG',
     url: APP_URL,
     title: 'Открий България',
-    description: 'Откривай известни места в България, отбелязвай ги и трупай точки и значки',
+    description: '100 национални туристически обекта. Събирай печати и откривай България.',
     siteName: 'Открий България',
     images: [
       {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary',
     title: 'Открий България',
-    description: 'Откривай известни места в България и трупай точки и значки',
+    description: '100 национални туристически обекта. Събирай печати и откривай България.',
   },
   icons: {
     icon: [
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#16a34a',
+  themeColor: '#05060a',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -66,9 +66,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="theme-color" content="#16a34a" />
+        <meta name="theme-color" content="#05060a" />
       </head>
-      <body className="min-h-screen pb-24">
+      <body className="min-h-screen pb-24 antialiased">
         {children}
         <Navbar />
         <ServiceWorker />

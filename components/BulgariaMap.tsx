@@ -14,32 +14,21 @@ type Place = {
   visited: boolean;
 };
 
+function pin(color: string) {
+  return L.divIcon({
+    className: 'neon-pin-wrap',
+    html: `<span class="neon-pin" style="--pin:${color}"></span>`,
+    iconSize: [16, 16],
+    iconAnchor: [8, 8],
+    popupAnchor: [0, -12],
+  });
+}
+
 function createIcons() {
   return {
-    green: new L.Icon({
-      iconUrl: '/markers/marker-icon-2x-green.png',
-      shadowUrl: '/markers/marker-shadow.png',
-      iconSize: [25, 41],
-      iconAnchor: [12, 41],
-      popupAnchor: [1, -34],
-      shadowSize: [41, 41],
-    }),
-    red: new L.Icon({
-      iconUrl: '/markers/marker-icon-2x-red.png',
-      shadowUrl: '/markers/marker-shadow.png',
-      iconSize: [25, 41],
-      iconAnchor: [12, 41],
-      popupAnchor: [1, -34],
-      shadowSize: [41, 41],
-    }),
-    blue: new L.Icon({
-      iconUrl: '/markers/marker-icon-2x-blue.png',
-      shadowUrl: '/markers/marker-shadow.png',
-      iconSize: [25, 41],
-      iconAnchor: [12, 41],
-      popupAnchor: [1, -34],
-      shadowSize: [41, 41],
-    }),
+    green: pin('#39ff14'),
+    blue: pin('#3d7dff'),
+    user: pin('#ffffff'),
   };
 }
 
@@ -99,7 +88,7 @@ export default function BulgariaMap({
         <FitBulgaria skip={!!userLocation} />
         <Recenter center={userLocation || null} />
         {userLocation && userLocation.length === 2 && (
-          <Marker position={userLocation} icon={icons.blue}>
+          <Marker position={userLocation} icon={icons.user}>
             <Popup>
               <strong>Ти си тук</strong>
             </Popup>
@@ -111,7 +100,7 @@ export default function BulgariaMap({
             <Marker
               key={p.id}
               position={[p.lat, p.lng]}
-              icon={p.visited ? icons.green : icons.red}
+              icon={p.visited ? icons.green : icons.blue}
             >
               <Popup>
                 <div className="text-center min-w-[120px]">

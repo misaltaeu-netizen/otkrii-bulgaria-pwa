@@ -1,6 +1,6 @@
 import { getSession } from '@/lib/auth';
-import { prisma } from '@/lib/prisma';
 import PlacesList from '@/components/PlacesList';
+import { listAppPlaces } from '@/lib/places';
 import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
@@ -13,39 +13,35 @@ export default async function PlacesPage({
   const user = await getSession();
   const params = await searchParams;
   const initialRegion = params.region || undefined;
-
-  const places = await prisma.place.findMany({
-    include: user
-      ? { visits: { where: { userId: user.id } } }
-      : undefined,
-    orderBy: { name: 'asc' },
-  });
+  const places = await listAppPlaces(user?.id);
 
   const listItems = places.map((p) => ({
     id: p.id,
     name: p.name,
     description: p.description,
-    visited: user ? ((p as { visits?: unknown[] }).visits?.length ?? 0) > 0 : false,
+    visited: p.visited,
     category: p.category,
     region: p.region,
     lat: p.lat,
     lng: p.lng,
+    stamp: p.stamp,
   }));
 
   return (
-    <main className="p-4 max-w-lg mx-auto">
-      <h1 className="text-2xl font-bold mb-2">
+    <main className="p-4 max-w-lg mx-auto fade-up">
+      <p className="text-[11px] tracking-[0.18em] uppercase text-primary mb-1">Печати 1–100</p>
+      <h1 className="text-2xl font-black mb-3 neon-title">
         {initialRegion ? `Места в ${initialRegion}` : 'Всички места'}
       </h1>
       {!user && (
-        <div className="mb-4 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-          <p className="mb-2">
-            Разглеждаш като гост. За да отбелязваш посещения и да виждаш прогреса си,{' '}
-            <Link href="/login" className="font-medium underline underline-offset-2">
+        <div className="mb-4 glass rounded-2xl px-4 py-3 text-sm">
+          <p>
+            Разглеждаш като гост. За да събираш печати и да виждаш прогреса си,{' '}
+            <Link href="/login" className="font-medium text-primary underline underline-offset-2">
               влез
             </Link>{' '}
             или{' '}
-            <Link href="/register" className="font-medium underline underline-offset-2">
+            <Link href="/register" className="font-medium text-primary underline underline-offset-2">
               се регистрирай
             </Link>
             .
@@ -53,7 +49,7 @@ export default async function PlacesPage({
         </div>
       )}
       {listItems.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-muted">
           <p>Няма добавени места все още.</p>
           <p className="text-sm mt-2">Опитай отново след малко.</p>
         </div>
