@@ -79,21 +79,58 @@ body {
   color: #00e5ff !important;
 }
 
-.neon-pin-wrap {
+.leaflet-marker-icon.neon-pin-wrap {
   background: transparent !important;
   border: none !important;
+  overflow: visible !important;
+}
+
+.pin-stage {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 36px;
 }
 
 .neon-pin {
-  display: block;
+  position: absolute;
+  left: 10px;
+  top: 10px;
   width: 16px;
   height: 16px;
   border-radius: 999px;
   background: var(--pin);
   box-shadow:
-    0 0 0 5px color-mix(in srgb, var(--pin) 28%, transparent),
-    0 0 16px var(--pin);
-  animation: pin-pulse 2.4s ease-in-out infinite;
+    0 0 0 4px color-mix(in srgb, var(--pin) 28%, transparent),
+    0 0 12px var(--pin);
+}
+
+.pin-idle .neon-pin,
+.pin-you .neon-pin {
+  animation: pin-breathe 3.4s ease-in-out infinite;
+}
+
+.pin-live .neon-pin,
+.pin-near .neon-pin {
+  animation: pin-breathe 2.4s ease-in-out infinite;
+}
+
+.neon-ripple {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid #3d7dff;
+  pointer-events: none;
+  opacity: 0;
+  animation: ripple 2.8s ease-out infinite;
+}
+
+.neon-ripple-near {
+  border-color: #00e5ff;
+  animation-duration: 1.45s;
 }
 
 button,
@@ -121,6 +158,8 @@ a {
 }
 
 .glass {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(180deg, rgba(16, 26, 42, 0.82), rgba(6, 10, 18, 0.78));
   border: 1px solid rgba(0, 229, 255, 0.28);
   box-shadow:
@@ -130,12 +169,49 @@ a {
   backdrop-filter: blur(16px);
 }
 
+.glass::before,
+.map-frame::before,
+.nav-shell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 42%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #00e5ff, #39ff14, transparent);
+  transform: translateX(-140%);
+  animation: edge-shimmer 6s ease-in-out infinite;
+}
+
 .neon-title {
+  position: relative;
   background: linear-gradient(100deg, #d9fbff 0%, #00e5ff 42%, #39ff14 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.35));
+  animation: neon-flicker 1.7s ease-out both;
+}
+
+.neon-title::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -0.35rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #00e5ff, #39ff14, transparent);
+  pointer-events: none;
+  animation: title-glow 3.2s ease-in-out 1.2s infinite;
+}
+
+.neon-btn,
+.neon-btn-green {
+  position: relative;
+  isolation: isolate;
 }
 
 .neon-btn {
@@ -143,9 +219,33 @@ a {
   color: #04140c;
   font-weight: 700;
   border-radius: 0.95rem;
+}
+
+.neon-btn::after,
+.neon-btn-green::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
   box-shadow:
-    0 0 18px rgba(0, 229, 255, 0.35),
-    0 0 28px rgba(57, 255, 20, 0.18);
+    0 0 16px rgba(0, 229, 255, 0.45),
+    0 0 28px rgba(57, 255, 20, 0.28);
+  animation: btn-glow 2.6s ease-in-out infinite;
+}
+
+.neon-btn-live::after {
+  animation-duration: 1.7s;
+  box-shadow:
+    0 0 18px rgba(0, 229, 255, 0.7),
+    0 0 36px rgba(57, 255, 20, 0.45);
+}
+
+.neon-btn:disabled::after,
+.neon-btn-green:disabled::after {
+  animation: none;
+  opacity: 0.35;
 }
 
 .neon-btn:active {
@@ -161,7 +261,10 @@ a {
   color: #04140c;
   font-weight: 700;
   border-radius: 0.95rem;
-  box-shadow: 0 0 18px rgba(57, 255, 20, 0.45);
+}
+
+.neon-btn-green::after {
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.55);
 }
 
 .neon-btn-ghost {
@@ -221,11 +324,25 @@ a {
   border: 1px solid rgba(0, 229, 255, 0.22);
 }
 
+.progress-track {
+  position: relative;
+}
+
 .progress-fill {
+  position: relative;
   height: 100%;
   background: linear-gradient(90deg, #00e5ff, #39ff14);
-  box-shadow: 0 0 12px rgba(57, 255, 20, 0.75);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.55);
   transition: width 0.45s ease;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  transform: translateX(-120%);
+  animation: bar-sheen 2.4s ease-in-out infinite;
 }
 
 .stamp {
@@ -255,7 +372,12 @@ a {
   background: radial-gradient(circle at 32% 30%, #f4ffd8, #7dff57 42%, #14c96a 78%);
   box-shadow:
     0 0 0 1px rgba(57, 255, 20, 0.4),
-    0 0 14px rgba(57, 255, 20, 0.7);
+    0 0 14px rgba(57, 255, 20, 0.55);
+  animation: breathe 3.1s ease-in-out infinite;
+}
+
+.stamp-lg:not(.stamp-on) {
+  animation: breathe 3.6s ease-in-out infinite;
 }
 
 .stamp-lg {
@@ -266,6 +388,7 @@ a {
 }
 
 .map-frame {
+  position: relative;
   border-radius: 1.15rem;
   overflow: hidden;
   border: 1px solid rgba(0, 229, 255, 0.4);
@@ -275,6 +398,8 @@ a {
 }
 
 .nav-shell {
+  position: relative;
+  overflow: hidden;
   background: rgba(5, 8, 14, 0.86);
   border-top: 1px solid rgba(0, 229, 255, 0.32);
   backdrop-filter: blur(18px);
@@ -286,14 +411,150 @@ a {
   text-shadow: 0 0 12px rgba(57, 255, 20, 0.65);
 }
 
-@keyframes pin-pulse {
+@keyframes pin-breathe {
   0%,
   100% {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.12);
+    transform: scale(1.14);
   }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes btn-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes edge-shimmer {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0.15;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(280%);
+    opacity: 0.15;
+  }
+}
+
+@keyframes title-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes neon-flicker {
+  0% {
+    opacity: 0.15;
+  }
+  10% {
+    opacity: 1;
+  }
+  14% {
+    opacity: 0.25;
+  }
+  22% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 0.55;
+  }
+  38%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes bar-sheen {
+  0% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(230%);
+  }
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(-50%, 0) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--x)), var(--y)) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.stamp-celebrate {
+  position: relative;
+}
+
+.stamp-burst {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0;
+  pointer-events: none;
+}
+
+.stamp-burst span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #39ff14;
+  box-shadow: 0 0 10px #00e5ff;
+  animation: burst 720ms ease-out forwards;
+}
+
+@keyframes celebrate-glow {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.035);
+  }
+}
+
+.celebrate-pop {
+  animation: celebrate-glow 0.55s ease-out 2;
 }
 
 @keyframes install-arrow-bounce {
@@ -323,4 +584,35 @@ a {
 
 .fade-up {
   animation: fade-up 0.45s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-title,
+  .neon-title::after,
+  .neon-btn::after,
+  .neon-btn-green::after,
+  .neon-btn-live::after,
+  .stamp-on,
+  .stamp-lg:not(.stamp-on),
+  .neon-ripple,
+  .pin-idle .neon-pin,
+  .pin-you .neon-pin,
+  .pin-live .neon-pin,
+  .pin-near .neon-pin,
+  .progress-fill::after,
+  .glass::before,
+  .map-frame::before,
+  .nav-shell::before,
+  .stamp-burst span,
+  .celebrate-pop,
+  .fade-up,
+  .install-arrow-bounce {
+    animation: none !important;
+  }
+
+  .neon-title,
+  .stamp-on,
+  .fade-up {
+    opacity: 1;
+  }
 }

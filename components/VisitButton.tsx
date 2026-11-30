@@ -76,22 +76,40 @@ export default function VisitButton({
     }
   }
 
-  return (
-    <div>
+  const sparks = [
+  { x: '-42px', y: '-26px' },
+  { x: '-18px', y: '-36px' },
+  { x: '8px', y: '-32px' },
+  { x: '36px', y: '-22px' },
+  { x: '28px', y: '-8px' },
+  { x: '-32px', y: '-6px' },
+];
+
+return (
+    <div className={success ? 'stamp-celebrate' : undefined}>
       <button
         onClick={markVisited}
         disabled={visited || loading}
-        className={`w-full py-3 ${visited ? 'neon-btn-green' : 'neon-btn'} disabled:opacity-70`}
+        className={`w-full py-3 ${visited ? 'neon-btn-green' : 'neon-btn neon-btn-live'} ${
+          success ? 'celebrate-pop' : ''
+        } disabled:opacity-70`}
       >
         {visited ? 'Печатът е събран · +10 точки' : loading ? 'Проверка на местоположението...' : 'Събери печата'}
       </button>
+      {success && (
+        <div className="stamp-burst" aria-hidden="true">
+          {sparks.map((spark) => (
+            <span key={spark.x} style={{ ['--x' as string]: spark.x, ['--y' as string]: spark.y }} />
+          ))}
+        </div>
+      )}
       {!visited && (
         <p className="text-xs text-muted mt-2 text-center">
           За да събереш печата, трябва да си на по-малко от {MAX_VISIT_DISTANCE_KM} км от мястото.
         </p>
       )}
       {success && (
-        <p className="text-neon-green text-sm mt-2 text-center font-medium">
+        <p className="text-neon-green text-sm mt-2 text-center font-medium celebrate-pop">
           Поздравления! Печатът е в книжката. +10 точки.
         </p>
       )}
