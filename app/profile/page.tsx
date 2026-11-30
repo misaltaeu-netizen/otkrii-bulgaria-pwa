@@ -36,9 +36,9 @@ export default async function ProfilePage() {
     <main className="p-4 max-w-lg mx-auto">
       <h1 className="text-2xl font-bold mb-6">Профил</h1>
 
-      <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-4">
+      <div className="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 mb-4">
         <DisplayNameEditor initialName={user.displayName} />
-        <p className="text-xs text-gray-500 mt-1">{emailLabel}</p>
+        <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">{emailLabel}</p>
         <div className="mt-4">
           <div className="flex justify-between text-sm mb-1">
             <span>Посетени места</span>
@@ -46,11 +46,11 @@ export default async function ProfilePage() {
               {visitedCount} / {totalPlaces}
             </span>
           </div>
-          <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
+          <div className="h-3 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
             <div className="h-full bg-primary transition-all" style={barStyle} />
           </div>
           {nextBadge ? (
-            <p className="text-xs text-gray-500 mt-2">
+            <p className="text-xs text-gray-500 dark:text-slate-400 mt-2">
               Още {placesLabel(nextBadge.threshold - visitedCount)} до значката „{nextBadge.name}“
               {(() => {
                 const prev = BADGES.filter(b => b.threshold <= visitedCount).pop()?.threshold ?? 0;
@@ -78,7 +78,7 @@ export default async function ProfilePage() {
         </Link>
       </div>
 
-      <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-4">
+      <div className="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 mb-4">
         <h2 className="font-semibold mb-3">Значки</h2>
         <div className="grid grid-cols-2 gap-2">
           {BADGES.map((badge) => {
@@ -88,8 +88,8 @@ export default async function ProfilePage() {
                 key={badge.threshold}
                 className={`p-2.5 rounded-xl text-sm ${
                   unlocked
-                    ? 'bg-amber-50 border border-amber-200 text-amber-900'
-                    : 'bg-gray-50 border border-gray-100 text-gray-400'
+                    ? 'bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-100'
+                    : 'bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-700 text-gray-400 dark:text-slate-500'
                 }`}
                 title={badge.description}
               >
@@ -105,14 +105,14 @@ export default async function ProfilePage() {
           })}
         </div>
         {visitedCount === 0 ? (
-          <p className="text-sm text-gray-500 mt-3">
+          <p className="text-sm text-gray-500 dark:text-slate-400 mt-3">
             Посети поне едно място, за да отключиш първата значка!
           </p>
         ) : null}
       </div>
 
       {recentVisits.length > 0 ? (
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-6">
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 mb-6">
           <h2 className="font-semibold mb-3">Последни посещения</h2>
           <ul className="space-y-2">
             {recentVisits.map((v) => {
@@ -126,12 +126,12 @@ export default async function ProfilePage() {
                 <li key={v.id}>
                   <Link
                     href={href}
-                    className="flex justify-between items-center py-2 px-1 rounded-lg hover:bg-gray-50 active:bg-gray-100"
+                    className="flex justify-between items-center py-2 px-1 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 active:bg-gray-100 dark:active:bg-slate-600"
                   >
                     <span className="font-medium text-sm truncate pr-2">
                       {name}
                     </span>
-                    <span className="text-xs text-gray-400 whitespace-nowrap">
+                    <span className="text-xs text-gray-400 dark:text-slate-500 whitespace-nowrap">
                       {dateStr}
                     </span>
                   </Link>
@@ -148,7 +148,7 @@ export default async function ProfilePage() {
         <Link href="/regions" className="text-sm text-primary font-medium hover:underline block mb-2">
           Прогрес по региони
         </Link>
-        <Link href="/about" className="text-sm text-gray-500 hover:text-primary">
+        <Link href="/about" className="text-sm text-gray-500 dark:text-slate-400 hover:text-primary">
           За приложението
         </Link>
       </div>
