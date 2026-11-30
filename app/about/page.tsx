@@ -29,48 +29,33 @@ export default function AboutPage() {
           </div>
           <div className="flex items-start gap-2">
             <Smartphone className="w-5 h-5 text-primary mt-0.5 shrink-0" />
-            <span>Инсталируемо PWA (Android и iPhone)</span>
+            <span>Работи offline като PWA</span>
           </div>
           <div className="flex items-start gap-2">
             <Users className="w-5 h-5 text-primary mt-0.5 shrink-0" />
-            <span>Класация · <a href="/regions" className="underline">Региони</a> и споделяне на прогрес</span>
+            <span>Класация и профил</span>
           </div>
         </div>
-      </div>
 
-      <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-4">
-        <h2 className="font-semibold mb-2">Как работи</h2>
-        <ul className="list-disc list-inside text-sm text-gray-700 space-y-1.5">
-          <li>Разгледай картата или списъка без регистрация (гост режим).</li>
-          <li>Регистрирай се, за да отбелязваш посещения.</li>
-          <li>Натисни „Бях тук“ на по-малко от 2 км от мястото – получаваш 10 точки.</li>
-          <li>Събирай значки според броя посетени места.</li>
-          <li>Инсталирай приложението за по-бърз достъп и offline страница.</li>
-        </ul>
-      </div>
-
-      <div className="bg-green-50 rounded-xl p-5 border border-green-100 text-center">
-        <p className="text-sm text-green-900 mb-3">
-          Готов ли си да откриеш България?
+        <p className="text-gray-600 text-sm leading-relaxed">
+          Всяко място има описание от българската Уикипедия, проверени координати и AI илюстрация. 
+          Отбелязи посещение само когато си на по-малко от 2 км от мястото — за да гарантираме, че наистина си бил там.
         </p>
-        <div className="flex gap-3 justify-center">
-          <Link
-            href="/"
-            className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium"
-          >
-            Към картата
-          </Link>
-          <Link
-            href="/register"
-            className="px-4 py-2 bg-white border border-primary text-primary rounded-lg text-sm font-medium"
-          >
-            Регистрация
-          </Link>
-        </div>
+
+        <p className="text-gray-600 text-sm leading-relaxed">
+          Приложението работи и като гост — можеш да разглеждаш картата, списъка и детайлите без акаунт. 
+          За да трупаш точки и значки, регистрирай се безплатно.
+        </p>
       </div>
 
-      <p className="text-xs text-gray-400 text-center mt-6">
-        Версия 1.1.14 · Данните са от българската Уикипедия · Илюстрациите са AI-генерирани
+      <p className="text-center text-xs text-gray-400">
+        Версия 1.1.15 · Данните са от българската Уикипедия · Илюстрациите са AI-генерирани
+      </p>
+
+      <p className="text-center mt-4">
+        <Link href="/" className="text-sm text-primary font-medium hover:underline">
+          ← Към картата
+        </Link>
       </p>
     </main>
   );
