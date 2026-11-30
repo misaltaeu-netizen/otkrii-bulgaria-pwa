@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { MAX_VISIT_DISTANCE_KM, distanceKm, formatDistanceKm } from '@/lib/geo';
+import { BADGES } from '@/lib/badges';
 
 export async function POST(req: Request) {
   const user = await getSession();
@@ -42,10 +43,29 @@ export async function POST(req: Request) {
       );
     }
 
+    const previousCount = await prisma.visit.count({ where: { userId: user.id } });
+
     await prisma.visit.create({
       data: { userId: user.id, placeId },
     });
-    return NextResponse.json({ success: true, distanceKm: km });
+
+    const newCount = previousCount + 1;
+    const unlockedBadge = BADGES.find((b) => b.threshold === newCount) ?? null;
+
+    return NextResponse.json({
+      success: true,
+      distanceKm: km,
+      visitedCount: newCount,
+      points: newCount * 10,
+      unlockedBadge: unlockedBadge
+        ? {
+            name: unlockedBadge.name,
+            emoji: unlockedBadge.emoji,
+            description: unlockedBadge.description,
+            threshold: unlockedBadge.threshold,
+          }
+        : null,
+    });
   } catch (e: unknown) {
     const code = typeof e === 'object' && e && 'code' in e ? (e as { code: string }).code : undefined;
     if (code === 'P2002') {
