@@ -56,6 +56,10 @@ export default function AboutPage() {
         <Link href="/" className="text-sm text-primary font-medium hover:underline">
           ← Към картата
         </Link>
+        {' · '}
+        <Link href="/privacy" className="text-sm text-primary font-medium hover:underline">
+          Поверителност
+        </Link>
       </p>
     </main>
   );
