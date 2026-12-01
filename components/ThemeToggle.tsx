@@ -3,39 +3,74 @@
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 
-export default function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+type Theme = 'light' | 'dark';
+
+function getPreferred(): Theme {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    const stored = localStorage.getItem('otkrii-theme');
+    if (stored === 'dark' || stored === 'light') return stored;
+  } catch {
+    /* ignore */
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function applyTheme(theme: Theme) {
+  const root = document.documentElement;
+  if (theme === 'dark') {
+    root.classList.add('dark');
+    root.style.colorScheme = 'dark';
+  } else {
+    root.classList.remove('dark');
+    root.style.colorScheme = 'light';
+  }
+  try {
+    localStorage.setItem('otkrii-theme', theme);
+  } catch {
+    /* ignore */
+  }
+}
+
+export default function ThemeToggle({ className = '' }: { className?: string }) {
+  const [theme, setTheme] = useState<Theme>('light');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const isDark = stored === 'dark' || (!stored && prefersDark);
-    setDark(isDark);
-    document.documentElement.classList.toggle('dark', isDark);
+    const preferred = getPreferred();
+    setTheme(preferred);
+    applyTheme(preferred);
     setMounted(true);
   }, []);
 
-  function toggle() {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle('dark', next);
-    localStorage.setItem('theme', next ? 'dark' : 'light');
-  }
+  const toggle = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    applyTheme(next);
+  };
 
   if (!mounted) {
-    return <div className="w-10 h-10" aria-hidden="true" />;
+    return (
+      <button
+        type="button"
+        aria-label="Смени тема"
+        className={`inline-flex items-center justify-center min-w-11 min-h-11 rounded-full border border-line bg-white/80 text-muted ${className}`}
+        disabled
+      >
+        <Sun size={18} aria-hidden="true" />
+      </button>
+    );
   }
 
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={dark ? 'Светъл режим' : 'Тъмен режим'}
-      className="flex items-center justify-center w-10 h-10 rounded-full glass text-muted hover:text-primary transition-colors"
-      title={dark ? 'Светъл режим' : 'Тъмен режим'}
+      aria-label={theme === 'dark' ? 'Включи светла тема' : 'Включи тъмна тема'}
+      title={theme === 'dark' ? 'Светла тема' : 'Тъмна тема'}
+      className={`inline-flex items-center justify-center min-w-11 min-h-11 rounded-full border border-line bg-card text-foreground hover:border-primary transition-colors ${className}`}
     >
-      {dark ? <Sun size={18} /> : <Moon size={18} />}
+      {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
     </button>
   );
 }
