@@ -1,3 +1,11 @@
+## 1.2.0 (2026-12-01)
+
+- Синхронизирани версии: package.json, UI, README и CHANGELOG към **v1.2.0**.
+- Service Worker v68.
+- Премахнат принудителният dark color-scheme override – приложението остава светло и четливо дори когато устройството предпочита тъмен режим.
+- Потвърдена пълна готовност за production деплой на Vercel + Neon Postgres.
+- Пълен набор функции: автентикация (JWT + sessions + guest mode), интерактивна карта, списък с филтри, детайлни страници, профил с точки и значки, класация, региони, PWA (manifest, SW, offline, install prompt), rate limiting, privacy.
+
 ## 1.1.33 (2026-12-01)
 
 - Повишена версия до 1.1.33 и Service Worker до v67 за чист кеш.
