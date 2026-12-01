@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v69';
+const CACHE_NAME = 'otkrii-bulgaria-v70';
 
 // Само публични и статични ресурси. Личните страници (профил, класация) не се кешират
 // предварително, защото без вход връщат пренасочване.
@@ -19,26 +19,15 @@ const PRECACHE = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll(PRECACHE).catch((err) => {
-        console.warn('[SW] precache partial failure', err);
-      })
-    )
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    (async () => {
-      const keys = await caches.keys();
-      await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
-      await self.clients.claim();
-      const clients = await self.clients.matchAll({ type: 'window' });
-      for (const client of clients) {
-        client.postMessage({ type: 'SW_UPDATED', version: CACHE_NAME });
-      }
-    })()
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
 });
 
@@ -49,31 +38,20 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(request, copy)).catch(() => {});
-          return res;
-        })
-        .catch(() =>
-          caches.match(request).then((cached) => cached || caches.match('/offline.html'))
-        )
-    );
-    return;
-  }
+  // API и автентикация винаги от мрежата
+  if (url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((res) => {
-        if (res.ok && (url.pathname.startsWith('/_next/') || url.pathname.match(/\.(js|css|png|jpg|jpeg|webp|svg|woff2?)$/))) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(request, copy)).catch(() => {});
+    fetch(request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
-        return res;
-      });
-    })
+        return response;
+      })
+      .catch(() =>
+        caches.match(request).then((cached) => cached || caches.match('/offline.html'))
+      )
   );
 });
