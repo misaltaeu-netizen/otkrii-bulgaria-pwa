@@ -28,7 +28,7 @@ export default async function PlaceDetailPage({
   const attribution = [place.imageAuthor, place.imageLicense].filter(Boolean).join(', ');
 
   return (
-    <main className="p-4 max-w-lg mx-auto pb-24 fade-up">
+    <main className="p-4 max-w-3xl mx-auto pb-24 fade-up">
       <Link href="/places" className="inline-flex items-center gap-1 text-sm text-primary mb-4 active:opacity-70">
         <ArrowLeft size={16} />
         Назад към списъка
@@ -42,12 +42,12 @@ export default async function PlaceDetailPage({
         aiLabel={place.imageIsAi}
       />
       {place.imageIsAi ? (
-        <p className="text-[11px] text-muted mb-4 leading-snug">
+        <p className="text-sm text-muted mb-4 leading-snug">
           AI илюстрация по истинския вид на обекта, не е снимка.
         </p>
       ) : (
         attribution && (
-          <p className="text-[11px] text-muted mb-4 leading-snug">
+          <p className="text-sm text-muted mb-4 leading-snug">
             Снимка:{' '}
             {place.imageSourceUrl ? (
               <a href={place.imageSourceUrl} className="underline underline-offset-2" rel="noreferrer">
@@ -69,7 +69,7 @@ export default async function PlaceDetailPage({
         ) : null}
         <div className="min-w-0">
           {place.stamp ? (
-            <p className="text-[11px] tracking-[0.16em] uppercase text-primary mb-1">Печат №{place.stamp}</p>
+            <p className="text-sm font-medium text-muted mb-1">Печат №{place.stamp}</p>
           ) : null}
           <h1 className="text-2xl font-black leading-tight">{place.name}</h1>
           <p className="text-sm text-primary mt-1 font-medium">

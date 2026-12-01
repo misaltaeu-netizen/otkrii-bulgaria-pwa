@@ -8,13 +8,11 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#39ff14',
-          dark: '#14a30a',
+          DEFAULT: '#15803d',
+          dark: '#166534',
         },
         neon: {
-          green: '#39ff14',
-          mint: '#b6ff4a',
-          deep: '#00cc44',
+          green: '#15803d',
         },
       },
     },

@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#1d4ed8"/>
+  <rect width="64" height="64" rx="14" fill="#ffffff"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="none" stroke="#15803d" stroke-width="3"/>
   <defs>
     <linearGradient id="pinFill" x1="22%" y1="6%" x2="82%" y2="94%">
       <stop offset="0%" stop-color="#b6ff4a"/>

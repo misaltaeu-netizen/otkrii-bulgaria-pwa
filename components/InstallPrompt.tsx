@@ -202,7 +202,7 @@ export default function InstallPrompt() {
                 </p>
                 <ol className="space-y-3 mb-5">
                   <li className="flex gap-3 items-start">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black text-neon-green border border-neon-green/40">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#15803d] text-white">
                       <ShareIcon className="h-6 w-6" />
                     </span>
                     <p className="text-sm text-white font-medium pt-2">
@@ -210,7 +210,7 @@ export default function InstallPrompt() {
                     </p>
                   </li>
                   <li className="flex gap-3 items-start">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black text-neon-green border border-neon-green/40">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#15803d] text-white">
                       <HomeScreenIcon className="h-6 w-6" />
                     </span>
                     <p className="text-sm text-white font-medium pt-2">

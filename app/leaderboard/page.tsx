@@ -45,7 +45,7 @@ export default async function LeaderboardPage() {
   const myPoints = getPoints(myVisited);
 
   return (
-    <main className="p-4 max-w-lg mx-auto fade-up">
+    <main className="p-4 max-w-3xl mx-auto fade-up">
       <h1 className="text-2xl font-black mb-1 flex items-center gap-2 neon-title">
         <Trophy size={24} className="text-neon-green" />
         Класация

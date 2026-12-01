@@ -55,7 +55,7 @@ export default function PlaceImage({
         onError={() => setError(true)}
       />
       {aiLabel && (
-        <span className="absolute bottom-2 right-2 rounded-md bg-black/60 px-2 py-0.5 text-[11px] font-medium text-white">
+        <span className="absolute bottom-2 right-2 rounded-md bg-black/60 px-2 py-0.5 text-sm font-medium text-white">
           AI илюстрация
         </span>
       )}

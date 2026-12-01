@@ -39,7 +39,7 @@ export default function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <p className="text-[#ffe4e6] text-sm bg-red-950/35 border border-[#fecdd3]/40 rounded-lg px-3 py-2">{error}</p>
+        <p className="text-[#991b1b] text-sm bg-[#fef2f2] border border-[#fecaca] rounded-lg px-3 py-2">{error}</p>
       )}
       <div>
         <label className="block text-sm font-medium mb-1 text-muted">Имейл</label>

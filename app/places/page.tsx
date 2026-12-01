@@ -28,8 +28,8 @@ export default async function PlacesPage({
   }));
 
   return (
-    <main className="p-4 max-w-lg mx-auto fade-up">
-      <p className="text-[11px] tracking-[0.18em] uppercase text-primary mb-1">Печати 1–100</p>
+    <main className="p-4 max-w-3xl mx-auto fade-up">
+      <p className="text-sm font-medium text-muted mb-1">Печати 1–100</p>
       <h1 className="text-2xl font-black mb-3 neon-title">
         {initialRegion ? `Места в ${initialRegion}` : 'Всички места'}
       </h1>

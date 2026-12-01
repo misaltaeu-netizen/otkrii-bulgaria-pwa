@@ -32,8 +32,8 @@ export default async function HomePage() {
   const greetingName = user?.displayName?.trim() || 'пътешественик';
 
   return (
-    <main className="p-4 max-w-lg mx-auto fade-up">
-      <p className="text-[11px] tracking-[0.22em] uppercase text-primary text-center mb-1">
+    <main className="p-4 max-w-3xl mx-auto fade-up">
+      <p className="text-sm font-medium text-muted text-center mb-1">
         100 национални туристически обекта
       </p>
       <h1 className="text-3xl font-black mb-3 text-center neon-title">Открий България</h1>
@@ -86,7 +86,10 @@ export default async function HomePage() {
         </p>
       )}
 
-      <div className="map-frame h-[52vh] min-h-[340px] w-full mb-3">
+      <p className="text-sm text-muted mb-3 text-center">
+        Зелен = събран печат · сив = без печат · син = ти
+      </p>
+      <div className="map-frame h-[48vh] min-h-[300px] w-full mb-3">
         {total === 0 ? (
           <div className="h-full flex items-center justify-center">
             <p className="text-muted text-center px-4">Местата се зареждат. Опитай отново след малко.</p>
@@ -95,10 +98,6 @@ export default async function HomePage() {
           <MapClient places={mapPlaces} />
         )}
       </div>
-      <p className="text-xs text-muted mb-4 text-center">
-        Яркозелен = печат · зелен = без печат · светъл = ти
-      </p>
-
       <StampBook places={places} layout="strip" />
 
       <RecommendedPlace places={mapPlaces} />
@@ -125,7 +124,7 @@ export default async function HomePage() {
       </div>
 
       <p className="text-xs text-muted mt-1 text-center">Кликни маркер за детайли · Бутонът горе вдясно намира теб</p>
-      <p className="text-[10px] text-muted/80 mt-2 text-center">
+      <p className="text-sm text-muted mt-2 text-center">
         v1.2.0 · <Link href="/about" className="underline">За приложението</Link> ·{' '}
         <a
           href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa"

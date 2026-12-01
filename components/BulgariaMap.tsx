@@ -5,7 +5,6 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import Link from 'next/link';
 import { useEffect, useMemo } from 'react';
-import { distanceKm } from '@/lib/geo';
 
 type Place = {
   id: string;
@@ -15,29 +14,21 @@ type Place = {
   visited: boolean;
 };
 
-const NEAR_KM = 80;
-
-function markerIcon(color: string, kind: 'idle' | 'live' | 'near' | 'you', delay = 0) {
-  const ripple =
-    kind === 'live' || kind === 'near'
-      ? `<span class="neon-ripple${kind === 'near' ? ' neon-ripple-near' : ''}" style="animation-delay:${delay}s"></span>`
-      : '';
+function markerIcon(color: string) {
   return L.divIcon({
     className: 'neon-pin-wrap',
-    html: `<span class="pin-stage pin-${kind}">${ripple}<span class="neon-pin" style="--pin:${color}"></span></span>`,
-    iconSize: [36, 36],
-    iconAnchor: [18, 18],
-    popupAnchor: [0, -16],
+    html: `<span class="pin-stage"><span class="neon-pin" style="--pin:${color}"></span></span>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    popupAnchor: [0, -14],
   });
 }
 
 function createIcons() {
-  const delays = [0, 0.35, 0.7, 1.05, 1.4, 1.75, 2.1, 2.45];
   return {
-    collected: markerIcon('#39ff14', 'idle'),
-    user: markerIcon('#e8ffd4', 'you'),
-    open: delays.map((delay) => markerIcon('#00cc44', 'live', delay)),
-    near: delays.map((delay) => markerIcon('#c6ff4a', 'near', delay)),
+    collected: markerIcon('#16a34a'),
+    open: markerIcon('#334155'),
+    user: markerIcon('#1d4ed8'),
   };
 }
 
@@ -103,20 +94,13 @@ export default function BulgariaMap({
             </Popup>
           </Marker>
         )}
-        {safePlaces.map((p, index) => {
+        {safePlaces.map((p) => {
           if (!p || typeof p.lat !== 'number' || typeof p.lng !== 'number') return null;
-          const near =
-            !p.visited &&
-            userLocation &&
-            userLocation.length === 2 &&
-            distanceKm(userLocation[0], userLocation[1], p.lat, p.lng) <= NEAR_KM;
-          const bucket = index % icons.open.length;
-          const icon = p.visited ? icons.collected : near ? icons.near[bucket] : icons.open[bucket];
           return (
             <Marker
               key={p.id}
               position={[p.lat, p.lng]}
-              icon={icon}
+              icon={p.visited ? icons.collected : icons.open}
             >
               <Popup>
                 <div className="text-center min-w-[120px]">

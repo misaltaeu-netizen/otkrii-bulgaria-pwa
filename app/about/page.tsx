@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="p-4 max-w-lg mx-auto pb-8 fade-up">
+    <main className="p-4 max-w-3xl mx-auto pb-8 fade-up">
       <h1 className="text-2xl font-black mb-4 text-center neon-title">За Открий България</h1>
 
       <div className="glass rounded-2xl p-5 mb-4 space-y-4">

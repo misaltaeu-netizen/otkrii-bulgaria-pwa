@@ -7,7 +7,7 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen flex items-center justify-center p-4">
       <div className="w-full max-w-sm glass rounded-3xl p-6 fade-up">
-        <p className="text-[11px] tracking-[0.18em] uppercase text-primary text-center mb-1">100 печата</p>
+        <p className="text-sm font-medium text-muted text-center mb-1">100 печата</p>
         <h1 className="text-2xl font-black text-center mb-2 neon-title">Вход</h1>
         <p className="text-sm text-muted text-center mb-6">Добре дошъл в Открий България</p>
         <LoginForm />

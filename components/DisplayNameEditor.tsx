@@ -58,7 +58,7 @@ export default function DisplayNameEditor({ initialName }: { initialName: string
         placeholder="Твоето име"
         autoFocus
       />
-      {error && <p className="text-[#ffe4e6] text-xs">{error}</p>}
+      {error && <p className="text-[#991b1b] text-sm">{error}</p>}
       <div className="flex gap-2">
         <button
           onClick={save}

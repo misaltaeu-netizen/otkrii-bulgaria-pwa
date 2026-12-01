@@ -151,7 +151,7 @@ export default function RecommendedPlace({ places }: { places: Place[] }) {
         </a>
       </div>
       {locStatus === 'denied' && (
-        <p className="text-[11px] text-muted mt-2">
+        <p className="text-sm text-muted mt-2">
           Разреши местоположението за по-точни предложения и за събиране на печат.
         </p>
       )}

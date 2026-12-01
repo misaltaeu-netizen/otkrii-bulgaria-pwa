@@ -40,8 +40,8 @@ export default async function ProfilePage() {
   const gold = visitedCount >= 100;
 
   return (
-    <main className="p-4 max-w-lg mx-auto fade-up">
-      <p className="text-[11px] tracking-[0.18em] uppercase text-primary mb-1">Твоята книжка</p>
+    <main className="p-4 max-w-3xl mx-auto fade-up">
+      <p className="text-sm font-medium text-muted mb-1">Твоята книжка</p>
       <h1 className="text-2xl font-black mb-5 neon-title">Профил</h1>
 
       <div className="glass rounded-2xl p-5 mb-4">

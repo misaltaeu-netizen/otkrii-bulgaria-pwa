@@ -24,7 +24,7 @@ export default function StampBook({
       <div className="mb-4 fade-up">
         <div className="flex items-baseline justify-between mb-2 px-0.5">
           <p className="text-xs font-semibold tracking-wide text-primary uppercase">Книжка с печати</p>
-          <p className="text-[11px] text-muted">
+          <p className="text-sm text-muted">
             {stamps.filter((s) => s.visited).length}/{stamps.length}
           </p>
         </div>

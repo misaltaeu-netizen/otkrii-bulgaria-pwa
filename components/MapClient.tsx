@@ -7,7 +7,7 @@ import { LocateFixed } from 'lucide-react';
 const BulgariaMap = dynamic(() => import('@/components/BulgariaMap'), {
   ssr: false,
   loading: () => (
-    <div className="h-full w-full flex items-center justify-center bg-[#2563eb] rounded-xl">
+    <div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
     </div>
   ),
@@ -35,7 +35,7 @@ class MapErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-full w-full flex items-center justify-center bg-[#2563eb] rounded-xl">
+        <div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
           <p className="text-muted text-center px-4">
             Картата не може да се зареди.<br />
             Опитай да презаредиш страницата.
@@ -79,7 +79,7 @@ export default function MapClient({ places }: { places: Place[] }) {
 
   if (!mounted) {
     return (
-      <div className="h-full w-full flex items-center justify-center bg-[#2563eb] rounded-xl">
+      <div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
       </div>
     );
@@ -93,7 +93,7 @@ export default function MapClient({ places }: { places: Place[] }) {
       <button
         onClick={locateMe}
         disabled={locating}
-        className="absolute top-3 right-3 z-[1000] glass p-2.5 rounded-full active:scale-95 transition-transform text-primary"
+        className="absolute top-3 right-3 z-[1000] min-h-11 min-w-11 flex items-center justify-center bg-white border border-[#e5e7eb] rounded-full shadow-sm text-[#15803d]"
         title="Моето местоположение"
       >
         {locating ? (

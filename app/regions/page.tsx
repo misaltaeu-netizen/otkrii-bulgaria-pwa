@@ -37,7 +37,7 @@ export default async function RegionsPage() {
   const totalPlaces = regions.reduce((s, r) => s + r.total, 0);
 
   return (
-    <main className="p-4 max-w-lg mx-auto pb-24 fade-up">
+    <main className="p-4 max-w-3xl mx-auto pb-24 fade-up">
       <h1 className="text-2xl font-black mb-1 flex items-center gap-2 neon-title">
         <MapPin size={24} className="text-primary" />
         Региони
