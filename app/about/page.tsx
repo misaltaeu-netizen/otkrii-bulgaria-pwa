@@ -51,14 +51,14 @@ export default function AboutPage() {
       </div>
 
       <p className="text-center text-xs text-muted">
-        Версия 1.2.1 · Списъкът е по „100 национални туристически обекта“ · Координатите са от OpenStreetMap
+        Версия 1.2.3 · Списъкът е по „100 национални туристически обекта“ · Координатите са от OpenStreetMap
       </p>
 
       <p className="text-center mt-4">
         <Link href="/" className="text-sm text-primary font-medium">
           ← Към картата
         </Link>
-        {' · '}
+        {' \u00b7 '}
         <Link href="/privacy" className="text-sm text-primary font-medium hover:underline">
           Поверителност
         </Link>
