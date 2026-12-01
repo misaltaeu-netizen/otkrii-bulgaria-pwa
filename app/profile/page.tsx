@@ -10,6 +10,7 @@ import StampBook from '@/components/StampBook';
 import { BADGES, getPoints, getNextBadge } from '@/lib/badges';
 import { placesLabel } from '@/lib/plural';
 import { catalogNames, listAppPlaces } from '@/lib/places';
+import { CATEGORY_LABELS } from '@/lib/categories';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,6 +31,18 @@ export default async function ProfilePage() {
 
   const totalPlaces = places.length;
   const visitedCount = places.filter((p) => p.visited).length;
+  const byCategory = new Map<string, { total: number; visited: number }>();
+  for (const place of places) {
+    const cat = place.category || 'other';
+    const entry = byCategory.get(cat) ?? { total: 0, visited: 0 };
+    entry.total += 1;
+    if (place.visited) entry.visited += 1;
+    byCategory.set(cat, entry);
+  }
+  const categoryStats = Array.from(byCategory.entries()).sort((a, b) =>
+    (CATEGORY_LABELS[a[0]] || a[0]).localeCompare(CATEGORY_LABELS[b[0]] || b[0], 'bg')
+  );
+
   const points = getPoints(visitedCount);
   const progress = totalPlaces > 0 ? Math.round((visitedCount / totalPlaces) * 100) : 0;
   const nextBadge = getNextBadge(visitedCount);
@@ -40,7 +53,7 @@ export default async function ProfilePage() {
   const gold = visitedCount >= 100;
 
   return (
-    <main className="p-4 max-w-3xl mx-auto fade-up">
+    <main className="p-4 max-w-3xl mx-auto">
       <p className="text-sm font-medium text-muted mb-1">Твоята книжка</p>
       <h1 className="text-2xl font-black mb-5 neon-title">Профил</h1>
 
@@ -73,10 +86,10 @@ export default async function ProfilePage() {
             <p className="text-xs text-neon-green mt-2 font-medium">Всички значки отключени!</p>
           ) : null}
         </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
-          <div className={`rounded-xl py-2 ${bronze ? 'stamp-on' : 'glass'}`}>Бронз · 25</div>
-          <div className={`rounded-xl py-2 ${silver ? 'stamp-on' : 'glass'}`}>Сребро · 50</div>
-          <div className={`rounded-xl py-2 ${gold ? 'stamp-on' : 'glass'}`}>Злато · 100</div>
+        <div className="mt-4 grid grid-cols-3 gap-2 text-center text-sm">
+          <div className={`rounded-xl py-3 min-h-11 ${bronze ? 'stamp-on' : 'glass'}`}>Бронз · 25</div>
+          <div className={`rounded-xl py-3 min-h-11 ${silver ? 'stamp-on' : 'glass'}`}>Сребро · 50</div>
+          <div className={`rounded-xl py-3 min-h-11 ${gold ? 'stamp-on' : 'glass'}`}>Злато · 100</div>
         </div>
         <p className="mt-4 text-lg font-semibold">
           Точки: <span className="text-primary">{points}</span>
@@ -88,6 +101,30 @@ export default async function ProfilePage() {
 
       <StampBook places={places} />
 
+      {categoryStats.length > 0 && (
+        <div className="glass rounded-2xl p-5 mb-4">
+          <h2 className="font-semibold mb-3">Прогрес по категории</h2>
+          <div className="space-y-3">
+            {categoryStats.map(([cat, stats]) => {
+              const pct = stats.total > 0 ? Math.round((stats.visited / stats.total) * 100) : 0;
+              return (
+                <div key={cat}>
+                  <div className="flex justify-between text-sm mb-1">
+                    <span>{CATEGORY_LABELS[cat] || cat}</span>
+                    <span className="text-muted">
+                      {stats.visited}/{stats.total} · {pct}%
+                    </span>
+                  </div>
+                  <div className="progress-track">
+                    <div className="progress-fill" style={{ width: `${pct}%` }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="glass rounded-2xl p-5 mb-4">
         <h2 className="font-semibold mb-3">Значки</h2>
         <div className="grid grid-cols-2 gap-2">
@@ -97,14 +134,14 @@ export default async function ProfilePage() {
               <div
                 key={badge.threshold}
                 className={`p-2.5 rounded-xl text-sm ${
-                  unlocked ? 'border border-neon-green/50 bg-neon-green/10 text-neon-green' : 'glass text-muted'
+                  unlocked ? 'border border-[#86efac] bg-[#f0fdf4] text-[#14532d]' : 'glass text-muted'
                 }`}
                 title={badge.description}
               >
                 <div className="flex items-center gap-2">
                   <span className="text-base shrink-0">{unlocked ? badge.emoji : '🔒'}</span>
                   <div className="min-w-0">
-                    <div className="font-medium leading-tight text-[13px]">{badge.name}</div>
+                    <div className="font-medium leading-tight">{badge.name}</div>
                     <div className="text-xs opacity-75">{placesLabel(badge.threshold)}</div>
                   </div>
                 </div>
@@ -122,16 +159,14 @@ export default async function ProfilePage() {
           <h2 className="font-semibold mb-3">Последни печати</h2>
           <ul className="space-y-2">
             {recentVisits.map((v) => {
-              const name = v.place.name;
-              const href = '/places/' + v.place.id;
               const dateStr = new Date(v.visitedAt).toLocaleDateString('bg-BG', {
                 day: 'numeric',
                 month: 'short',
               });
               return (
                 <li key={v.id}>
-                  <Link href={href} className="flex justify-between items-center py-2 px-1 rounded-lg active:bg-white/5">
-                    <span className="font-medium text-sm truncate pr-2">{name}</span>
+                  <Link href={'/places/' + v.place.id} className="flex justify-between items-center min-h-11 py-2 px-1 rounded-lg">
+                    <span className="font-medium text-sm truncate pr-2">{v.place.name}</span>
                     <span className="text-xs text-muted whitespace-nowrap">{dateStr}</span>
                   </Link>
                 </li>

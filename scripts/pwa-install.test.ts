@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+
 import {
   getInstallPlatform,
   isAndroidDevice,
   isAuthRoute,
+  isInstallPromptRoute,
   isIosDevice,
   isMobileDevice,
   isStandaloneDisplay,
@@ -113,9 +115,9 @@ assert.equal(isAuthRoute('/login?from=/profile'), false);
 
 assert.equal(shouldShowInstallButton(browserWindow, false, '/login'), true);
 assert.equal(shouldShowInstallButton(browserWindow, false, '/register'), true);
-assert.equal(shouldShowInstallButton(browserWindow, false, '/'), false);
-assert.equal(shouldShowInstallButton(browserWindow, false, '/places/starosel'), false);
-assert.equal(shouldShowInstallButton(browserWindow, true, '/places'), false);
+assert.equal(shouldShowInstallButton(browserWindow, false, '/'), true);
+assert.equal(shouldShowInstallButton(browserWindow, false, '/places/starosel'), true);
+assert.equal(shouldShowInstallButton(browserWindow, true, '/places'), true);
 assert.equal(
   shouldShowInstallButton(
     { navigator: { ...safariIphone, standalone: true }, matchMedia: () => ({ matches: false }) },
@@ -134,7 +136,7 @@ assert.equal(
 );
 assert.equal(
   shouldShowInstallButton({ navigator: desktopChrome, matchMedia: () => ({ matches: false }) }, true, '/'),
-  false
+  true
 );
 assert.equal(
   shouldShowInstallButton({ navigator: androidChrome, matchMedia: () => ({ matches: false }) }, false, '/login'),
@@ -151,5 +153,17 @@ assert.equal(
   ),
   false
 );
+
+assert.equal(isInstallPromptRoute('/'), true);
+assert.equal(isInstallPromptRoute('/places'), true);
+assert.equal(isInstallPromptRoute('/places/rilski-manastir'), true);
+assert.equal(isInstallPromptRoute('/about'), true);
+assert.equal(isInstallPromptRoute('/regions'), true);
+assert.equal(isInstallPromptRoute('/profile'), false);
+assert.equal(isInstallPromptRoute('/leaderboard'), false);
+assert.equal(shouldShowInstallButton(browserWindow, false, '/profile'), false);
+assert.equal(shouldShowInstallButton(browserWindow, false, '/leaderboard'), false);
+assert.equal(shouldShowInstallButton(browserWindow, false, '/about'), true);
+assert.equal(shouldShowInstallButton(browserWindow, false, '/regions'), true);
 
 console.log('pwa-install tests passed');

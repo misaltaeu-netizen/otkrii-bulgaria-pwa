@@ -12,6 +12,8 @@ type Place = {
   lat: number;
   lng: number;
   visited: boolean;
+  category?: string;
+  region?: string;
 };
 
 function markerIcon(color: string) {

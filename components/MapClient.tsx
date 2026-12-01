@@ -1,13 +1,14 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useState, useEffect, Component, ReactNode } from 'react';
-import { LocateFixed } from 'lucide-react';
+import { useState, useEffect, useMemo, Component, ReactNode } from 'react';
+import { LocateFixed, Filter } from 'lucide-react';
+import { CATEGORY_LABELS } from '@/lib/categories';
 
 const BulgariaMap = dynamic(() => import('@/components/BulgariaMap'), {
   ssr: false,
   loading: () => (
-    <div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
+<div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
     </div>
   ),
@@ -19,6 +20,8 @@ type Place = {
   lat: number;
   lng: number;
   visited: boolean;
+  category?: string;
+  region?: string;
 };
 
 class MapErrorBoundary extends Component<
@@ -35,7 +38,7 @@ class MapErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
+<div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
           <p className="text-muted text-center px-4">
             Картата не може да се зареди.<br />
             Опитай да презаредиш страницата.
@@ -52,10 +55,26 @@ export default function MapClient({ places }: { places: Place[] }) {
   const [locating, setLocating] = useState(false);
   const [locError, setLocError] = useState('');
   const [mounted, setMounted] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<'all' | 'visited' | 'new'>('all');
+  const [categoryFilter, setCategoryFilter] = useState<string>('all');
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const categories = useMemo(() => {
+    const set = new Set(places.map((p) => p.category).filter(Boolean) as string[]);
+    return Array.from(set).sort();
+  }, [places]);
+
+  const filteredPlaces = useMemo(() => {
+    let result = places;
+    if (statusFilter === 'visited') result = result.filter((p) => p.visited);
+    if (statusFilter === 'new') result = result.filter((p) => !p.visited);
+    if (categoryFilter !== 'all') result = result.filter((p) => p.category === categoryFilter);
+    return result;
+  }, [places, statusFilter, categoryFilter]);
 
   function locateMe() {
     if (!navigator.geolocation) {
@@ -79,7 +98,7 @@ export default function MapClient({ places }: { places: Place[] }) {
 
   if (!mounted) {
     return (
-      <div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
+<div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
       </div>
     );
@@ -88,12 +107,58 @@ export default function MapClient({ places }: { places: Place[] }) {
   return (
     <div className="relative h-full w-full">
       <MapErrorBoundary>
-        <BulgariaMap places={places || []} userLocation={userLocation} />
+        <BulgariaMap places={filteredPlaces} userLocation={userLocation} />
       </MapErrorBoundary>
+
+      <div className="absolute top-3 left-3 z-[1000] flex gap-2">
+        <button
+          onClick={() => setShowFilters((v) => !v)}
+          className="min-h-11 min-w-11 flex items-center justify-center bg-white rounded-full shadow-sm border border-[#e5e7eb] text-[#15803d]"
+          title="Филтри"
+        >
+          <Filter size={20} className="text-primary" />
+        </button>
+      </div>
+
+      {showFilters && (
+        <div className="absolute top-14 left-3 z-[1000] bg-white rounded-xl shadow-sm border border-[#e5e7eb] p-3 w-64 text-base text-[#111827]">
+          <div className="mb-2">
+            <label className="block text-sm text-[#4b5563] mb-1">Статус</label>
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
+              className="w-full min-h-11 rounded-lg border border-[#d1d5db] bg-white px-2 py-2 text-base"
+            >
+              <option value="all">Всички</option>
+              <option value="visited">Посетени</option>
+              <option value="new">Непосетени</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-sm text-[#4b5563] mb-1">Категория</label>
+            <select
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value)}
+              className="w-full min-h-11 rounded-lg border border-[#d1d5db] bg-white px-2 py-2 text-base"
+            >
+              <option value="all">Всички</option>
+              {categories.map((c) => (
+                <option key={c} value={c}>
+                  {CATEGORY_LABELS[c] || c}
+                </option>
+              ))}
+            </select>
+          </div>
+          <p className="text-sm text-[#4b5563] mt-2">
+            Показани: {filteredPlaces.length} / {places.length}
+          </p>
+        </div>
+      )}
+
       <button
         onClick={locateMe}
         disabled={locating}
-        className="absolute top-3 right-3 z-[1000] min-h-11 min-w-11 flex items-center justify-center bg-white border border-[#e5e7eb] rounded-full shadow-sm text-[#15803d]"
+className="absolute top-3 right-3 z-[1000] min-h-11 min-w-11 flex items-center justify-center bg-white border border-[#e5e7eb] rounded-full shadow-sm text-[#15803d]"
         title="Моето местоположение"
       >
         {locating ? (

@@ -4,6 +4,13 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { MAX_VISIT_DISTANCE_KM } from '@/lib/geo';
 
+type UnlockedBadge = {
+  name: string;
+  emoji: string;
+  description: string;
+  threshold: number;
+};
+
 export default function VisitButton({
   placeId,
   alreadyVisited,
@@ -15,6 +22,7 @@ export default function VisitButton({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
+  const [badge, setBadge] = useState<UnlockedBadge | null>(null);
   const router = useRouter();
 
   function getPosition(): Promise<GeolocationPosition> {
@@ -36,14 +44,20 @@ export default function VisitButton({
     setLoading(true);
     setError('');
     setSuccess(false);
+    setBadge(null);
     try {
       let position: GeolocationPosition;
       try {
         position = await getPosition();
       } catch (geoErr) {
-        const code = geoErr && typeof geoErr === 'object' && 'code' in geoErr ? (geoErr as GeolocationPositionError).code : null;
+        const code =
+          geoErr && typeof geoErr === 'object' && 'code' in geoErr
+            ? (geoErr as GeolocationPositionError).code
+            : null;
         if (code === 1) {
-          setError('Разреши достъп до местоположението, за да потвърдим, че наистина си на мястото (до 2 км).');
+          setError(
+            'Разреши достъп до местоположението, за да потвърдим, че наистина си на мястото (до 2 км).'
+          );
         } else if (code === 3) {
           setError('Не успяхме да определим местоположението навреме. Опитай отново на открито.');
         } else {
@@ -65,6 +79,9 @@ export default function VisitButton({
       if (res.ok) {
         setVisited(true);
         setSuccess(true);
+        if (data.unlockedBadge) {
+          setBadge(data.unlockedBadge as UnlockedBadge);
+        }
         router.refresh();
       } else {
         setError(data.error || 'Грешка при записване');
@@ -83,7 +100,7 @@ export default function VisitButton({
         disabled={visited || loading}
         className={`w-full py-3 ${visited ? 'neon-btn-green' : 'neon-btn'} disabled:opacity-70`}
       >
-        {visited ? 'Печатът е събран · +10 точки' : loading ? 'Проверка на местоположението...' : 'Събери печата'}
+{visited ? 'Печатът е събран · +10 точки' : loading ? 'Проверка на местоположението...' : 'Събери печата'}
       </button>
       {!visited && (
         <p className="text-sm text-muted mt-2 text-center">
@@ -94,6 +111,15 @@ export default function VisitButton({
         <p className="text-sm mt-2 text-center font-medium text-[#15803d]">
           Поздравления! Печатът е в книжката. +10 точки.
         </p>
+      )}
+      {badge && (
+        <div className="mt-3 rounded-2xl border border-[#bbf7d0] bg-[#f0fdf4] p-4 text-center" role="status">
+          <p className="text-2xl mb-1" aria-hidden="true">
+            {badge.emoji}
+          </p>
+          <p className="font-semibold text-[#14532d]">Нова значка: {badge.name}</p>
+          <p className="text-sm text-[#166534] mt-1">{badge.description}</p>
+        </div>
       )}
       {error && <p className="text-[#b91c1c] text-sm mt-2 text-center">{error}</p>}
     </div>
