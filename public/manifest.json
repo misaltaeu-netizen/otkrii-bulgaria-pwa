@@ -1,7 +1,7 @@
 {
   "name": "Открий България",
   "short_name": "Открий BG",
-  "description": "100 национални туристически обекта. Събирай печати и откривай България.",
+  "description": "100 национални туристически обекта. Събирай печати, откривай местата на картата и трупай точки и значки. PWA за пътешественици.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -15,6 +15,15 @@
     "education"
   ],
   "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Открий България – карта и печати"
+    }
+  ],
   "icons": [
     {
       "src": "/icon-192.png",
