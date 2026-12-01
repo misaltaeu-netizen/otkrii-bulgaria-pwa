@@ -3,28 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#16a34a">
+<meta name="theme-color" content="#16a34a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
 <title>Няма връзка | Открий България</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script>
-  try {
-    var t = localStorage.getItem('theme');
-    var d = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    if (d) document.documentElement.classList.add('dark');
-  } catch (e) {}
-</script>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f7f8fa;color:#111827;text-align:center;padding:24px;box-sizing:border-box;font-size:16px}
-  .dark body, .dark {background:#0f172a;color:#f3f4f6}
+  :root {
+    --bg: #f7f8fa;
+    --fg: #111827;
+    --muted: #4b5563;
+    --btn: #15803d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1419;
+      --fg: #e5e7eb;
+      --muted: #9ca3af;
+      --btn: #22c55e;
+    }
+  }
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);text-align:center;padding:24px;box-sizing:border-box;font-size:16px}
   .box{max-width:320px}
-  .icon{width:64px;height:64px;margin:0 auto 16px;color:#15803d}
-  .dark .icon{color:#22c55e}
+  .icon{width:64px;height:64px;margin:0 auto 16px;color:var(--btn)}
   h1{font-size:24px;margin:0 0 8px}
-  p{color:#4b5563;line-height:1.5;margin:0 0 24px}
-  .dark p{color:#9ca3af}
-  a{display:inline-block;background:#15803d;color:#fff;text-decoration:none;padding:12px 24px;border-radius:12px;font-weight:700;min-height:44px}
-  .dark a{background:#16a34a}
+  p{color:var(--muted);line-height:1.5;margin:0 0 24px}
+  a{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;padding:12px 24px;border-radius:12px;font-weight:700;min-height:44px}
+  @media (prefers-color-scheme: dark) {
+    a{color:#052e16}
+  }
 </style>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('otkrii-theme');
+    if (t === 'dark') {
+      document.documentElement.style.setProperty('--bg', '#0f1419');
+      document.documentElement.style.setProperty('--fg', '#e5e7eb');
+      document.documentElement.style.setProperty('--muted', '#9ca3af');
+      document.documentElement.style.setProperty('--btn', '#22c55e');
+    } else if (t === 'light') {
+      document.documentElement.style.setProperty('--bg', '#f7f8fa');
+      document.documentElement.style.setProperty('--fg', '#111827');
+      document.documentElement.style.setProperty('--muted', '#4b5563');
+      document.documentElement.style.setProperty('--btn', '#15803d');
+    }
+  } catch(e) {}
+})();
+</script>
 </head>
 <body>
 <div class="box">
