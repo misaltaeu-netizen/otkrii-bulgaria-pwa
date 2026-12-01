@@ -11,9 +11,5 @@ tsconfig.tsbuildinfo
 __pycache__/
 *.pyc
 public/places/
-# Генерират се от data/app-icons.json при prebuild/predev
-public/favicon.ico
-public/icon-192.png
-public/icon-512.png
-public/icon-512-maskable.png
-public/apple-touch-icon.png
+# Иконите в public/ (favicon.ico, icon-*.png, apple-touch-icon.png) са комитнати
+# за надежден деплой. Скриптът decode-app-icons.mjs остава като fallback при prebuild.
