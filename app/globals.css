@@ -336,3 +336,95 @@ a {
     transition: none !important;
   }
 }
+
+/* Dark mode */
+.dark {
+  --foreground: #f3f4f6;
+  --background: #0f172a;
+  --primary: #22c55e;
+  --primary-hover: #16a34a;
+  --muted: #9ca3af;
+  --line: #374151;
+  color-scheme: dark;
+}
+
+.dark body,
+.dark {
+  color: #f3f4f6;
+  background: #0f172a;
+}
+
+.dark .text-muted { color: #9ca3af; }
+.dark .text-primary,
+.dark .text-neon-green { color: #22c55e; }
+
+.dark .glass {
+  background: #1e293b;
+  color: #f3f4f6;
+  border-color: #374151;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.dark .neon-title { color: #f3f4f6; -webkit-text-fill-color: #f3f4f6; }
+
+.dark .neon-btn,
+.dark .neon-btn-green,
+.dark .neon-btn-live {
+  background: #16a34a;
+  border-color: #15803d;
+}
+
+.dark .neon-btn-ghost {
+  border-color: #4b5563;
+  color: #f3f4f6;
+  background: #1e293b;
+}
+
+.dark .neon-btn-ghost:hover,
+.dark .neon-btn-ghost:active {
+  background: #334155;
+}
+
+.dark .neon-input {
+  background: #1e293b;
+  border-color: #4b5563;
+  color: #f3f4f6;
+}
+
+.dark .neon-input::placeholder { color: #9ca3af; }
+
+.dark .neon-chip {
+  border-color: #4b5563;
+  color: #f3f4f6;
+  background: #1e293b;
+}
+
+.dark .progress-track {
+  background: #374151;
+  border-color: #4b5563;
+}
+
+.dark .nav-shell {
+  background: #0f172a;
+  border-top-color: #374151;
+}
+
+.dark .nav-shell a { color: #9ca3af; }
+.dark .nav-shell a.nav-active { color: #22c55e; }
+
+.dark .leaflet-container { background: #1e293b; }
+.dark .leaflet-control-zoom a {
+  background: #1e293b !important;
+  color: #f3f4f6 !important;
+  border-color: #374151 !important;
+}
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #1e293b;
+  color: #f3f4f6;
+  border-color: #374151;
+}
+.dark .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #9ca3af !important;
+}

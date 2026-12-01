@@ -3,6 +3,7 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import ServiceWorker from '@/components/ServiceWorker';
 import InstallPrompt from '@/components/InstallPrompt';
+import ThemeToggle from '@/components/ThemeToggle';
 import { getAppUrl } from '@/lib/app-url';
 
 const APP_URL = getAppUrl();
@@ -67,8 +68,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="theme-color" content="#16a34a" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');}catch(e){}})();`,
+          }}
+        />
       </head>
       <body className="min-h-screen pb-24 antialiased">
+        <div className="fixed top-3 right-3 z-40">
+          <ThemeToggle />
+        </div>
         {children}
         <Navbar />
         <ServiceWorker />

@@ -1,3 +1,11 @@
+## 1.2.5 (2026-12-01)
+
+- Добавен превключвател за тъмен режим (ThemeToggle) с поддръжка на system preference и localStorage.
+- CSS променливи и стилове за dark mode върху всички основни компоненти (карти, списъци, навигация, Leaflet).
+- Service Worker повишен до v73 с подобрен network-first за навигации и по-добър offline fallback.
+- Версията синхронизирана в package.json, README, homepage и about.
+- Проектът остава напълно готов за production деплой на Vercel + Neon Postgres.
+
 ## 1.2.4 (2026-12-01)
 
 - Повишена версия до 1.2.4 и Service Worker до v72 за чист кеш.
