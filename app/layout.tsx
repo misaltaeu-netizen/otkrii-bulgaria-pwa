@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#39ff14',
+  themeColor: '#1d4ed8',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="theme-color" content="#39ff14" />
+        <meta name="theme-color" content="#1d4ed8" />
       </head>
       <body className="min-h-screen pb-24 antialiased">
         {children}

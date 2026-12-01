@@ -3,25 +3,24 @@
 @tailwind utilities;
 
 :root {
-  --foreground: #e9ffe9;
-  --background: #050805;
+  --foreground: #ffffff;
+  --background: #1d4ed8;
   --primary: #39ff14;
   --neon-green: #39ff14;
   --neon-deep: #00cc44;
-  --muted: #b7d4c0;
+  --muted: #e0ecff;
 }
 
 html {
-  background: #050805;
+  background: #1d4ed8;
 }
 
 body {
   color: var(--foreground);
   background:
-    radial-gradient(ellipse 90% 45% at 0% -10%, rgba(57, 255, 20, 0.16), transparent 55%),
-    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(57, 255, 20, 0.12), transparent 50%),
-    radial-gradient(ellipse 60% 35% at 50% 110%, rgba(0, 204, 68, 0.1), transparent 50%),
-    #050805;
+    radial-gradient(ellipse 95% 40% at 50% -16%, rgba(96, 165, 250, 0.95) 0%, rgba(59, 130, 246, 0.35) 42%, transparent 68%),
+    radial-gradient(ellipse 40% 24% at 100% 100%, rgba(96, 165, 250, 0.35), transparent 70%),
+    linear-gradient(180deg, #2563eb 0%, #3b82f6 38%, #2563eb 70%, #1d4ed8 100%);
   background-attachment: fixed;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
@@ -34,19 +33,19 @@ body {
   width: 100%;
   border-radius: 1rem;
   z-index: 0;
-  background: #070c08;
+  background: #2563eb;
   font-family: inherit;
 }
 
-/* Безплатни OSM плочки, оцветени в тъмен неон. Маркерите са извън този слой. */
+/* Безплатни OSM плочки, оцветени в синьо. Маркерите остават неоново зелени. */
 .map-frame .leaflet-tile-pane {
-  filter: grayscale(1) sepia(0.9) hue-rotate(68deg) saturate(2.8) brightness(0.42) contrast(1.18);
+  filter: grayscale(1) sepia(0.55) hue-rotate(180deg) saturate(2.4) brightness(0.92) contrast(1.05);
 }
 
 .leaflet-control-zoom a {
-  background: #071208 !important;
+  background: #1d4ed8 !important;
   color: #39ff14 !important;
-  border-color: rgba(57, 255, 20, 0.35) !important;
+  border-color: rgba(57, 255, 20, 0.45) !important;
 }
 
 .leaflet-bar {
@@ -56,9 +55,9 @@ body {
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #071208;
-  color: #e9ffe9;
-  box-shadow: 0 0 18px rgba(57, 255, 20, 0.25);
+  background: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.35);
 }
 
 .leaflet-popup-content-wrapper {
@@ -71,8 +70,8 @@ body {
 }
 
 .leaflet-control-attribution {
-  background: rgba(5, 6, 10, 0.75) !important;
-  color: #b7d4c0 !important;
+  background: rgba(29, 78, 216, 0.82) !important;
+  color: #e0ecff !important;
   font-size: 10px !important;
 }
 
@@ -158,15 +157,22 @@ a {
   color: var(--muted);
 }
 
+/* Малките зелени надписи не минават AA върху по-светлото синьо. Белият текст минава; неонът остава по бутони, рамки и маркери. */
+.text-primary {
+  color: #ffffff;
+}
+
 .glass {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(16, 26, 42, 0.82), rgba(6, 10, 18, 0.78));
-  border: 1px solid rgba(57, 255, 20, 0.28);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06)),
+    #1d4ed8;
+  border: 1px solid rgba(57, 255, 20, 0.45);
   box-shadow:
-    0 0 0 1px rgba(57, 255, 20, 0.04),
-    0 12px 40px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 12px 32px rgba(15, 40, 120, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
   backdrop-filter: blur(16px);
 }
 
@@ -269,9 +275,9 @@ a {
 }
 
 .neon-btn-ghost {
-  border: 1px solid rgba(57, 255, 20, 0.55);
-  color: #d8ffc8;
-  background: rgba(57, 255, 20, 0.06);
+  border: 1px solid rgba(57, 255, 20, 0.7);
+  color: #ffffff;
+  background: #1d4ed8;
   border-radius: 0.95rem;
   font-weight: 600;
 }
@@ -282,15 +288,15 @@ a {
 
 .neon-input {
   width: 100%;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(57, 255, 20, 0.35);
-  color: #f4fff4;
+  background: #1d4ed8;
+  border: 1px solid rgba(57, 255, 20, 0.65);
+  color: #ffffff;
   border-radius: 0.95rem;
   padding: 0.8rem 1rem;
 }
 
 .neon-input::placeholder {
-  color: #7f9c8a;
+  color: #dbeafe;
 }
 
 .neon-input:focus {
@@ -300,9 +306,9 @@ a {
 }
 
 .neon-chip {
-  border: 1px solid rgba(57, 255, 20, 0.28);
-  color: #c5e6d0;
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(57, 255, 20, 0.45);
+  color: #ffffff;
+  background: #1d4ed8;
   border-radius: 999px;
   padding: 0.4rem 0.8rem;
   font-size: 0.875rem;
@@ -320,9 +326,9 @@ a {
 .progress-track {
   height: 0.55rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.2);
   overflow: hidden;
-  border: 1px solid rgba(57, 255, 20, 0.22);
+  border: 1px solid rgba(57, 255, 20, 0.45);
 }
 
 .progress-track {
@@ -354,7 +360,7 @@ a {
   height: 2.65rem;
   border-radius: 999px;
   border: 1.5px dashed rgba(57, 255, 20, 0.55);
-  color: #b7d4c0;
+  color: #ffffff;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -401,10 +407,10 @@ a {
 .nav-shell {
   position: relative;
   overflow: hidden;
-  background: rgba(5, 8, 14, 0.86);
-  border-top: 1px solid rgba(57, 255, 20, 0.32);
+  background: rgba(29, 78, 216, 0.92);
+  border-top: 1px solid rgba(57, 255, 20, 0.5);
   backdrop-filter: blur(18px);
-  box-shadow: 0 -10px 30px rgba(57, 255, 20, 0.08);
+  box-shadow: 0 -10px 30px rgba(15, 40, 120, 0.28);
 }
 
 .nav-active {

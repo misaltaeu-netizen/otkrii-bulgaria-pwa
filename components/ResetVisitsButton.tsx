@@ -33,7 +33,7 @@ export default function ResetVisitsButton() {
     return (
       <button
         onClick={() => setConfirming(true)}
-        className="w-full mt-6 flex items-center justify-center gap-2 py-3 rounded-xl border border-red-400/40 text-red-300 text-sm font-medium active:scale-[0.98] transition-transform bg-red-500/10"
+        className="w-full mt-6 flex items-center justify-center gap-2 py-3 rounded-xl border border-[#fecdd3]/50 text-[#ffe4e6] text-sm font-medium active:scale-[0.98] transition-transform bg-red-950/30"
       >
         <RotateCcw size={16} />
         Нулирай посещенията
@@ -42,11 +42,11 @@ export default function ResetVisitsButton() {
   }
 
   return (
-    <div className="mt-6 p-4 bg-red-500/10 border border-red-400/40 rounded-xl">
-      <p className="text-sm text-red-200 mb-3 text-center">
+    <div className="mt-6 p-4 bg-red-950/30 border border-[#fecdd3]/40 rounded-xl">
+      <p className="text-sm text-[#ffe4e6] mb-3 text-center">
         Сигурен ли си? Всички твои посещения и точки ще бъдат изтрити. Това не може да се отмени.
       </p>
-      {error && <p className="text-red-600 text-xs text-center mb-2">{error}</p>}
+      {error && <p className="text-[#ffe4e6] text-xs text-center mb-2">{error}</p>}
       <div className="flex gap-2">
         <button
           onClick={() => setConfirming(false)}
