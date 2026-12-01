@@ -35,9 +35,9 @@ function createIcons() {
   const delays = [0, 0.35, 0.7, 1.05, 1.4, 1.75, 2.1, 2.45];
   return {
     collected: markerIcon('#39ff14', 'idle'),
-    user: markerIcon('#ffffff', 'you'),
-    open: delays.map((delay) => markerIcon('#3d7dff', 'live', delay)),
-    near: delays.map((delay) => markerIcon('#00e5ff', 'near', delay)),
+    user: markerIcon('#e8ffd4', 'you'),
+    open: delays.map((delay) => markerIcon('#00cc44', 'live', delay)),
+    near: delays.map((delay) => markerIcon('#c6ff4a', 'near', delay)),
   };
 }
 

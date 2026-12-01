@@ -3,24 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --foreground: #e9fff6;
-  --background: #05060a;
-  --primary: #00e5ff;
+  --foreground: #e9ffe9;
+  --background: #050805;
+  --primary: #39ff14;
   --neon-green: #39ff14;
-  --muted: #8ea0b8;
+  --neon-deep: #00cc44;
+  --muted: #b7d4c0;
 }
 
 html {
-  background: #05060a;
+  background: #050805;
 }
 
 body {
   color: var(--foreground);
   background:
-    radial-gradient(ellipse 90% 45% at 0% -10%, rgba(0, 229, 255, 0.18), transparent 55%),
+    radial-gradient(ellipse 90% 45% at 0% -10%, rgba(57, 255, 20, 0.16), transparent 55%),
     radial-gradient(ellipse 70% 40% at 100% 0%, rgba(57, 255, 20, 0.12), transparent 50%),
-    radial-gradient(ellipse 60% 35% at 50% 110%, rgba(0, 229, 255, 0.08), transparent 50%),
-    #05060a;
+    radial-gradient(ellipse 60% 35% at 50% 110%, rgba(0, 204, 68, 0.1), transparent 50%),
+    #050805;
   background-attachment: fixed;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
@@ -33,50 +34,50 @@ body {
   width: 100%;
   border-radius: 1rem;
   z-index: 0;
-  background: #070b12;
+  background: #070c08;
   font-family: inherit;
 }
 
 /* Безплатни OSM плочки, оцветени в тъмен неон. Маркерите са извън този слой. */
 .map-frame .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(165deg) saturate(0.35) brightness(0.82) contrast(1.08);
+  filter: grayscale(1) sepia(0.9) hue-rotate(68deg) saturate(2.8) brightness(0.42) contrast(1.18);
 }
 
 .leaflet-control-zoom a {
-  background: #071018 !important;
-  color: #00e5ff !important;
-  border-color: rgba(0, 229, 255, 0.35) !important;
+  background: #071208 !important;
+  color: #39ff14 !important;
+  border-color: rgba(57, 255, 20, 0.35) !important;
 }
 
 .leaflet-bar {
   border: none !important;
-  box-shadow: 0 0 16px rgba(0, 229, 255, 0.25) !important;
+  box-shadow: 0 0 16px rgba(57, 255, 20, 0.25) !important;
 }
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #071018;
-  color: #e9fff6;
-  box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+  background: #071208;
+  color: #e9ffe9;
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.25);
 }
 
 .leaflet-popup-content-wrapper {
-  border: 1px solid rgba(0, 229, 255, 0.4);
+  border: 1px solid rgba(57, 255, 20, 0.4);
   border-radius: 0.85rem;
 }
 
 .leaflet-popup-content a {
-  color: #00e5ff;
+  color: #39ff14;
 }
 
 .leaflet-control-attribution {
   background: rgba(5, 6, 10, 0.75) !important;
-  color: #8ea0b8 !important;
+  color: #b7d4c0 !important;
   font-size: 10px !important;
 }
 
 .leaflet-control-attribution a {
-  color: #00e5ff !important;
+  color: #39ff14 !important;
 }
 
 .leaflet-marker-icon.neon-pin-wrap {
@@ -122,14 +123,14 @@ body {
   width: 16px;
   height: 16px;
   border-radius: 999px;
-  border: 2px solid #3d7dff;
+  border: 2px solid #00cc44;
   pointer-events: none;
   opacity: 0;
   animation: ripple 2.8s ease-out infinite;
 }
 
 .neon-ripple-near {
-  border-color: #00e5ff;
+  border-color: #c6ff4a;
   animation-duration: 1.45s;
 }
 
@@ -161,7 +162,7 @@ a {
   position: relative;
   overflow: hidden;
   background: linear-gradient(180deg, rgba(16, 26, 42, 0.82), rgba(6, 10, 18, 0.78));
-  border: 1px solid rgba(0, 229, 255, 0.28);
+  border: 1px solid rgba(57, 255, 20, 0.28);
   box-shadow:
     0 0 0 1px rgba(57, 255, 20, 0.04),
     0 12px 40px rgba(0, 0, 0, 0.35),
@@ -180,18 +181,18 @@ a {
   width: 42%;
   height: 2px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, #00e5ff, #39ff14, transparent);
+  background: linear-gradient(90deg, transparent, #b6ff4a, #39ff14, transparent);
   transform: translateX(-140%);
   animation: edge-shimmer 6s ease-in-out infinite;
 }
 
 .neon-title {
   position: relative;
-  background: linear-gradient(100deg, #d9fbff 0%, #00e5ff 42%, #39ff14 100%);
+  background: linear-gradient(100deg, #e7ffc8 0%, #7dff57 46%, #39ff14 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.35));
+  filter: drop-shadow(0 0 14px rgba(57, 255, 20, 0.35));
   animation: neon-flicker 1.7s ease-out both;
 }
 
@@ -203,7 +204,7 @@ a {
   bottom: -0.35rem;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, transparent, #00e5ff, #39ff14, transparent);
+  background: linear-gradient(90deg, transparent, #b6ff4a, #39ff14, transparent);
   pointer-events: none;
   animation: title-glow 3.2s ease-in-out 1.2s infinite;
 }
@@ -215,7 +216,7 @@ a {
 }
 
 .neon-btn {
-  background: linear-gradient(100deg, #00e5ff, #39ff14);
+  background: linear-gradient(100deg, #00ff66, #39ff14);
   color: #04140c;
   font-weight: 700;
   border-radius: 0.95rem;
@@ -230,7 +231,7 @@ a {
   border-radius: inherit;
   pointer-events: none;
   box-shadow:
-    0 0 16px rgba(0, 229, 255, 0.45),
+    0 0 16px rgba(57, 255, 20, 0.45),
     0 0 28px rgba(57, 255, 20, 0.28);
   animation: btn-glow 2.6s ease-in-out infinite;
 }
@@ -238,7 +239,7 @@ a {
 .neon-btn-live::after {
   animation-duration: 1.7s;
   box-shadow:
-    0 0 18px rgba(0, 229, 255, 0.7),
+    0 0 18px rgba(57, 255, 20, 0.7),
     0 0 36px rgba(57, 255, 20, 0.45);
 }
 
@@ -268,28 +269,28 @@ a {
 }
 
 .neon-btn-ghost {
-  border: 1px solid rgba(0, 229, 255, 0.55);
-  color: #c9fbff;
-  background: rgba(0, 229, 255, 0.06);
+  border: 1px solid rgba(57, 255, 20, 0.55);
+  color: #d8ffc8;
+  background: rgba(57, 255, 20, 0.06);
   border-radius: 0.95rem;
   font-weight: 600;
 }
 
 .neon-btn-ghost:active {
-  background: rgba(0, 229, 255, 0.14);
+  background: rgba(57, 255, 20, 0.14);
 }
 
 .neon-input {
   width: 100%;
   background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(0, 229, 255, 0.35);
-  color: #f3fffb;
+  border: 1px solid rgba(57, 255, 20, 0.35);
+  color: #f4fff4;
   border-radius: 0.95rem;
   padding: 0.8rem 1rem;
 }
 
 .neon-input::placeholder {
-  color: #6e8298;
+  color: #7f9c8a;
 }
 
 .neon-input:focus {
@@ -299,8 +300,8 @@ a {
 }
 
 .neon-chip {
-  border: 1px solid rgba(0, 229, 255, 0.28);
-  color: #9fb4c9;
+  border: 1px solid rgba(57, 255, 20, 0.28);
+  color: #c5e6d0;
   background: rgba(255, 255, 255, 0.03);
   border-radius: 999px;
   padding: 0.4rem 0.8rem;
@@ -310,10 +311,10 @@ a {
 }
 
 .neon-chip-on {
-  background: linear-gradient(90deg, #00e5ff, #39ff14);
+  background: linear-gradient(90deg, #00cc44, #b6ff4a);
   color: #04140c;
   border-color: transparent;
-  box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+  box-shadow: 0 0 14px rgba(57, 255, 20, 0.35);
 }
 
 .progress-track {
@@ -321,7 +322,7 @@ a {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
-  border: 1px solid rgba(0, 229, 255, 0.22);
+  border: 1px solid rgba(57, 255, 20, 0.22);
 }
 
 .progress-track {
@@ -331,7 +332,7 @@ a {
 .progress-fill {
   position: relative;
   height: 100%;
-  background: linear-gradient(90deg, #00e5ff, #39ff14);
+  background: linear-gradient(90deg, #00cc44, #b6ff4a);
   box-shadow: 0 0 12px rgba(57, 255, 20, 0.55);
   transition: width 0.45s ease;
 }
@@ -352,12 +353,12 @@ a {
   width: 2.65rem;
   height: 2.65rem;
   border-radius: 999px;
-  border: 1.5px dashed rgba(0, 229, 255, 0.55);
-  color: #8ea0b8;
+  border: 1.5px dashed rgba(57, 255, 20, 0.55);
+  color: #b7d4c0;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: -0.04em;
-  background: rgba(0, 229, 255, 0.04);
+  background: rgba(57, 255, 20, 0.04);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -391,19 +392,19 @@ a {
   position: relative;
   border-radius: 1.15rem;
   overflow: hidden;
-  border: 1px solid rgba(0, 229, 255, 0.4);
+  border: 1px solid rgba(57, 255, 20, 0.4);
   box-shadow:
     0 0 0 1px rgba(57, 255, 20, 0.08),
-    0 0 32px rgba(0, 229, 255, 0.18);
+    0 0 32px rgba(57, 255, 20, 0.18);
 }
 
 .nav-shell {
   position: relative;
   overflow: hidden;
   background: rgba(5, 8, 14, 0.86);
-  border-top: 1px solid rgba(0, 229, 255, 0.32);
+  border-top: 1px solid rgba(57, 255, 20, 0.32);
   backdrop-filter: blur(18px);
-  box-shadow: 0 -10px 30px rgba(0, 229, 255, 0.08);
+  box-shadow: 0 -10px 30px rgba(57, 255, 20, 0.08);
 }
 
 .nav-active {
@@ -539,7 +540,7 @@ a {
   height: 8px;
   border-radius: 999px;
   background: #39ff14;
-  box-shadow: 0 0 10px #00e5ff;
+  box-shadow: 0 0 10px #39ff14;
   animation: burst 720ms ease-out forwards;
 }
 

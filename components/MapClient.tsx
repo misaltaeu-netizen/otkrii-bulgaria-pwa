@@ -7,7 +7,7 @@ import { LocateFixed } from 'lucide-react';
 const BulgariaMap = dynamic(() => import('@/components/BulgariaMap'), {
   ssr: false,
   loading: () => (
-    <div className="h-full w-full flex items-center justify-center bg-[#070b12] rounded-xl">
+    <div className="h-full w-full flex items-center justify-center bg-[#070c08] rounded-xl">
       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
     </div>
   ),
@@ -35,7 +35,7 @@ class MapErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-full w-full flex items-center justify-center bg-[#070b12] rounded-xl">
+        <div className="h-full w-full flex items-center justify-center bg-[#070c08] rounded-xl">
           <p className="text-muted text-center px-4">
             Картата не може да се зареди.<br />
             Опитай да презаредиш страницата.
@@ -79,7 +79,7 @@ export default function MapClient({ places }: { places: Place[] }) {
 
   if (!mounted) {
     return (
-      <div className="h-full w-full flex items-center justify-center bg-[#070b12] rounded-xl">
+      <div className="h-full w-full flex items-center justify-center bg-[#070c08] rounded-xl">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
       </div>
     );

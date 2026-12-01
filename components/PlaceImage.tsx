@@ -30,7 +30,7 @@ export default function PlaceImage({
 
   if (!src || error) {
     return (
-      <div className={`bg-gradient-to-br from-cyan-500/20 via-black to-lime-400/20 flex items-center justify-center ${className}`}>
+      <div className={`bg-gradient-to-br from-lime-400/25 via-black to-green-500/20 flex items-center justify-center ${className}`}>
         <span className="text-primary/80 text-sm font-semibold tracking-wide">{alt.slice(0, 28)}</span>
       </div>
     );

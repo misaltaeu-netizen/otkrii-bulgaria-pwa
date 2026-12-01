@@ -96,7 +96,7 @@ export default async function HomePage() {
         )}
       </div>
       <p className="text-xs text-muted mb-4 text-center">
-        Зелен = печат · син = без печат · бял = ти
+        Яркозелен = печат · зелен = без печат · светъл = ти
       </p>
 
       <StampBook places={places} layout="strip" />
