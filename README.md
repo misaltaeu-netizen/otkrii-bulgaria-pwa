@@ -17,7 +17,11 @@ PWA за откриване на известни места в България
 - Класация (топ 20)
 - Страница „Региони“ с прогрес по региони
 - Страница „За приложението“ (/about)
+
 - PWA (manifest, service worker v77, offline, install prompt, icons)
+
+- PWA (manifest, service worker v77, offline, install prompt, комитнати icons)
+
 - Каноничен каталог с 100 уникални забележителности
 - **Тъмна/светла тема** с бутон и запомняне на предпочитанието
 - **Готов за деплой на Vercel (v1.4.0)** – виж `docs/DEPLOY.md`
