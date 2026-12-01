@@ -8,7 +8,7 @@ import { CATEGORY_LABELS } from '@/lib/categories';
 const BulgariaMap = dynamic(() => import('@/components/BulgariaMap'), {
   ssr: false,
   loading: () => (
-    <div className="h-full w-full flex items-center justify-center bg-gray-100 dark:bg-slate-800 rounded-xl">
+<div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
     </div>
   ),
@@ -38,8 +38,8 @@ class MapErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-full w-full flex items-center justify-center bg-gray-100 dark:bg-slate-800 rounded-xl">
-          <p className="text-gray-500 dark:text-slate-400 text-center px-4">
+<div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
+          <p className="text-muted text-center px-4">
             Картата не може да се зареди.<br />
             Опитай да презаредиш страницата.
           </p>
@@ -98,7 +98,7 @@ export default function MapClient({ places }: { places: Place[] }) {
 
   if (!mounted) {
     return (
-      <div className="h-full w-full flex items-center justify-center bg-gray-100 dark:bg-slate-800 rounded-xl">
+<div className="h-full w-full flex items-center justify-center bg-[#f3f4f6] rounded-xl">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
       </div>
     );
@@ -113,7 +113,7 @@ export default function MapClient({ places }: { places: Place[] }) {
       <div className="absolute top-3 left-3 z-[1000] flex gap-2">
         <button
           onClick={() => setShowFilters((v) => !v)}
-          className="bg-white dark:bg-slate-800 p-2.5 rounded-full shadow-lg border border-gray-200 dark:border-slate-700 active:scale-95 transition-transform"
+          className="min-h-11 min-w-11 flex items-center justify-center bg-white rounded-full shadow-sm border border-[#e5e7eb] text-[#15803d]"
           title="Филтри"
         >
           <Filter size={20} className="text-primary" />
@@ -121,13 +121,13 @@ export default function MapClient({ places }: { places: Place[] }) {
       </div>
 
       {showFilters && (
-        <div className="absolute top-14 left-3 z-[1000] bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-gray-200 dark:border-slate-700 p-3 w-56 text-sm">
+        <div className="absolute top-14 left-3 z-[1000] bg-white rounded-xl shadow-sm border border-[#e5e7eb] p-3 w-64 text-base text-[#111827]">
           <div className="mb-2">
-            <label className="block text-xs text-gray-500 dark:text-slate-400 mb-1">Статус</label>
+            <label className="block text-sm text-[#4b5563] mb-1">Статус</label>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-              className="w-full rounded-lg border border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700 px-2 py-1.5 text-sm"
+              className="w-full min-h-11 rounded-lg border border-[#d1d5db] bg-white px-2 py-2 text-base"
             >
               <option value="all">Всички</option>
               <option value="visited">Посетени</option>
@@ -135,11 +135,11 @@ export default function MapClient({ places }: { places: Place[] }) {
             </select>
           </div>
           <div>
-            <label className="block text-xs text-gray-500 dark:text-slate-400 mb-1">Категория</label>
+            <label className="block text-sm text-[#4b5563] mb-1">Категория</label>
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full rounded-lg border border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700 px-2 py-1.5 text-sm"
+              className="w-full min-h-11 rounded-lg border border-[#d1d5db] bg-white px-2 py-2 text-base"
             >
               <option value="all">Всички</option>
               {categories.map((c) => (
@@ -149,7 +149,7 @@ export default function MapClient({ places }: { places: Place[] }) {
               ))}
             </select>
           </div>
-          <p className="text-xs text-gray-400 mt-2">
+          <p className="text-sm text-[#4b5563] mt-2">
             Показани: {filteredPlaces.length} / {places.length}
           </p>
         </div>
@@ -158,7 +158,7 @@ export default function MapClient({ places }: { places: Place[] }) {
       <button
         onClick={locateMe}
         disabled={locating}
-        className="absolute top-3 right-3 z-[1000] bg-white dark:bg-slate-800 p-2.5 rounded-full shadow-lg border border-gray-200 dark:border-slate-700 active:scale-95 transition-transform"
+className="absolute top-3 right-3 z-[1000] min-h-11 min-w-11 flex items-center justify-center bg-white border border-[#e5e7eb] rounded-full shadow-sm text-[#15803d]"
         title="Моето местоположение"
       >
         {locating ? (
@@ -168,7 +168,7 @@ export default function MapClient({ places }: { places: Place[] }) {
         )}
       </button>
       {locError && (
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-[1000] bg-red-500 text-white text-xs px-3 py-1.5 rounded-full shadow">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-[1000] bg-red-500/90 text-white text-xs px-3 py-1.5 rounded-full shadow">
           {locError}
         </div>
       )}

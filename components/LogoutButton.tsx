@@ -22,7 +22,7 @@ export default function LogoutButton() {
     <button
       onClick={handleLogout}
       disabled={loading}
-      className="w-full py-3 rounded-xl border border-red-300 text-red-600 font-medium active:bg-red-50 disabled:opacity-50"
+      className="w-full mt-4 min-h-11 py-3 rounded-xl border border-[#fecaca] text-[#991b1b] font-medium bg-[#fef2f2] disabled:opacity-50"
     >
       {loading ? 'Излизане...' : 'Изход'}
     </button>

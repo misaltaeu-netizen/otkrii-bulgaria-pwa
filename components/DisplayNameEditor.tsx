@@ -39,7 +39,7 @@ export default function DisplayNameEditor({ initialName }: { initialName: string
         <p className="font-medium">{initialName || 'Без име'}</p>
         <button
           onClick={() => setEditing(true)}
-          className="text-xs text-primary underline"
+          className="text-xs text-primary"
         >
           промени
         </button>
@@ -54,22 +54,22 @@ export default function DisplayNameEditor({ initialName }: { initialName: string
         value={name}
         onChange={(e) => setName(e.target.value)}
         maxLength={40}
-        className="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+        className="neon-input text-sm py-2"
         placeholder="Твоето име"
         autoFocus
       />
-      {error && <p className="text-red-500 text-xs">{error}</p>}
+      {error && <p className="text-[#991b1b] text-sm">{error}</p>}
       <div className="flex gap-2">
         <button
           onClick={save}
           disabled={loading}
-          className="text-xs bg-primary text-white px-3 py-1.5 rounded-lg disabled:opacity-50"
+          className="neon-btn text-xs px-3 py-1.5 disabled:opacity-50"
         >
           {loading ? '...' : 'Запази'}
         </button>
         <button
           onClick={() => { setEditing(false); setName(initialName || ''); setError(''); }}
-          className="text-xs border border-gray-300 px-3 py-1.5 rounded-lg"
+          className="neon-btn-ghost text-xs px-3 py-1.5"
         >
           Отказ
         </button>

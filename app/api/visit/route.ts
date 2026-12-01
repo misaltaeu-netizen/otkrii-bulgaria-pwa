@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { getCatalog, getCatalogPlace } from '@/lib/catalog';
+import { catalogWriteData } from '@/lib/places';
 import { MAX_VISIT_DISTANCE_KM, distanceKm, formatDistanceKm } from '@/lib/geo';
 import { BADGES } from '@/lib/badges';
 
@@ -27,12 +29,15 @@ export async function POST(req: Request) {
   }
 
   try {
-    const place = await prisma.place.findUnique({ where: { id: placeId } });
+    const place = await resolvePlace(placeId);
     if (!place) {
       return NextResponse.json({ error: 'Мястото не съществува' }, { status: 404 });
     }
 
-    const km = distanceKm(lat, lng, place.lat, place.lng);
+    const cat = getCatalogPlace(place.name);
+    const targetLat = cat?.lat ?? place.lat;
+    const targetLng = cat?.lng ?? place.lng;
+    const km = distanceKm(lat, lng, targetLat, targetLng);
     if (km > MAX_VISIT_DISTANCE_KM) {
       return NextResponse.json(
         {
@@ -46,7 +51,7 @@ export async function POST(req: Request) {
     const previousCount = await prisma.visit.count({ where: { userId: user.id } });
 
     await prisma.visit.create({
-      data: { userId: user.id, placeId },
+      data: { userId: user.id, placeId: place.id },
     });
 
     const newCount = previousCount + 1;
@@ -74,4 +79,16 @@ export async function POST(req: Request) {
     console.error('Visit error:', e);
     return NextResponse.json({ error: 'Грешка при записване' }, { status: 500 });
   }
+}
+
+async function resolvePlace(placeId: string) {
+  const nto = /^nto-(\d+)$/.exec(placeId);
+  if (!nto) {
+    return prisma.place.findUnique({ where: { id: placeId } });
+  }
+  const cat = getCatalog().find((p) => p.stamp === nto[1]);
+  if (!cat) return null;
+  const existing = await prisma.place.findUnique({ where: { name: cat.name } });
+  if (existing) return existing;
+  return prisma.place.create({ data: catalogWriteData(cat) });
 }

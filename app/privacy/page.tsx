@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="p-4 max-w-lg mx-auto pb-24">
-      <h1 className="text-2xl font-bold mb-4">Поверителност</h1>
+    <main className="p-4 max-w-3xl mx-auto pb-24">
+      <h1 className="text-2xl font-bold mb-4 text-[#111827]">Поверителност</h1>
 
-      <div className="space-y-4 text-sm text-gray-700 dark:text-slate-300 leading-relaxed">
+      <div className="glass rounded-2xl p-5 space-y-4 text-base text-[#374151] leading-relaxed">
         <p>
           <strong className="text-gray-900 dark:text-slate-100">Открий България</strong> е
           безплатно прогресивно уеб приложение за откриване на забележителности.

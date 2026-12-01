@@ -3,7 +3,6 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import ServiceWorker from '@/components/ServiceWorker';
 import InstallPrompt from '@/components/InstallPrompt';
-import ThemeToggle from '@/components/ThemeToggle';
 import { getAppUrl } from '@/lib/app-url';
 
 const APP_URL = getAppUrl();
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
     default: 'Открий България',
     template: '%s | Открий България',
   },
-  description: 'Откривай известни места в България, отбелязвай ги и трупай точки и значки. PWA за пътешественици.',
+  description: '100 национални туристически обекта. Събирай печати, откривай местата на картата и трупай точки. PWA за пътешественици.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
     locale: 'bg_BG',
     url: APP_URL,
     title: 'Открий България',
-    description: 'Откривай известни места в България, отбелязвай ги и трупай точки и значки',
+    description: '100 национални туристически обекта. Събирай печати и откривай България.',
     siteName: 'Открий България',
     images: [
       {
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary',
     title: 'Открий България',
-    description: 'Откривай известни места в България и трупай точки и значки',
+    description: '100 национални туристически обекта. Събирай печати и откривай България.',
   },
   icons: {
     icon: [
@@ -68,26 +67,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="theme-color" content="#16a34a" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var theme = localStorage.getItem('theme') || 'system';
-                  var isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-                  if (isDark) document.documentElement.classList.add('dark');
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
       </head>
-      <body className="min-h-screen pb-24 bg-[var(--background)] text-[var(--foreground)]">
+      <body className="min-h-screen pb-24 antialiased">
         {children}
         <Navbar />
         <ServiceWorker />
         <InstallPrompt />
-        <ThemeToggle />
       </body>
     </html>
   );

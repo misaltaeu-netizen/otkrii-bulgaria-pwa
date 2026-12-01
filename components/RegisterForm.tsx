@@ -49,33 +49,33 @@ export default function RegisterForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <p className="text-red-500 text-sm bg-red-50 rounded-lg px-3 py-2">{error}</p>
+        <p className="text-[#991b1b] text-sm bg-[#fef2f2] border border-[#fecaca] rounded-lg px-3 py-2">{error}</p>
       )}
       <div>
-        <label className="block text-sm font-medium mb-1">Имейл</label>
+        <label className="block text-sm font-medium mb-1 text-muted">Имейл</label>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
           autoComplete="email"
-          className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+          className="neon-input"
           placeholder="имейл@пример.bg"
         />
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">Име (по желание)</label>
+        <label className="block text-sm font-medium mb-1 text-muted">Име (по желание)</label>
         <input
           type="text"
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
           maxLength={40}
-          className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+          className="neon-input"
           placeholder="Как да те наричаме"
         />
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">Парола (мин. 6 символа)</label>
+        <label className="block text-sm font-medium mb-1 text-muted">Парола (мин. 6 символа)</label>
         <input
           type="password"
           value={password}
@@ -83,12 +83,12 @@ export default function RegisterForm() {
           required
           minLength={6}
           autoComplete="new-password"
-          className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+          className="neon-input"
           placeholder="Парола"
         />
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">Потвърди парола</label>
+        <label className="block text-sm font-medium mb-1 text-muted">Потвърди парола</label>
         <input
           type="password"
           value={confirm}
@@ -96,14 +96,14 @@ export default function RegisterForm() {
           required
           minLength={6}
           autoComplete="new-password"
-          className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+          className="neon-input"
           placeholder="Потвърди парола"
         />
       </div>
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-primary text-white font-medium py-3 rounded-xl active:bg-primary-dark disabled:opacity-50"
+        className="neon-btn w-full py-3 disabled:opacity-50"
       >
         {loading ? 'Регистрация...' : 'Създай акаунт'}
       </button>

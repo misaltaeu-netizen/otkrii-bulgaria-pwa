@@ -43,7 +43,7 @@ export default function SharePlace({
   return (
     <button
       onClick={share}
-      className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary border border-primary rounded-xl active:bg-green-50 transition-colors"
+      className="neon-btn-ghost inline-flex items-center gap-2 px-4 py-2 text-sm"
       aria-label={`Сподели ${name}`}
     >
       {copied ? <Check size={16} /> : <Share2 size={16} />}

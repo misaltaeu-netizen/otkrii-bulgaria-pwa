@@ -98,46 +98,30 @@ export default function VisitButton({
       <button
         onClick={markVisited}
         disabled={visited || loading}
-        className={`w-full py-3 rounded-xl font-medium text-white ${
-          visited ? 'bg-green-500' : 'bg-primary'
-        } disabled:opacity-70 active:scale-[0.98] transition-transform`}
+        className={`w-full py-3 ${visited ? 'neon-btn-green' : 'neon-btn'} disabled:opacity-70`}
       >
-        {visited
-          ? '✓ Бях тук (+10 точки)'
-          : loading
-            ? 'Проверка на местоположението...'
-            : 'Бях тук'}
+{visited ? 'Печатът е събран · +10 точки' : loading ? 'Проверка на местоположението...' : 'Събери печата'}
       </button>
       {!visited && (
-        <p className="text-xs text-gray-500 dark:text-slate-400 mt-2 text-center">
-          За да отбележиш посещение, трябва да си на по-малко от {MAX_VISIT_DISTANCE_KM} км от
-          мястото.
+        <p className="text-sm text-muted mt-2 text-center">
+          За да събереш печата, трябва да си на по-малко от {MAX_VISIT_DISTANCE_KM} км от мястото.
         </p>
       )}
       {success && (
-        <p className="text-green-600 dark:text-green-400 text-sm mt-2 text-center font-medium">
-          Поздравления! +10 точки добавени.
+        <p className="text-sm mt-2 text-center font-medium text-[#15803d]">
+          Поздравления! Печатът е в книжката. +10 точки.
         </p>
       )}
       {badge && (
-        <div
-          className="mt-3 rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-4 text-center"
-          role="status"
-        >
+        <div className="mt-3 rounded-2xl border border-[#bbf7d0] bg-[#f0fdf4] p-4 text-center" role="status">
           <p className="text-2xl mb-1" aria-hidden="true">
             {badge.emoji}
           </p>
-          <p className="font-semibold text-amber-900 dark:text-amber-100">
-            Нова значка: {badge.name}
-          </p>
-          <p className="text-xs text-amber-800/80 dark:text-amber-200/80 mt-1">
-            {badge.description}
-          </p>
+          <p className="font-semibold text-[#14532d]">Нова значка: {badge.name}</p>
+          <p className="text-sm text-[#166534] mt-1">{badge.description}</p>
         </div>
       )}
-      {error && (
-        <p className="text-red-500 dark:text-red-400 text-sm mt-2 text-center">{error}</p>
-      )}
+      {error && <p className="text-[#b91c1c] text-sm mt-2 text-center">{error}</p>}
     </div>
   );
 }

@@ -80,15 +80,15 @@ export default function RecommendedPlace({ places }: { places: Place[] }) {
 
   if (unvisited.length === 0) {
     return (
-      <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-4 text-center">
-        <p className="text-green-800 font-medium">Браво! Посетил си всички места! 🎉</p>
+      <div className="glass rounded-2xl p-4 mb-4 text-center">
+        <p className="text-neon-green font-medium">Браво! Събрал си всички печати!</p>
       </div>
     );
   }
 
   if (!recommended) {
     return (
-      <div className="bg-gray-50 rounded-xl p-4 mb-4 text-center text-sm text-gray-500 animate-pulse">
+      <div className="glass rounded-2xl p-4 mb-4 text-center text-sm text-muted animate-pulse">
         Зареждаме предложение...
       </div>
     );
@@ -97,7 +97,7 @@ export default function RecommendedPlace({ places }: { places: Place[] }) {
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${recommended.lat},${recommended.lng}`;
 
   return (
-    <div className="bg-white border border-primary/15 rounded-xl p-4 mb-4 shadow-sm">
+    <div className="glass rounded-2xl p-4 mb-4">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <p className="text-xs text-primary font-medium uppercase tracking-wide mb-1 flex items-center gap-1">
@@ -105,14 +105,14 @@ export default function RecommendedPlace({ places }: { places: Place[] }) {
             {userLoc ? 'Най-близо до теб' : 'Предложение'}
           </p>
           <Link href={`/places/${recommended.id}`} className="block group">
-            <h3 className="font-semibold text-gray-900 group-active:text-primary truncate">
+            <h3 className="font-semibold group-active:text-primary truncate">
               {recommended.name}
             </h3>
           </Link>
-          <p className="text-sm text-gray-600 flex items-center gap-1 mt-0.5 flex-wrap">
+          <p className="text-sm text-muted flex items-center gap-1 mt-0.5 flex-wrap">
             <MapPin size={12} className="shrink-0 text-primary" />
             {typeof recommended.distance === 'number' && (
-              <span className="font-medium text-gray-800">
+              <span className="font-medium text-white">
                 {formatDistanceKm(recommended.distance)}
               </span>
             )}
@@ -126,7 +126,7 @@ export default function RecommendedPlace({ places }: { places: Place[] }) {
         </div>
         <button
           onClick={pickRandom}
-          className="p-2 rounded-lg hover:bg-gray-100 text-gray-500 shrink-0"
+          className="p-2 rounded-lg text-primary shrink-0"
           aria-label="Друго предложение"
           title="Друго предложение"
         >
@@ -136,7 +136,7 @@ export default function RecommendedPlace({ places }: { places: Place[] }) {
       <div className="flex gap-2 mt-3">
         <Link
           href={`/places/${recommended.id}`}
-          className="flex-1 text-center bg-primary text-white rounded-lg py-2 text-sm font-medium active:opacity-90"
+          className="neon-btn flex-1 text-center py-2 text-sm"
         >
           Виж детайли
         </Link>
@@ -144,15 +144,15 @@ export default function RecommendedPlace({ places }: { places: Place[] }) {
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1 px-3 text-sm font-medium border border-gray-200 rounded-lg active:bg-gray-50"
+          className="neon-btn-ghost flex items-center justify-center gap-1 px-3 text-sm"
         >
           <Navigation size={14} />
           Навигация
         </a>
       </div>
       {locStatus === 'denied' && (
-        <p className="text-[11px] text-gray-400 mt-2">
-          Разреши местоположението за по-точни предложения и за „Бях тук“.
+        <p className="text-sm text-muted mt-2">
+          Разреши местоположението за по-точни предложения и за събиране на печат.
         </p>
       )}
     </div>
