@@ -3,7 +3,7 @@ import MapClient from '@/components/MapClient';
 import RecommendedPlace from '@/components/RecommendedPlace';
 import StampBook from '@/components/StampBook';
 import { listAppPlaces } from '@/lib/places';
-import { getPoints, getNextBadge } from '@/lib/badges';
+import { getPoints, getNextBadge, getUnlockedBadges } from '@/lib/badges';
 import Link from 'next/link';
 import { placesLabel } from '@/lib/plural';
 import { List, User, Trophy } from 'lucide-react';
@@ -28,6 +28,8 @@ export default async function HomePage() {
   const total = places.length;
   const points = getPoints(visitedCount);
   const nextBadge = getNextBadge(visitedCount);
+  const unlocked = getUnlockedBadges(visitedCount);
+  const lastBadge = unlocked.length > 0 ? unlocked[unlocked.length - 1] : null;
   const progress = total > 0 ? Math.round((visitedCount / total) * 100) : 0;
   const greetingName = user?.displayName?.trim() || 'пътешественик';
 
@@ -45,6 +47,11 @@ export default async function HomePage() {
             Печати: <span className="text-neon-green font-semibold">{visitedCount}</span> / {total}
             <span className="text-muted"> · {points} точки</span>
           </p>
+          {lastBadge && (
+            <p className="text-xs text-neon-green mb-1 text-center">
+              Последна значка: {lastBadge.emoji} {lastBadge.name}
+            </p>
+          )}
           {nextBadge && total > 0 && (
             <p className="text-xs text-primary mb-2 text-center">
               Следваща значка: {nextBadge.name} — още {placesLabel(nextBadge.threshold - visitedCount)}
@@ -125,7 +132,7 @@ className="neon-btn-ghost flex-1 flex items-center justify-center gap-1.5 py-2.5
 
 <p className="text-xs text-muted mt-1 text-center">Кликни маркер за детайли · Бутонът горе вдясно намира теб</p>
       <p className="text-sm text-muted mt-2 text-center">
-        v1.3.0 · <Link href="/about" className="underline">За приложението</Link> ·{' '}
+        v1.3.1 · <Link href="/about" className="underline">За приложението</Link> ·{' '}
         <a
           href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa"
           target="_blank"
