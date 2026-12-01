@@ -149,7 +149,7 @@ export default async function HomePage() {
         Кликни маркер за детайли · Бутонът горе вдясно намира теб
       </p>
       <p className="text-[10px] text-gray-300 mt-1 text-center">
-        v1.1.31 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
+        v1.1.32 · <Link href="/about" className="underline">За приложението</Link> · <a href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa" target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
       </p>
     </main>
   );
