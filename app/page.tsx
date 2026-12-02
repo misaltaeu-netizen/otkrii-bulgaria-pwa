@@ -42,7 +42,7 @@ export default async function HomePage() {
 
       {user ? (
         <>
-<p className="text-sm text-muted mb-1 text-center">Здравей, {greetingName}!</p>
+          <p className="text-sm text-muted mb-1 text-center">Здравей, {greetingName}!</p>
           <p className="text-sm mb-2 text-center">
             Печати: <span className="text-neon-green font-semibold">{visitedCount}</span> / {total}
             <span className="text-muted"> · {points} точки</span>
@@ -58,7 +58,7 @@ export default async function HomePage() {
             </p>
           )}
           {total > 0 && (
-<div className="progress-track mb-3">
+            <div className="progress-track mb-3">
               <div className="progress-fill" style={{ width: `${progress}%` }} />
             </div>
           )}
@@ -109,29 +109,34 @@ export default async function HomePage() {
       <RecommendedPlace places={mapPlaces} />
 
       <div className="flex gap-2 mb-4">
-<Link href="/places" className="neon-btn-ghost flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm">
+        <Link
+          href="/places"
+          className="neon-btn-ghost flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm"
+        >
           <List size={16} />
           Списък
         </Link>
         <Link
           href={user ? '/profile' : '/login?from=/profile'}
-className="neon-btn-ghost flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm"
+          className="neon-btn-ghost flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm"
         >
           <User size={16} />
           Профил
         </Link>
         <Link
           href={user ? '/leaderboard' : '/login?from=/leaderboard'}
-className="neon-btn-ghost flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm"
+          className="neon-btn-ghost flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm"
         >
           <Trophy size={16} />
           Класация
         </Link>
       </div>
 
-<p className="text-xs text-muted mt-1 text-center">Кликни маркер за детайли · Бутонът горе вдясно намира теб</p>
+      <p className="text-xs text-muted mt-1 text-center">
+        Кликни маркер за детайли · Бутонът горе вдясно намира теб
+      </p>
       <p className="text-sm text-muted mt-2 text-center">
-        v1.5.5 · <Link href="/about" className="underline">За приложението</Link> ·{' '}
+        v1.5.6 · <Link href="/about" className="underline">За приложението</Link> ·{' '}
         <a
           href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa"
           target="_blank"
