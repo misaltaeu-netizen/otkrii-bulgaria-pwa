@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import ServiceWorker from '@/components/ServiceWorker';
 import InstallPrompt from '@/components/InstallPrompt';
 import ThemeToggle from '@/components/ThemeToggle';
+import OnlineStatus from '@/components/OnlineStatus';
 import { getAppUrl } from '@/lib/app-url';
 
 const APP_URL = getAppUrl();
@@ -99,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Navbar />
         <ServiceWorker />
+        <OnlineStatus />
         <InstallPrompt />
       </body>
     </html>
