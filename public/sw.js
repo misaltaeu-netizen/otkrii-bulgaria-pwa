@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v86';
+const CACHE_NAME = 'otkrii-bulgaria-v87';
 
 // Само публични и статични ресурси. Личните страници (профил, класация) не се кешират
 // предварително, защото без вход връщат пренасочване.
@@ -38,7 +38,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML navigations so users always get fresh app shell
+  // API и лични страници — network only
+  if (url.pathname.startsWith('/api') || url.pathname.startsWith('/profile') || url.pathname.startsWith('/leaderboard')) {
+    return;
+  }
+
+  // HTML навигация — network first, offline fallback
   if (request.mode === 'navigate' || (request.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
       fetch(request)
@@ -54,12 +59,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for static assets
+  // Статика — cache first
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((res) => {
-        if (res.ok && (url.pathname.startsWith('/_next/') || url.pathname.match(/\.(js|css|png|jpg|jpeg|svg|webp|woff2?)$/))) {
+        if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(request, copy)).catch(() => {});
         }
@@ -67,4 +72,10 @@ self.addEventListener('fetch', (event) => {
       });
     })
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
