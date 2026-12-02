@@ -4,65 +4,83 @@ import { Award, MapPin, Smartphone, Users } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'За приложението',
-  description: 'Какво е Открий България и как се събират печатите.',
+  description: 'Открий България – PWA за 100 национални туристически обекта. Събирай печати, трупай точки и значки.',
 };
 
 export default function AboutPage() {
   return (
-    <main className="p-4 max-w-3xl mx-auto pb-8 fade-up">
-      <h1 className="text-2xl font-black mb-4 text-center neon-title">За Открий България</h1>
+    <main className="p-4 max-w-2xl mx-auto pb-24">
+      <h1 className="text-2xl font-black mb-4 neon-title">За приложението</h1>
 
-<div className="glass rounded-2xl p-5 mb-4 space-y-4">
-        <p className="leading-relaxed">
-          <strong>Открий България</strong> е безплатно прогресивно уеб приложение за движението „Опознай
-          България – 100 национални туристически обекта“. Всеки обект има име, област, кратко описание и
-          място на картата. Събраният печат отбелязва, че си бил там.
-        </p>
+      <p className="text-muted mb-6 leading-relaxed">
+        Открий България е прогресивно уеб приложение (PWA) за откриване на 100-те национални
+        туристически обекта. Отбелязвай посещения на място, събирай печати в цифровата си
+        книжка, трупай точки и отключвай значки.
+      </p>
 
-        <div className="grid grid-cols-2 gap-3 text-sm">
-          <div className="flex items-start gap-2">
-            <MapPin className="w-5 h-5 text-primary mt-0.5 shrink-0" />
-            <span>Карта със 100-те обекта</span>
-          </div>
-          <div className="flex items-start gap-2">
-            <Award className="w-5 h-5 text-neon-green mt-0.5 shrink-0" />
-            <span>Печати, точки и значки</span>
-          </div>
-          <div className="flex items-start gap-2">
-            <Smartphone className="w-5 h-5 text-primary mt-0.5 shrink-0" />
-            <span>Работи offline като PWA</span>
-          </div>
-          <div className="flex items-start gap-2">
-            <Users className="w-5 h-5 text-neon-green mt-0.5 shrink-0" />
-            <span>Класация и профил</span>
+      <div className="grid gap-4 mb-8">
+        <div className="glass rounded-2xl p-4 flex gap-3">
+          <MapPin className="text-primary shrink-0 mt-0.5" size={22} />
+          <div>
+            <h2 className="font-bold mb-1">Карта и списък</h2>
+            <p className="text-sm text-muted">
+              Интерактивна карта с маркери и списък с филтри по категория, регион и статус.
+              Гостите могат да разглеждат свободно.
+            </p>
           </div>
         </div>
-
-<p className="text-muted text-sm leading-relaxed">
-          Номерата 1–100 следват основния списък на движението. Печатът в приложението се събира с „Събери
-          печата“, когато си на по-малко от 2 км от обекта. Бронзова, сребърна и златна степен отключваш при
-          25, 50 и 100 печата — както в книжката на БТС.
-        </p>
-
-        <p className="text-muted text-sm leading-relaxed">
-          Приложението работи и като гост: картата, списъкът и детайлите са отворени без акаунт. За да трупаш
-          печати и значки, регистрирай се безплатно. Има и превключвател за тъмен режим в горния десен ъгъл.
-        </p>
+        <div className="glass rounded-2xl p-4 flex gap-3">
+          <Award className="text-primary shrink-0 mt-0.5" size={22} />
+          <div>
+            <h2 className="font-bold mb-1">Точки и значки</h2>
+            <p className="text-sm text-muted">
+              +10 точки за всяко посещение (с проверка, че си на по-малко от 2 км от мястото).
+              Отключвай именувани значки до 100 обекта.
+            </p>
+          </div>
+        </div>
+        <div className="glass rounded-2xl p-4 flex gap-3">
+          <Smartphone className="text-primary shrink-0 mt-0.5" size={22} />
+          <div>
+            <h2 className="font-bold mb-1">PWA</h2>
+            <p className="text-sm text-muted">
+              Инсталирай на телефона си. Работи и офлайн за вече посетени страници. Тъмна и
+              светла тема.
+            </p>
+          </div>
+        </div>
+        <div className="glass rounded-2xl p-4 flex gap-3">
+          <Users className="text-primary shrink-0 mt-0.5" size={22} />
+          <div>
+            <h2 className="font-bold mb-1">Профил и класация</h2>
+            <p className="text-sm text-muted">
+              Следи прогреса си, споделяй и виж топ 20 в класацията. Регионите показват
+              напредъка ти по области.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <p className="text-center text-xs text-muted">
-        Версия 1.5.5 · Списъкът е по „100 национални туристически обекта“ · Координатите са от OpenStreetMap
+      <p className="text-sm text-muted text-center mb-4">
+        Версия 1.5.6 · Списъкът е по „100 национални туристически обекта“ · Координатите са от OpenStreetMap
       </p>
 
-      <p className="text-center mt-4">
-        <Link href="/" className="text-sm text-primary font-medium">
-          ← Към картата
+      <div className="flex flex-col gap-2 items-center text-sm">
+        <Link href="/" className="underline">
+          Към картата
         </Link>
-        {' · '}
-        <Link href="/privacy" className="text-sm text-primary font-medium hover:underline">
+        <Link href="/privacy" className="underline text-muted">
           Поверителност
         </Link>
-      </p>
+        <a
+          href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline text-muted"
+        >
+          GitHub
+        </a>
+      </div>
     </main>
   );
 }
