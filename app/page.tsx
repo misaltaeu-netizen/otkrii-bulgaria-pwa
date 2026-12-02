@@ -62,7 +62,6 @@ export default async function HomePage() {
               <div className="progress-fill" style={{ width: `${progress}%` }} />
             </div>
           )}
-          <StampBook places={places} layout="compact" />
           <p className="text-center mb-3">
             <Link href="/regions" className="text-sm text-primary font-medium">
               Прогрес по региони →
