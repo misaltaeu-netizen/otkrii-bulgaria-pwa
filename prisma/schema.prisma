@@ -15,6 +15,7 @@ model User {
   createdAt     DateTime @default(now())
   sessions      Session[]
   visits        Visit[]
+  favorites     Favorite[]
 }
 
 model Session {
@@ -43,6 +44,7 @@ model Place {
   wikiUrl        String   @default("")
   createdAt      DateTime @default(now())
   visits         Visit[]
+  favorites      Favorite[]
 }
 
 model Visit {
@@ -50,6 +52,17 @@ model Visit {
   userId    String
   placeId   String
   visitedAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  place     Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, placeId])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  placeId   String
+  createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   place     Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
 
