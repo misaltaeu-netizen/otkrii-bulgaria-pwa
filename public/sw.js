@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v94';
+const CACHE_NAME = 'otkrii-bulgaria-v95';
 
 // Само публични и статични ресурси. Личните страници (профил, класация) не се кешират
 // предварително, защото без вход връщат пренасочване.
@@ -49,7 +49,8 @@ self.addEventListener('fetch', (event) => {
       fetch(request)
         .then((res) => {
           if (res.ok) {
-            const clone = res.clone();\n            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
           }
           return res;
         })
