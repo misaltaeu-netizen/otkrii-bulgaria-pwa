@@ -1,3 +1,11 @@
+## 1.9.3 (2026-12-03) — privacy маршрут, Permissions-Policy и SW v95
+
+- `/privacy` е изрично публичен в middleware (гостите виждат политиката без вход).
+- Добавен `Permissions-Policy: geolocation=(self), camera=(), microphone=()` за по-строг контрол върху геолокацията.
+- Service Worker вдигнат на v95 за чист кеш след деплой.
+- Синхронизирани версиите (package, README, about, home footer) на 1.9.3.
+- Потвърден успешен production build. Проектът остава напълно готов за Vercel + Neon.
+
 ## 1.9.2 (2026-12-03) — финална синхронизация и готовност за деплой
 
 - Синхронизирани всички версии на 1.9.2 (package, README, about, home footer).
