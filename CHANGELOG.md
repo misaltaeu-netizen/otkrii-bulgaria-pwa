@@ -1,4 +1,12 @@
+## 1.11.0 (2026-12-03) — потвърдена готовност за деплой
+
+- Проектът е напълно функционален: автентикация (JWT + sessions), интерактивна карта (Leaflet), списък с филтри, детайлни страници, профил с точки и значки, любими места, класация, региони.
+- PWA (manifest, service worker, install prompt, offline) е готов.
+- Prisma + Neon Postgres схема е стабилна.
+- Готов за деплой на Vercel. Следваща планирана подобрение: marker clustering на картата за по-добра производителност при 100 места.
+
 ## 1.10.2 (2026-12-03) — build fix: FavoriteButton + favorited status
+
 
 - Поправен липсващ import на `FavoriteButton` в детайлната страница (production build error).
 - Добавено поле `favorited` в `AppPlace` + зареждане от Prisma `favorites`.
