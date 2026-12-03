@@ -150,6 +150,24 @@ export default function PlacesList({ places, initialRegion }: { places: PlaceIte
         </div>
       )}
 
+      {(query || filter !== 'all' || category !== 'all' || region !== 'all' || sortBy !== 'name') && (
+        <div className="mb-3 text-center">
+          <button
+            onClick={() => {
+              setQuery('');
+              setFilter('all');
+              setCategory('all');
+              setRegion('all');
+              setSortBy('name');
+              setUserLoc(null);
+            }}
+            className="text-xs text-primary underline"
+          >
+            Изчисти филтрите
+          </button>
+        </div>
+      )}
+
       <p className="text-xs text-muted mb-2">
         {filtered.length} {filtered.length === 1 ? 'място' : 'места'}
       </p>
