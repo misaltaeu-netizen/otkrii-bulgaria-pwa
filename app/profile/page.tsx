@@ -6,6 +6,7 @@ import LogoutButton from '@/components/LogoutButton';
 import ShareProgress from '@/components/ShareProgress';
 import ResetVisitsButton from '@/components/ResetVisitsButton';
 import DisplayNameEditor from '@/components/DisplayNameEditor';
+import ChangePasswordForm from '@/components/ChangePasswordForm';
 import StampBook from '@/components/StampBook';
 import { BADGES, getPoints, getNextBadge } from '@/lib/badges';
 import { placesLabel } from '@/lib/plural';
@@ -177,6 +178,9 @@ export default async function ProfilePage() {
       ) : null}
 
       <ShareProgress visited={visitedCount} total={totalPlaces} points={points} />
+      <div className="mt-6">
+        <ChangePasswordForm />
+      </div>
       <ResetVisitsButton />
       <div className="mt-6 text-center">
         <Link href="/regions" className="text-sm text-primary font-medium block mb-2">

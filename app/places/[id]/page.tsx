@@ -81,8 +81,9 @@ export default async function PlaceDetailPage({
 
       <p className="text-muted mb-4 leading-relaxed">{place.description}</p>
 
-      <div className="mb-5">
+      <div className="mb-5 flex items-center gap-3">
         <SharePlace name={place.name} url={`${getAppUrl()}/places/${place.id}`} />
+        {user && <FavoriteButton placeId={place.id} />}
       </div>
 
       <PlaceDetails details={details} />
