@@ -18,6 +18,7 @@ export type AppPlace = {
   wikiUrl: string;
   stamp: string;
   visited: boolean;
+  favorited: boolean;
   persisted: boolean;
 };
 
@@ -37,6 +38,7 @@ type DbPlace = {
   imageIsAi: boolean;
   wikiUrl: string;
   visits?: { id: string }[];
+  favorites?: { id: string }[];
 };
 
 function ntoId(stamp: string) {
@@ -45,6 +47,10 @@ function ntoId(stamp: string) {
 
 function visitedOf(db: DbPlace | undefined, userId?: string) {
   return Boolean(userId && (db?.visits?.length ?? 0) > 0);
+}
+
+function favoritedOf(db: DbPlace | undefined, userId?: string) {
+  return Boolean(userId && (db?.favorites?.length ?? 0) > 0);
 }
 
 function fromCatalog(cat: CatalogPlace, db?: DbPlace, userId?: string): AppPlace {
@@ -65,6 +71,7 @@ function fromCatalog(cat: CatalogPlace, db?: DbPlace, userId?: string): AppPlace
     wikiUrl: cat.wikiUrl,
     stamp: cat.stamp || '',
     visited: visitedOf(db, userId),
+    favorited: favoritedOf(db, userId),
     persisted: Boolean(db),
   };
 }
@@ -73,15 +80,21 @@ export function catalogNames(): string[] {
   return getCatalog().map((p) => p.name);
 }
 
+function userInclude(userId?: string) {
+  if (!userId) return undefined;
+  return {
+    visits: { where: { userId }, select: { id: true } },
+    favorites: { where: { userId }, select: { id: true } },
+  };
+}
+
 export async function listAppPlaces(userId?: string): Promise<AppPlace[]> {
   const catalog = getCatalog();
   let dbPlaces: DbPlace[] = [];
   try {
     dbPlaces = (await prisma.place.findMany({
       where: { name: { in: catalog.map((p) => p.name) } },
-      include: userId
-        ? { visits: { where: { userId }, select: { id: true } } }
-        : undefined,
+      include: userInclude(userId),
     })) as DbPlace[];
   } catch (err) {
     console.error('Неуспешно четене на местата от базата:', err);
@@ -101,13 +114,11 @@ export async function getAppPlace(id: string, userId?: string): Promise<AppPlace
     try {
       const db = (await prisma.place.findUnique({
         where: { name: cat.name },
-        include: userId
-          ? { visits: { where: { userId }, select: { id: true } } }
-          : undefined,
+        include: userInclude(userId),
       })) as DbPlace | null;
       return fromCatalog(cat, db ?? undefined, userId);
     } catch (err) {
-      console.error('Неуспешно четене на място:', err);
+      console.error('Неуспешно четене на место:', err);
       return fromCatalog(cat, undefined, userId);
     }
   }
@@ -115,7 +126,7 @@ export async function getAppPlace(id: string, userId?: string): Promise<AppPlace
   try {
     const db = (await prisma.place.findUnique({
       where: { id },
-      include: userId ? { visits: { where: { userId }, select: { id: true } } } : undefined,
+      include: userInclude(userId),
     })) as DbPlace | null;
     if (!db) return null;
     const cat = getCatalogPlace(db.name);
@@ -137,10 +148,11 @@ export async function getAppPlace(id: string, userId?: string): Promise<AppPlace
       wikiUrl: db.wikiUrl,
       stamp: '',
       visited: visitedOf(db, userId),
+      favorited: favoritedOf(db, userId),
       persisted: true,
     };
   } catch (err) {
-    console.error('Неуспешно четене на място:', err);
+    console.error('Неуспешно четене на место:', err);
     return null;
   }
 }
