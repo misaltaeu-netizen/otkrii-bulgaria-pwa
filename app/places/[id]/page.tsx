@@ -9,6 +9,7 @@ import { getCatalogPlace } from '@/lib/catalog';
 import { getAppPlace } from '@/lib/places';
 import PlaceDetails from '@/components/PlaceDetails';
 import SharePlace from '@/components/SharePlace';
+import FavoriteButton from '@/components/FavoriteButton';
 import { getAppUrl } from '@/lib/app-url';
 
 export const dynamic = 'force-dynamic';
@@ -83,7 +84,7 @@ export default async function PlaceDetailPage({
 
       <div className="mb-5 flex items-center gap-3">
         <SharePlace name={place.name} url={`${getAppUrl()}/places/${place.id}`} />
-        {user && <FavoriteButton placeId={place.id} />}
+        {user && <FavoriteButton placeId={place.id} initialFavorited={place.favorited} />}
       </div>
 
       <PlaceDetails details={details} />
@@ -123,7 +124,7 @@ export default async function PlaceDetailPage({
             <p className="font-medium">
               {place.visited
                 ? 'Печатът вече е в книжката ти'
-                : 'Събери печата на място и вземи +10 точки'}
+                : 'Събери печата на место и вземи +10 точки'}
             </p>
           </div>
           <VisitButton placeId={place.id} alreadyVisited={place.visited} />
