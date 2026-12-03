@@ -7,7 +7,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'upload.wikimedia.org' },
     ],
   },
-  transpilePackages: ['react-leaflet', 'leaflet'],
+  transpilePackages: ['react-leaflet', 'leaflet', 'react-leaflet-cluster'],
   async headers() {
     return [
       {
