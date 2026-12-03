@@ -1,8 +1,11 @@
 'use client';
 
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import MarkerClusterGroup from 'react-leaflet-cluster';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+
+import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import Link from 'next/link';
 import { useEffect, useMemo } from 'react';
 
@@ -32,6 +35,26 @@ function createIcons() {
     open: markerIcon('#334155'),
     user: markerIcon('#1d4ed8'),
   };
+}
+
+/** Зелен neon cluster – броят места в групата */
+function createClusterIcon(cluster: L.MarkerCluster) {
+  const count = cluster.getChildCount();
+  let size = 36;
+  let fontSize = 13;
+  if (count >= 20) {
+    size = 48;
+    fontSize = 15;
+  } else if (count >= 8) {
+    size = 42;
+    fontSize = 14;
+  }
+  return L.divIcon({
+    className: 'neon-cluster-wrap',
+    html: `<span class="neon-cluster" style="width:${size}px;height:${size}px;font-size:${fontSize}px">${count}</span>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+  });
 }
 
 function Recenter({ center }: { center: [number, number] | null }) {
@@ -96,29 +119,38 @@ export default function BulgariaMap({
             </Popup>
           </Marker>
         )}
-        {safePlaces.map((p) => {
-          if (!p || typeof p.lat !== 'number' || typeof p.lng !== 'number') return null;
-          return (
-            <Marker
-              key={p.id}
-              position={[p.lat, p.lng]}
-              icon={p.visited ? icons.collected : icons.open}
-            >
-              <Popup>
-                <div className="text-center min-w-[120px]">
-                  <strong className="text-sm">{p.name}</strong>
-                  <br />
-                  <Link
-                    href={`/places/${p.id}`}
-                    className="text-primary underline text-xs font-medium"
-                  >
-                    Виж детайли →
-                  </Link>
-                </div>
-              </Popup>
-            </Marker>
-          );
-        })}
+        <MarkerClusterGroup
+          chunkedLoading
+          maxClusterRadius={50}
+          spiderfyOnMaxZoom
+          showCoverageOnHover={false}
+          iconCreateFunction={createClusterIcon}
+          disableClusteringAtZoom={14}
+        >
+          {safePlaces.map((p) => {
+            if (!p || typeof p.lat !== 'number' || typeof p.lng !== 'number') return null;
+            return (
+              <Marker
+                key={p.id}
+                position={[p.lat, p.lng]}
+                icon={p.visited ? icons.collected : icons.open}
+              >
+                <Popup>
+                  <div className="text-center min-w-[120px]">
+                    <strong className="text-sm">{p.name}</strong>
+                    <br />
+                    <Link
+                      href={`/places/${p.id}`}
+                      className="text-primary underline text-xs font-medium"
+                    >
+                      Виж детайли →
+                    </Link>
+                  </div>
+                </Popup>
+              </Marker>
+            );
+          })}
+        </MarkerClusterGroup>
       </MapContainer>
     </div>
   );
