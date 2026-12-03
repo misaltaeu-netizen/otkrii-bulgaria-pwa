@@ -1,20 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Wifi, WifiOff } from 'lucide-react';
+import { WifiOff } from 'lucide-react';
 
 export default function OnlineStatus() {
-  const [online, setOnline] = useState(true);
   const [show, setShow] = useState(false);
 
   useEffect(() => {
     const update = () => {
-      const isOnline = navigator.onLine;
-      setOnline(isOnline);
-      setShow(!isOnline);
-      if (!isOnline) {
-        // Auto-hide after a while if it comes back, but keep visible while offline
-      }
+      setShow(!navigator.onLine);
     };
 
     update();
