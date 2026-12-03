@@ -81,52 +81,36 @@ export default async function HomePage() {
               Регистрация
             </Link>
           </div>
+          <p className="text-center mt-3">
+            <Link href="/regions" className="text-sm text-primary font-medium">
+              Разгледай регионите →
+            </Link>
+          </p>
         </div>
       )}
 
-      {!user && (
-        <p className="text-center mb-3">
-          <Link href="/regions" className="text-sm text-primary font-medium">
-            Разгледай регионите →
-          </Link>
-        </p>
-      )}
-
-      <p className="text-sm text-muted mb-3 text-center">
+      <p className="text-xs text-muted mb-2 text-center">
         Зелен = събран печат · сив = без печат · син = ти
       </p>
-      <div className="map-frame h-[48vh] min-h-[300px] w-full mb-3">
-        {total === 0 ? (
-          <div className="h-full flex items-center justify-center">
-            <p className="text-muted text-center px-4">Местата се зареждат. Опитай отново след малко.</p>
-          </div>
-        ) : (
-          <MapClient places={mapPlaces} />
-        )}
-      </div>
-      <StampBook places={places} layout="strip" />
 
-      <RecommendedPlace places={mapPlaces} />
+      <StampBook places={places} />
 
-      <div className="flex gap-2 mb-4">
-        <Link
-          href="/places"
-          className="neon-btn-ghost flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm"
-        >
+      <RecommendedPlace places={places} />
+
+      <MapClient places={mapPlaces} />
+
+      <div className="flex flex-wrap gap-2 justify-center mt-4">
+        <Link href="/places" className="neon-btn-ghost px-3 py-2 text-sm inline-flex items-center gap-1.5">
           <List size={16} />
           Списък
         </Link>
-        <Link
-          href={user ? '/profile' : '/login?from=/profile'}
-          className="neon-btn-ghost flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm"
-        >
-          <User size={16} />
-          Профил
-        </Link>
-        <Link
-          href={user ? '/leaderboard' : '/login?from=/leaderboard'}
-          className="neon-btn-ghost flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm"
-        >
+        {user && (
+          <Link href="/profile" className="neon-btn-ghost px-3 py-2 text-sm inline-flex items-center gap-1.5">
+            <User size={16} />
+            Профил
+          </Link>
+        )}
+        <Link href="/leaderboard" className="neon-btn-ghost px-3 py-2 text-sm inline-flex items-center gap-1.5">
           <Trophy size={16} />
           Класация
         </Link>
@@ -136,7 +120,7 @@ export default async function HomePage() {
         Кликни маркер за детайли · Бутонът горе вдясно намира теб
       </p>
       <p className="text-sm text-muted mt-2 text-center">
-        v1.10.2 · <Link href="/about" className="underline">За приложението</Link> ·{' '}
+        v1.13.0 · <Link href="/about" className="underline">За приложението</Link> ·{' '}
         <a
           href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa"
           target="_blank"
