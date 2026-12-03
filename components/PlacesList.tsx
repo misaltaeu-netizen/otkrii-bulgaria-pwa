@@ -11,6 +11,7 @@ type PlaceItem = {
   name: string;
   description: string;
   visited: boolean;
+  favorited?: boolean;
   category: string;
   region?: string;
   lat: number;
@@ -24,7 +25,7 @@ function chip(on: boolean) {
 
 export default function PlacesList({ places, initialRegion }: { places: PlaceItem[]; initialRegion?: string }) {
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<'all' | 'visited' | 'new'>('all');
+  const [filter, setFilter] = useState<'all' | 'visited' | 'new' | 'favorites'>('all');
   const [category, setCategory] = useState<string>('all');
   const [region, setRegion] = useState<string>(initialRegion || 'all');
   const [sortBy, setSortBy] = useState<'name' | 'distance'>('name');
@@ -70,6 +71,7 @@ export default function PlacesList({ places, initialRegion }: { places: PlaceIte
 
     if (filter === 'visited') result = result.filter((p) => p.visited);
     if (filter === 'new') result = result.filter((p) => !p.visited);
+    if (filter === 'favorites') result = result.filter((p) => p.favorited);
     if (category !== 'all') result = result.filter((p) => p.category === category);
     if (region !== 'all') result = result.filter((p) => p.region === region);
 
@@ -119,9 +121,9 @@ export default function PlacesList({ places, initialRegion }: { places: PlaceIte
       )}
 
       <div className="flex gap-2 mb-3 overflow-x-auto pb-1">
-        {(['all', 'visited', 'new'] as const).map((f) => (
+        {(['all', 'visited', 'new', 'favorites'] as const).map((f) => (
           <button key={f} onClick={() => setFilter(f)} className={chip(filter === f)}>
-            {f === 'all' ? 'Всички' : f === 'visited' ? 'С печат' : 'Без печат'}
+            {f === 'all' ? 'Всички' : f === 'visited' ? 'С печат' : f === 'new' ? 'Без печат' : 'Любими'}
           </button>
         ))}
       </div>

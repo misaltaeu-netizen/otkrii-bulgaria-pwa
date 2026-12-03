@@ -20,6 +20,7 @@ export default async function PlacesPage({
     name: p.name,
     description: p.description,
     visited: p.visited,
+    favorited: p.favorited,
     category: p.category,
     region: p.region,
     lat: p.lat,
