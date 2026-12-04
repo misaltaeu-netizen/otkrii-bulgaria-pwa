@@ -36,6 +36,9 @@ export default async function ProfilePage() {
     }),
   ]);
 
+  // Стабилни nto-* линкове (име -> публичен id)
+  const publicIdByName = new Map(places.map((p) => [p.name, p.id]));
+
   const totalPlaces = places.length;
   const visitedCount = places.filter((p) => p.visited).length;
   const byCategory = new Map<string, { total: number; visited: number }>();
@@ -137,7 +140,7 @@ export default async function ProfilePage() {
           <h2 className="font-semibold mb-3">Любими места ({favorites.length})</h2>
           <div className="space-y-2">
             {favorites.slice(0, 10).map((fav) => (
-              <Link key={fav.id} href={"/places/" + fav.placeId} className="block text-sm text-primary hover:underline">
+              <Link key={fav.id} href={"/places/" + (publicIdByName.get(fav.place.name) || fav.placeId)} className="block text-sm text-primary hover:underline">
                 {fav.place.name}
               </Link>
             ))}
@@ -186,7 +189,7 @@ export default async function ProfilePage() {
               });
               return (
                 <li key={v.id}>
-                  <Link href={'/places/' + v.place.id} className="flex justify-between items-center min-h-11 py-2 px-1 rounded-lg">
+                  <Link href={'/places/' + (publicIdByName.get(v.place.name) || v.place.id)} className="flex justify-between items-center min-h-11 py-2 px-1 rounded-lg">
                     <span className="font-medium text-sm truncate pr-2">{v.place.name}</span>
                     <span className="text-xs text-muted whitespace-nowrap">{dateStr}</span>
                   </Link>
