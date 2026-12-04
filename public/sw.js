@@ -1,20 +1,16 @@
-const CACHE_NAME = 'otkrii-bulgaria-v99';
+const CACHE_NAME = 'otkrii-bulgaria-v100';
 
-// Само публични и статични ресурси. Личните страници (профил, класация) не се кешират
-// предварително, защото без вход връщат пренасочване.
 const PRECACHE = [
+  '/',
+  '/offline',
   '/offline.html',
   '/manifest.json',
-  '/favicon.svg',
   '/favicon.ico',
+  '/favicon.svg',
   '/icon-192.png',
   '/icon-512.png',
   '/icon-512-maskable.png',
   '/apple-touch-icon.png',
-  '/markers/marker-icon-2x-green.png',
-  '/markers/marker-icon-2x-red.png',
-  '/markers/marker-icon-2x-blue.png',
-  '/markers/marker-shadow.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -38,38 +34,37 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // API и лични страници — network only
-  if (url.pathname.startsWith('/api') || url.pathname.startsWith('/profile') || url.pathname.startsWith('/leaderboard')) {
-    return;
-  }
-
-  // HTML навигация — network first, offline fallback
-  if (request.mode === 'navigate' || (request.headers.get('accept') || '').includes('text/html')) {
+  // Network-first for navigations and API
+  if (request.mode === 'navigate' || url.pathname.startsWith('/api/')) {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          if (res.ok) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+          const copy = res.clone();
+          if (res.ok && request.mode === 'navigate') {
+            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
           }
           return res;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match('/offline.html')))
+        .catch(() =>
+          caches.match(request).then((cached) => cached || caches.match('/offline') || caches.match('/offline.html'))
+        )
     );
     return;
   }
 
-  // Статични ресурси — cache first
+  // Cache-first for static assets
   event.respondWith(
     caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((res) => {
-        if (res.ok && (url.pathname.startsWith('/_next') || url.pathname.match(/\.(js|css|png|jpg|jpeg|webp|svg|ico|woff2?)$/))) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
-        }
-        return res;
-      });
+      const fetched = fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || fetched;
     })
   );
 });
