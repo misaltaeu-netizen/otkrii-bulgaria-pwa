@@ -62,7 +62,7 @@ export default function AboutPage() {
       </div>
 
       <p className="text-sm text-muted text-center mb-4">
-        Версия 1.23.0 · Списъкът е по „100 национални туристически обекта“ · Координатите са от OpenStreetMap
+        Версия 1.23.1 · Списъкът е по „100 национални туристически обекта“ · Координатите са от OpenStreetMap
       </p>
 
       <div className="flex flex-col gap-2 items-center text-sm">
