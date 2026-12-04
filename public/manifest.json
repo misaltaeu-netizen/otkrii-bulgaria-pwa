@@ -21,7 +21,7 @@
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Открий България – карта и печати"
+      "label": "Открий България – карта, печати и прогрес"
     }
   ],
   "icons": [
@@ -42,6 +42,36 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Карта",
+      "short_name": "Карта",
+      "description": "Интерактивна карта с всички места",
+      "url": "/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Списък",
+      "short_name": "Списък",
+      "description": "Търси и филтрирай места",
+      "url": "/places",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Профил",
+      "short_name": "Профил",
+      "description": "Твоите печати, точки и значки",
+      "url": "/profile",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Региони",
+      "short_name": "Региони",
+      "description": "Прогрес по региони",
+      "url": "/regions",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }
   ],
   "id": "/",
