@@ -21,13 +21,18 @@ export default async function ProfilePage() {
   if (!user) redirect('/api/auth/expired');
 
   const names = catalogNames();
-  const [places, recentVisits] = await Promise.all([
+  const [places, recentVisits, favorites] = await Promise.all([
     listAppPlaces(user.id),
     prisma.visit.findMany({
       where: { userId: user.id, place: { name: { in: names } } },
       include: { place: true },
       orderBy: { visitedAt: 'desc' },
       take: 8,
+    }),
+    prisma.favorite.findMany({
+      where: { userId: user.id },
+      include: { place: true },
+      orderBy: { createdAt: 'desc' },
     }),
   ]);
 
@@ -123,6 +128,20 @@ export default async function ProfilePage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {favorites.length > 0 && (
+        <div className="glass rounded-2xl p-5 mb-4">
+          <h2 className="font-semibold mb-3">Любими места ({favorites.length})</h2>
+          <div className="space-y-2">
+            {favorites.slice(0, 10).map((fav) => (
+              <Link key={fav.id} href={"/places/" + fav.placeId} className="block text-sm text-primary hover:underline">
+                {fav.place.name}
+              </Link>
+            ))}
+            {favorites.length > 10 && <p className="text-xs text-muted">и още {favorites.length - 10}...</p>}
           </div>
         </div>
       )}
