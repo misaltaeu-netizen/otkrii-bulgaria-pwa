@@ -98,7 +98,7 @@ export default async function HomePage() {
 
       <RecommendedPlace places={places} />
 
-      <NearestUnvisited places={mapPlaces} />
+      <NearestUnvisited places={places} limit={5} />
 
       <MapClient places={mapPlaces} />
 
