@@ -1,11 +1,15 @@
-const CACHE_NAME = 'otkrii-bulgaria-v108';
+const CACHE_NAME = 'otkrii-bulgaria-v109';
 const PRECACHE = [
   '/',
   '/offline',
+  '/places',
+  '/about',
+  '/regions',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
   '/favicon.ico',
+  '/favicon.svg',
 ];
 
 self.addEventListener('install', (event) => {
@@ -29,13 +33,18 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // API: network only (не кешираме auth/visit)
+  if (url.pathname.startsWith('/api/')) return;
+
   // Navigation: network first, offline fallback
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+          }
           return response;
         })
         .catch(() =>
