@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v102';
+const CACHE_NAME = 'otkrii-bulgaria-v103';
 
 const PRECACHE = [
   '/',
