@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v106';
+const CACHE_NAME = 'otkrii-bulgaria-v107';
 const PRECACHE = [
   '/',
   '/offline',
@@ -50,12 +50,12 @@ self.addEventListener('fetch', (event) => {
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (response && response.status === 200) {
+        if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((c) => c.put(request, copy));
         }
         return response;
-      });
+      }).catch(() => caches.match('/offline'));
     })
   );
 });
