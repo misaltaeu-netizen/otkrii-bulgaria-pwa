@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import { getCatalog, getCatalogPlace } from '@/lib/catalog';
-import { catalogWriteData } from '@/lib/places';
+import { getCatalogPlace } from '@/lib/catalog';
+import { resolvePlace } from '@/lib/places';
 import { MAX_VISIT_DISTANCE_KM, distanceKm, formatDistanceKm } from '@/lib/geo';
 import { BADGES } from '@/lib/badges';
 
@@ -79,16 +79,4 @@ export async function POST(req: Request) {
     console.error('Visit error:', e);
     return NextResponse.json({ error: 'Грешка при записване' }, { status: 500 });
   }
-}
-
-async function resolvePlace(placeId: string) {
-  const nto = /^nto-(\d+)$/.exec(placeId);
-  if (!nto) {
-    return prisma.place.findUnique({ where: { id: placeId } });
-  }
-  const cat = getCatalog().find((p) => p.stamp === nto[1]);
-  if (!cat) return null;
-  const existing = await prisma.place.findUnique({ where: { name: cat.name } });
-  if (existing) return existing;
-  return prisma.place.create({ data: catalogWriteData(cat) });
 }

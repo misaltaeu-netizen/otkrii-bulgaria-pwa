@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { resolvePlace } from '@/lib/places';
 
 export async function POST(request: Request) {
   const user = await getSession();
@@ -15,8 +16,13 @@ export async function POST(request: Request) {
   }
 
   try {
+    const place = await resolvePlace(placeId);
+    if (!place) {
+      return NextResponse.json({ error: 'Мястото не съществува' }, { status: 404 });
+    }
+
     const existing = await prisma.favorite.findUnique({
-      where: { userId_placeId: { userId: user.id, placeId } },
+      where: { userId_placeId: { userId: user.id, placeId: place.id } },
     });
 
     if (existing) {
@@ -25,7 +31,7 @@ export async function POST(request: Request) {
     }
 
     await prisma.favorite.create({
-      data: { userId: user.id, placeId },
+      data: { userId: user.id, placeId: place.id },
     });
     return NextResponse.json({ favorited: true });
   } catch (e) {
