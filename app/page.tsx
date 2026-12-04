@@ -63,50 +63,62 @@ export default async function HomePage() {
               <div className="progress-fill" style={{ width: `${progress}%` }} />
             </div>
           )}
-          <div className="flex flex-wrap gap-2 justify-center mb-4">
-            <Link href="/places" className="btn-secondary text-sm inline-flex items-center gap-1">
-              <List size={16} /> Списък
+          <p className="text-center mb-3">
+            <Link href="/regions" className="text-sm text-primary font-medium">
+              Прогрес по региони →
             </Link>
-            <Link href="/profile" className="btn-secondary text-sm inline-flex items-center gap-1">
-              <User size={16} /> Профил
-            </Link>
-            <Link href="/leaderboard" className="btn-secondary text-sm inline-flex items-center gap-1">
-              <Trophy size={16} /> Класация
-            </Link>
-          </div>
+          </p>
         </>
       ) : (
-        <div className="text-center mb-4">
+        <div className="glass rounded-2xl p-4 mb-4 text-center">
           <p className="text-sm text-muted mb-3">
             Разглеждай картата и списъка без акаунт. Регистрирай се, за да събираш печати, да трупаш точки и значки.
           </p>
-          <div className="flex flex-wrap gap-2 justify-center">
-            <Link href="/login" className="btn-primary text-sm">
+          <div className="flex gap-2 justify-center">
+            <Link href="/login" className="neon-btn px-4 py-2 text-sm">
               Вход
             </Link>
-            <Link href="/register" className="btn-secondary text-sm">
+            <Link href="/register" className="neon-btn-ghost px-4 py-2 text-sm">
               Регистрация
             </Link>
-            <Link href="/places" className="btn-secondary text-sm inline-flex items-center gap-1">
-              <List size={16} /> Списък
-            </Link>
           </div>
+          <p className="text-center mt-3">
+            <Link href="/regions" className="text-sm text-primary font-medium">
+              Разгледай регионите →
+            </Link>
+          </p>
         </div>
       )}
 
-      <NearestUnvisited places={mapPlaces} />
-
-      <div className="mb-4">
-        <MapClient places={mapPlaces} />
-      </div>
+      <p className="text-xs text-muted mb-2 text-center">
+        Зелен = събран печат · сив = без печат · син = ти
+      </p>
 
       <StampBook places={places} />
 
       <RecommendedPlace places={places} />
 
-      <p className="text-xs text-muted mt-4 text-center">
-        Зелен = събран печат · сив = без печат · син = ти
-      </p>
+      <NearestUnvisited places={places} limit={5} />
+
+      <MapClient places={mapPlaces} />
+
+      <div className="flex flex-wrap gap-2 justify-center mt-4">
+        <Link href="/places" className="neon-btn-ghost px-3 py-2 text-sm inline-flex items-center gap-1.5">
+          <List size={16} />
+          Списък
+        </Link>
+        {user && (
+          <Link href="/profile" className="neon-btn-ghost px-3 py-2 text-sm inline-flex items-center gap-1.5">
+            <User size={16} />
+            Профил
+          </Link>
+        )}
+        <Link href="/leaderboard" className="neon-btn-ghost px-3 py-2 text-sm inline-flex items-center gap-1.5">
+          <Trophy size={16} />
+          Класация
+        </Link>
+      </div>
+
       <p className="text-xs text-muted mt-1 text-center">
         Кликни маркер за детайли · Бутонът горе вдясно намира теб
       </p>
