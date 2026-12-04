@@ -1,16 +1,11 @@
-const CACHE_NAME = 'otkrii-bulgaria-v105';
-
+const CACHE_NAME = 'otkrii-bulgaria-v106';
 const PRECACHE = [
   '/',
   '/offline',
-  '/offline.html',
   '/manifest.json',
-  '/favicon.ico',
-  '/favicon.svg',
   '/icon-192.png',
   '/icon-512.png',
-  '/icon-512-maskable.png',
-  '/apple-touch-icon.png',
+  '/favicon.ico',
 ];
 
 self.addEventListener('install', (event) => {
@@ -34,37 +29,33 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for navigations and API
-  if (request.mode === 'navigate' || url.pathname.startsWith('/api/')) {
+  // Navigation: network first, offline fallback
+  if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
-        .then((res) => {
-          const copy = res.clone();
-          if (res.ok && request.mode === 'navigate') {
-            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
-          }
-          return res;
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+          return response;
         })
         .catch(() =>
-          caches.match(request).then((cached) => cached || caches.match('/offline') || caches.match('/offline.html'))
+          caches.match(request).then((cached) => cached || caches.match('/offline'))
         )
     );
     return;
   }
 
-  // Cache-first for static assets
+  // Static assets: cache first
   event.respondWith(
     caches.match(request).then((cached) => {
-      const fetched = fetch(request)
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || fetched;
+      if (cached) return cached;
+      return fetch(request).then((response) => {
+        if (response && response.status === 200) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+        }
+        return response;
+      });
     })
   );
 });
