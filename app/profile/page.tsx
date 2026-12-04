@@ -33,14 +33,6 @@ export default async function ProfilePage() {
 
   const totalPlaces = places.length;
   const visitedCount = places.filter((p) => p.visited).length;
-  const visitedForExport = places
-    .filter((p) => p.visited)
-    .map((p) => ({
-      placeId: p.id,
-      name: p.name,
-      region: p.region,
-      category: p.category,
-    }));
   const byCategory = new Map<string, { total: number; visited: number }>();
   for (const place of places) {
     const cat = place.category || 'other';
@@ -187,7 +179,11 @@ export default async function ProfilePage() {
       ) : null}
 
       <ShareProgress visited={visitedCount} total={totalPlaces} points={points} />
-      <ExportProgress visitedPlaces={visitedForExport} userName={user.displayName || user.email} />
+      <ExportProgress
+        places={places}
+        points={points}
+        displayName={user.displayName?.trim() || undefined}
+      />
       <div className="mt-6">
         <ChangePasswordForm />
       </div>
