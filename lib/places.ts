@@ -41,7 +41,8 @@ type DbPlace = {
   favorites?: { id: string }[];
 };
 
-function ntoId(stamp: string) {
+/** Стабилен публичен ID по номер на печат (nto-1 … nto-100). */
+export function ntoId(stamp: string) {
   return `nto-${stamp}`;
 }
 
@@ -53,9 +54,15 @@ function favoritedOf(db: DbPlace | undefined, userId?: string) {
   return Boolean(userId && (db?.favorites?.length ?? 0) > 0);
 }
 
+/**
+ * Публичният id винаги е nto-{stamp}, когато има печат.
+ * Така линковете в книжката, картата и списъка са стабилни и не зависят
+ * от cuid в базата (преди се смесваха nto-* и cuid).
+ */
 function fromCatalog(cat: CatalogPlace, db?: DbPlace, userId?: string): AppPlace {
+  const publicId = cat.stamp ? ntoId(cat.stamp) : db?.id ?? '';
   return {
-    id: db?.id ?? ntoId(cat.stamp || ''),
+    id: publicId,
     name: cat.name,
     description: cat.description,
     lat: cat.lat,
@@ -173,4 +180,20 @@ export function catalogWriteData(cat: CatalogPlace) {
     imageIsAi: cat.imageIsAi,
     wikiUrl: cat.wikiUrl,
   };
+}
+
+/**
+ * Резолва публичен id (nto-N или cuid) към ред в Place.
+ * При nto-* създава реда, ако още го няма (lazy seed).
+ */
+export async function resolvePlace(placeId: string) {
+  const nto = /^nto-(\d+)$/.exec(placeId);
+  if (!nto) {
+    return prisma.place.findUnique({ where: { id: placeId } });
+  }
+  const cat = getCatalog().find((p) => p.stamp === nto[1]);
+  if (!cat) return null;
+  const existing = await prisma.place.findUnique({ where: { name: cat.name } });
+  if (existing) return existing;
+  return prisma.place.create({ data: catalogWriteData(cat) });
 }
