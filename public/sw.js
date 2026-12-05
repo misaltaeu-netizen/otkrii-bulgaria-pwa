@@ -33,32 +33,37 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === 'navigate' || url.pathname.startsWith('/api')) {
+  // API: network only (не кешираме auth/visit)
+  if (url.pathname.startsWith('/api/')) return;
+
+  // Navigation: network first, offline fallback
+  if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
-        .then((res) => {
-          if (request.mode === 'navigate' && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
           }
-          return res;
+          return response;
         })
         .catch(() =>
-          caches.match(request).then((cached) => cached || caches.match('/offline') || caches.match('/offline.html'))
+          caches.match(request).then((cached) => cached || caches.match('/offline'))
         )
     );
     return;
   }
 
+  // Other assets: cache first
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetched = fetch(request)
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
           }
-          return res;
+          return response;
         })
         .catch(() => cached);
       return cached || fetched;
