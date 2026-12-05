@@ -1,3 +1,9 @@
+## 1.24.2 (2026-12-05) — reliable lockfile + SW bump
+
+- Регенериран пълен `package-lock.json` (12751 реда) за надеждни `npm ci` и Vercel builds
+- Service worker cache → v112
+- Версии синхронизирани
+
 ## 1.24.1 (2026-12-05) — privacy + CI
 
 - Поправена страница „Поверителност“: отразява тъмна/светла тема и localStorage; стилове съвместими с dark mode
