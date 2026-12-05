@@ -3,6 +3,7 @@ import MapClient from '@/components/MapClient';
 import RecommendedPlace from '@/components/RecommendedPlace';
 import NearestUnvisited from '@/components/NearestUnvisited';
 import StampBook from '@/components/StampBook';
+import RandomUnvisitedButton from '@/components/RandomUnvisitedButton';
 import { listAppPlaces } from '@/lib/places';
 import { getPoints, getNextBadge, getUnlockedBadges } from '@/lib/badges';
 import Link from 'next/link';
@@ -96,6 +97,10 @@ export default async function HomePage() {
 
       <StampBook places={places} />
 
+      <div className="mb-4">
+        <RandomUnvisitedButton places={places} />
+      </div>
+
       <RecommendedPlace places={places} />
 
       <NearestUnvisited places={places} limit={5} />
@@ -123,7 +128,7 @@ export default async function HomePage() {
         Кликни маркер за детайли · Бутонът горе вдясно намира теб
       </p>
       <p className="text-sm text-muted mt-2 text-center">
-        v1.26.0 · <Link href="/about" className="underline">За приложението</Link> ·{' '}
+        v1.27.0 · <Link href="/about" className="underline">За приложението</Link> ·{' '}
         <a
           href="https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa"
           target="_blank"
