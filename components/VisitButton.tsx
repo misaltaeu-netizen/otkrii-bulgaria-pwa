@@ -108,17 +108,17 @@ export default function VisitButton({
         </p>
       )}
       {success && (
-        <p className="text-sm mt-2 text-center font-medium text-[#15803d]">
+        <p className="text-sm mt-2 text-center font-medium text-green-700 dark:text-green-400">
           Поздравления! Печатът е в книжката. +10 точки.
         </p>
       )}
       {badge && (
-        <div className="mt-3 rounded-2xl border border-[#bbf7d0] bg-[#f0fdf4] p-4 text-center" role="status">
+        <div className="mt-3 rounded-2xl border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950 p-4 text-center" role="status">
           <p className="text-2xl mb-1" aria-hidden="true">
             {badge.emoji}
           </p>
-          <p className="font-semibold text-[#14532d]">Нова значка: {badge.name}</p>
-          <p className="text-sm text-[#166534] mt-1">{badge.description}</p>
+          <p className="font-semibold text-green-900 dark:text-green-100">Нова значка: {badge.name}</p>
+          <p className="text-sm text-green-800 dark:text-green-200 mt-1">{badge.description}</p>
         </div>
       )}
       {error && <p className="text-[#b91c1c] text-sm mt-2 text-center">{error}</p>}

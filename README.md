@@ -5,7 +5,7 @@ PWA за откриване на известни места в България
 **Жив сайт:** [https://otkrii-bulgaria-pwa.vercel.app](https://otkrii-bulgaria-pwa.vercel.app)
 **Repo:** [https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa](https://github.com/misaltaeu-netizen/otkrii-bulgaria-pwa)
 
-## Статус (v1.32.0)
+## Статус (v1.33.0)
 
 - Автентикация (JWT + httpOnly cookie + sessions)
 - **Гост режим**: карта, списък, детайли, региони и **класация** са достъпни без вход; отбелязването на посещения и личният прогрес изискват акаунт
@@ -19,11 +19,12 @@ PWA за откриване на известни места в България
 - Класация (топ 20) — публична
 - Страница „Региони“ с прогрес по региони
 - Страница „За приложението“ (/about)
-- PWA (manifest, service worker v118, offline, install prompt, icons, shortcuts)
+- PWA (manifest, service worker v119, offline, install prompt, icons, shortcuts)
 - Каноничен каталог с 100 уникални забележителности
 - **Стабилни nto-* ID** за всички линкове към места
 - **Тъмна/светла тема** с бутон и запомняне на предпочитанието
-- **Готов за деплой на Vercel (v1.32.0)** – всички функции проверени
+- Подобрен dark mode за уведомленията при отключване на значки
+- **Готов за деплой на Vercel (v1.33.0)** – всички функции проверени
 - Пълен `package-lock.json` за детерминирани инстали
 
 ## Локално стартиране
