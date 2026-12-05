@@ -54,17 +54,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets: cache first
+  // Other assets: cache first
   event.respondWith(
     caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(request, copy));
-        }
-        return response;
-      }).catch(() => caches.match('/offline'));
+      const fetched = fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => cached);
+      return cached || fetched;
     })
   );
 });
