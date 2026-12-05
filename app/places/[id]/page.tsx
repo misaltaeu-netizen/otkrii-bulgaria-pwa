@@ -1,5 +1,6 @@
 import { getSession } from '@/lib/auth';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import VisitButton from '@/components/VisitButton';
 import PlaceImage from '@/components/PlaceImage';
 import Link from 'next/link';
@@ -13,6 +14,49 @@ import FavoriteButton from '@/components/FavoriteButton';
 import { getAppUrl } from '@/lib/app-url';
 
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const place = await getAppPlace(id);
+  if (!place) {
+    return { title: 'Мястото не е намерено' };
+  }
+  const base = getAppUrl();
+  const title = place.stamp
+    ? `${place.name} · Печат №${place.stamp}`
+    : place.name;
+  const description =
+    place.description.slice(0, 155) + (place.description.length > 155 ? '…' : '');
+  const url = `${base}/places/${place.id}`;
+  const image = place.imageUrl?.startsWith('http')
+    ? place.imageUrl
+    : `${base}${place.imageUrl || '/icon-512.png'}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${title} | Открий България`,
+      description,
+      url,
+      siteName: 'Открий България',
+      type: 'article',
+      locale: 'bg_BG',
+      images: [{ url: image, alt: place.name }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | Открий България`,
+      description,
+      images: [image],
+    },
+  };
+}
 
 export default async function PlaceDetailPage({
   params,
