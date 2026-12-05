@@ -9,29 +9,29 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="p-4 max-w-3xl mx-auto pb-24">
-      <h1 className="text-2xl font-bold mb-4 text-[#111827]">Поверителност</h1>
+      <h1 className="text-2xl font-bold mb-4">Поверителност</h1>
 
-      <div className="glass rounded-2xl p-5 space-y-4 text-base text-[#374151] leading-relaxed">
+      <div className="glass rounded-2xl p-5 space-y-4 text-base text-muted leading-relaxed">
         <p>
-          <strong className="text-[#111827]">Открий България</strong> е
+          <strong className="text-foreground">Открий България</strong> е
           безплатно прогресивно уеб приложение за откриване на забележителности.
         </p>
 
         <section>
-          <h2 className="font-semibold text-[#111827] mb-1">Какви данни събираме</h2>
+          <h2 className="font-semibold text-foreground mb-1">Какви данни събираме</h2>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Имейл и парола (хеширана) при регистрация</li>
+            <li>Имейл и парола (хеширана с bcrypt) при регистрация</li>
             <li>По желание — показвано име</li>
-            <li>Записи за посетени места (само за влезли потребители)</li>
+            <li>Записи за посетени места и любими (само за влезли потребители)</li>
             <li>
               Местоположение — само в момента на натискане на „Бях тук“, за проверка на разстоянието
-              (до 2 км). Координатите не се съхраняват постоянно.
+              (до 2 км). Координатите не се съхраняват постоянно на сървъра.
             </li>
           </ul>
         </section>
 
         <section>
-          <h2 className="font-semibold text-[#111827] mb-1">Как използваме данните</h2>
+          <h2 className="font-semibold text-foreground mb-1">Как използваме данните</h2>
           <p>
             Само за работа на приложението: вход, прогрес, точки, значки и класация. Не продаваме
             лични данни и не използваме рекламни тракери.
@@ -39,30 +39,32 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-semibold text-[#111827] mb-1">Бисквитки и сесии</h2>
+          <h2 className="font-semibold text-foreground mb-1">Бисквитки и сесии</h2>
           <p>
-            Използваме httpOnly cookie за сесия след вход. Приложението е само в светъл изглед.
+            Използваме httpOnly cookie за сесия след вход (JWT, валидна до 30 дни).
+            Предпочитанието за светла/тъмна тема се пази локално в браузъра (localStorage),
+            без да се изпраща към сървъра.
           </p>
         </section>
 
         <section>
-          <h2 className="font-semibold text-[#111827] mb-1">PWA и офлайн</h2>
+          <h2 className="font-semibold text-foreground mb-1">PWA и офлайн</h2>
           <p>
-            Service Worker кешира статични ресурси за офлайн достъп. Личните страници не се
-            кешират предварително.
+            Service Worker кешира статични ресурси и публични страници за офлайн достъп.
+            API заявки и лични данни не се кешират.
           </p>
         </section>
 
         <section>
-          <h2 className="font-semibold text-[#111827] mb-1">Изтриване</h2>
+          <h2 className="font-semibold text-foreground mb-1">Изтриване</h2>
           <p>
             Можеш да нулираш посещенията от профила. За пълно изтриване на акаунт се свържи с
             поддръжката чрез репото на GitHub.
           </p>
         </section>
 
-        <p className="text-sm text-[#4b5563]">
-          Последна актуализация: 30 ноември 2026.
+        <p className="text-sm opacity-80">
+          Последна актуализация: 5 декември 2026.
         </p>
       </div>
 
