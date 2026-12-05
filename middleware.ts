@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-// Публични: вход/регистрация, offline и разглеждане без акаунт (карта, списък, детайли)
-const publicExact = ['/', '/offline', '/about', '/regions', '/privacy'];
+// Публични: вход/регистрация, offline и разглеждане без акаунт (карта, списък, детайли, класация)
+const publicExact = ['/', '/offline', '/about', '/regions', '/privacy', '/leaderboard'];
 const publicPrefixes = ['/login', '/register', '/places'];
 
-// Профил и класация изискват вход
-const protectedPrefixes = ['/profile', '/leaderboard'];
+// Само профилът изисква вход
+const protectedPrefixes = ['/profile'];
 
 export function middleware(request: NextRequest) {
   const token = request.cookies.get('session')?.value;

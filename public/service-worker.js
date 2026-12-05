@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v115';
+const CACHE_NAME = 'otkrii-bulgaria-v116';
 const PRECACHE = [
   '/',
   '/offline',
@@ -33,37 +33,33 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // API: network only (не кешираме auth/visit)
-  if (url.pathname.startsWith('/api/')) return;
-
-  // Navigation: network first, offline fallback
-  if (request.mode === 'navigate') {
+  // Network-first for navigations and API; cache-first for static assets
+  if (request.mode === 'navigate' || url.pathname.startsWith('/api')) {
     event.respondWith(
       fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+        .then((res) => {
+          if (request.mode === 'navigate' && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
-          return response;
+          return res;
         })
         .catch(() =>
-          caches.match(request).then((cached) => cached || caches.match('/offline'))
+          caches.match(request).then((cached) => cached || caches.match('/offline') || caches.match('/offline.html'))
         )
     );
     return;
   }
 
-  // Other assets: cache first
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetched = fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
-          return response;
+          return res;
         })
         .catch(() => cached);
       return cached || fetched;
