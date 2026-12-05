@@ -1,3 +1,11 @@
+## 1.24.3 (2026-12-05) — lockfile fix + SW v113
+
+- Поправен `package-lock.json` (синхронизиран с package.json след npm install) – `npm ci` вече работи надеждно
+- Service worker cache → v113
+- Поправка на правописна грешка в README („списъка“)
+- Версии синхронизирани до 1.24.3
+- Build verified успешно
+
 ## 1.24.2 (2026-12-05) — reliable lockfile + SW bump
 
 - Регенериран пълен `package-lock.json` (12751 реда) за надеждни `npm ci` и Vercel builds
