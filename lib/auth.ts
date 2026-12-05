@@ -4,10 +4,13 @@ import { prisma } from './prisma';
 
 function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET;
-  if (secret && secret.length >= 16) return secret;
   if (process.env.NODE_ENV === 'production') {
-    throw new Error('JWT_SECRET is not configured');
+    if (!secret || secret.length < 32) {
+      throw new Error('JWT_SECRET must be at least 32 characters in production');
+    }
+    return secret;
   }
+  if (secret && secret.length >= 16) return secret;
   return 'dev-secret-change-me';
 }
 
