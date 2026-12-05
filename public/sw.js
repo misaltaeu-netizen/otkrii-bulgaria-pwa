@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otkrii-bulgaria-v114';
+const CACHE_NAME = 'otkrii-bulgaria-v115';
 const PRECACHE = [
   '/',
   '/offline',
