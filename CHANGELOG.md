@@ -1,3 +1,11 @@
+## 1.25.0 (2026-12-05) — финална готовност за деплой
+
+- Проектът е напълно функционален и готов за production деплой на Vercel + Neon
+- Всички основни модули проверени: автентикация (JWT + sessions), интерактивна карта с clustering, списък с филтри, детайлни страници, профил с точки/значки/любими, PWA (manifest + SW + offline + install prompt)
+- Service worker cache → v114
+- Версии синхронизирани до 1.25.0
+- CI build verified, lockfile стабилен
+
 ## 1.24.3 (2026-12-05) — lockfile fix + SW v113
 
 - Поправен `package-lock.json` (синхронизиран с package.json след npm install) – `npm ci` вече работи надеждно
