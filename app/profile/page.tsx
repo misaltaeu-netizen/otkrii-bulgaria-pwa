@@ -81,16 +81,25 @@ export default async function ProfilePage() {
             <div className="progress-fill" style={barStyle} />
           </div>
           {nextBadge ? (
-            <p className="text-xs text-muted mt-2">
-              Още {placesLabel(nextBadge.threshold - visitedCount)} до значката „{nextBadge.name}“
+            <div className="mt-2">
+              <p className="text-xs text-muted">
+                Още {placesLabel(nextBadge.threshold - visitedCount)} до значката „{nextBadge.name}“ {nextBadge.emoji}
+              </p>
               {(() => {
                 const prev = BADGES.filter((b) => b.threshold <= visitedCount).pop()?.threshold ?? 0;
                 const span = nextBadge.threshold - prev;
                 const done = visitedCount - prev;
                 const pct = span > 0 ? Math.round((done / span) * 100) : 0;
-                return pct > 0 ? ` (${pct}%)` : '';
+                return (
+                  <div className="mt-1">
+                    <div className="progress-track h-1.5">
+                      <div className="progress-fill" style={{ width: `${pct}%` }} />
+                    </div>
+                    <p className="text-[10px] text-muted text-right mt-0.5">{pct}%</p>
+                  </div>
+                );
               })()}
-            </p>
+            </div>
           ) : null}
           {!nextBadge && visitedCount > 0 ? (
             <p className="text-xs text-neon-green mt-2 font-medium">Всички значки отключени!</p>
